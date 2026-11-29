@@ -4,6 +4,10 @@ English | [简体中文](README.zh-CN.md)
 
 Monitor website traffic, live visitors, trends, and top pages from [Plausible Cloud](https://plausible.io) or your self-hosted Plausible instance directly in [Metrix.Bar](https://metrix.bar/).
 
+|                                    Light                                     |                                    Dark                                    |
+| :--------------------------------------------------------------------------: | :------------------------------------------------------------------------: |
+| <img alt="Plausible dashboard light theme" src="docs/overview-light.webp" /> | <img alt="Plausible dashboard dark theme" src="docs/overview-dark.webp" /> |
+
 ## What You Can Do
 
 - **Watch live visitors in your menu bar and notch**: Keep an eye on online visitors from the last 5 minutes beside the Plausible mark, or expand the notch island for headline metrics and a trend chart.
