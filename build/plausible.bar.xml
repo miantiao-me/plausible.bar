@@ -1,0 +1,70 @@
+<bar protocol-version="0" min-app-version="0.3.0"
+     widget="true"
+     notch="true"
+     category="analytics"
+     version="1.3.0"
+     icon="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22currentColor%22%20d%3D%22M27.283%2012.301c-.546%205.228-5.116%209.114-10.373%209.114h-2.024V26.2a4.8%204.8%200%200%201-4.8%204.8H6.34a1.68%201.68%200%200%201-1.68-1.68v-9.851l2.52-3.535a1.68%201.68%200%200%201%202.018-.574l1.432.6a1.676%201.676%200%200%200%202.013-.573L16%2010.678a1.67%201.67%200%200%201%202.008-.57l2.76%201.16a1.67%201.67%200%200%200%202.01-.57l3.23-4.532a10.2%2010.2%200%200%201%201.274%206.135%22%2F%3E%3Cpath%20fill%3D%22currentColor%22%20d%3D%22M6.306%2015.436c.412-.577%201.01-1.021%201.707-1.155a2.7%202.7%200%200%201%201.574.157l1.432.6q.125.052.258.052a.68.68%200%200%200%20.552-.284l3.297-4.622c.412-.577%201.01-1.02%201.706-1.154a2.7%202.7%200%200%201%201.564.157l2.76%201.16q.126.053.26.053a.68.68%200%200%200%20.55-.283l3.46-4.854A10.19%2010.19%200%200%200%2017.132%201H6.34a1.68%201.68%200%200%200-1.68%201.68v15.066z%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a%22%20x1%3D%2212.081%22%20x2%3D%2218.397%22%20y1%3D%2212.272%22%20y2%3D%2223.325%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20stop-color%3D%22%23909cf7%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%234b38d8%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22b%22%20x1%3D%228.652%22%20x2%3D%2215.161%22%20y1%3D%22.321%22%20y2%3D%2211.711%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20stop-color%3D%22%23909cf7%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%234b38d8%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3C%2Fsvg%3E"
+     description="Monitor website traffic with Plausible Analytics."
+     license="Apache-2.0"
+     homepage="https://github.com/miantiao-me/plausible.bar"
+     id="plausible"
+     title="Plausible"
+     refresh="5m"
+     material="solid">
+
+  <locale lang="zh-Hans" description="使用 Plausible Analytics 监控网站流量。" />
+  <locale lang="zh-Hant" description="使用 Plausible Analytics 監控網站流量。" />
+  <locale lang="ja" description="Plausible Analytics でウェブサイトのトラフィックを監視します。" />
+  <locale lang="ko" description="Plausible Analytics로 웹사이트 트래픽을 모니터링합니다." />
+
+  <permissions>
+    <network origin="{{ inputs.baseURL }}" />
+    <network origin="https://esm.sh" />
+  </permissions>
+
+  <inputs>
+    <input name="baseURL"
+           type="string"
+           label="API Base URL"
+           default="https://plausible.io"
+           required="true"
+           help="Plausible Cloud: `https://plausible.io`. Self-hosted / CE: your instance origin, e.g. `https://stats.example.com`.">
+      <locale lang="zh-Hans" label="API 基础 URL" help="Plausible Cloud：`https://plausible.io`。自托管 / CE：实例的源地址，例如 `https://stats.example.com`。" />
+      <locale lang="zh-Hant" label="API 基底 URL" help="Plausible Cloud：`https://plausible.io`。自行架設 / CE：執行個體的來源網址，例如 `https://stats.example.com`。" />
+      <locale lang="ja" label="API ベース URL" help="Plausible Cloud：`https://plausible.io`。セルフホスト / CE：インスタンスのオリジン（例：`https://stats.example.com`）。" />
+      <locale lang="ko" label="API 기본 URL" help="Plausible Cloud: `https://plausible.io`. 자체 호스팅 / CE: 인스턴스의 오리진(예: `https://stats.example.com`)." />
+    </input>
+    <input name="siteId"
+           type="string"
+           label="Site ID"
+           required="true"
+           placeholder="example.com"
+           help="The domain registered in Plausible, e.g. `example.com`.">
+      <locale lang="zh-Hans" label="站点 ID" help="在 Plausible 中注册的域名，例如 `example.com`。" />
+      <locale lang="zh-Hant" label="網站 ID" help="在 Plausible 中註冊的網域，例如 `example.com`。" />
+      <locale lang="ja" label="サイト ID" help="Plausible に登録したドメイン（例：`example.com`）。" />
+      <locale lang="ko" label="사이트 ID" help="Plausible에 등록한 도메인입니다(예: `example.com`)." />
+    </input>
+    <input name="apiKey"
+           type="secret"
+           label="API Key"
+           required="true"
+           help="Create a Stats API key in [plausible.io/settings](https://plausible.io/settings) → API keys.">
+      <locale lang="zh-Hans" label="API 密钥" help="在 [plausible.io/settings](https://plausible.io/settings) → API keys 中创建 Stats API 密钥。" />
+      <locale lang="zh-Hant" label="API 金鑰" help="在 [plausible.io/settings](https://plausible.io/settings) → API keys 中建立 Stats API 金鑰。" />
+      <locale lang="ja" label="API キー" help="[plausible.io/settings](https://plausible.io/settings) → API keys で Stats API キーを作成してください。" />
+      <locale lang="ko" label="API 키" help="[plausible.io/settings](https://plausible.io/settings) → API keys에서 Stats API 키를 만드세요." />
+    </input>
+  </inputs>
+
+  <docs><![CDATA[Requires a Plausible Stats API key and the registered Site ID domain. For Plausible Cloud, create an API key in your account settings (https://plausible.io/settings) and enter your site domain into Site ID. For self-hosted instances, point API Base URL to your instance origin.]]>
+    <locale lang="zh-Hans"><![CDATA[需要 Plausible Stats API 密钥及已注册的站点 ID 域名。使用 Plausible Cloud 时，在账户设置（https://plausible.io/settings）中创建 API 密钥，并在“站点 ID”中填写网站域名。自托管实例请将“API 基础 URL”指向你的实例源地址。]]></locale>
+    <locale lang="zh-Hant"><![CDATA[需要 Plausible Stats API 金鑰及已註冊的網站 ID 網域。使用 Plausible Cloud 時，在帳號設定（https://plausible.io/settings）中建立 API 金鑰，並在「網站 ID」中輸入網站網域。自行架設的執行個體請將「API 基底 URL」指向你的執行個體來源網址。]]></locale>
+    <locale lang="ja"><![CDATA[Plausible Stats API キーと登録済みのサイト ID ドメインが必要です。Plausible Cloud では、アカウント設定（https://plausible.io/settings）で API キーを作成し、「サイト ID」にサイトのドメインを入力してください。セルフホストの場合は、「API ベース URL」にインスタンスのオリジンを指定してください。]]></locale>
+    <locale lang="ko"><![CDATA[Plausible Stats API 키와 등록된 사이트 ID 도메인이 필요합니다. Plausible Cloud의 경우 계정 설정(https://plausible.io/settings)에서 API 키를 만들고 "사이트 ID"에 사이트 도메인을 입력하세요. 자체 호스팅 인스턴스는 "API 기본 URL"에 인스턴스 오리진을 입력하세요.]]></locale>
+  </docs>
+
+  <script apis="app localStorage notification shell"><![CDATA[
+__WORKER__
+]]></script>
+</bar>

@@ -1,0 +1,1881 @@
+<bar protocol-version="0" min-app-version="0.3.0"
+     widget="true"
+     notch="true"
+     category="analytics"
+     version="1.3.0"
+     icon="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22currentColor%22%20d%3D%22M27.283%2012.301c-.546%205.228-5.116%209.114-10.373%209.114h-2.024V26.2a4.8%204.8%200%200%201-4.8%204.8H6.34a1.68%201.68%200%200%201-1.68-1.68v-9.851l2.52-3.535a1.68%201.68%200%200%201%202.018-.574l1.432.6a1.676%201.676%200%200%200%202.013-.573L16%2010.678a1.67%201.67%200%200%201%202.008-.57l2.76%201.16a1.67%201.67%200%200%200%202.01-.57l3.23-4.532a10.2%2010.2%200%200%201%201.274%206.135%22%2F%3E%3Cpath%20fill%3D%22currentColor%22%20d%3D%22M6.306%2015.436c.412-.577%201.01-1.021%201.707-1.155a2.7%202.7%200%200%201%201.574.157l1.432.6q.125.052.258.052a.68.68%200%200%200%20.552-.284l3.297-4.622c.412-.577%201.01-1.02%201.706-1.154a2.7%202.7%200%200%201%201.564.157l2.76%201.16q.126.053.26.053a.68.68%200%200%200%20.55-.283l3.46-4.854A10.19%2010.19%200%200%200%2017.132%201H6.34a1.68%201.68%200%200%200-1.68%201.68v15.066z%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a%22%20x1%3D%2212.081%22%20x2%3D%2218.397%22%20y1%3D%2212.272%22%20y2%3D%2223.325%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20stop-color%3D%22%23909cf7%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%234b38d8%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22b%22%20x1%3D%228.652%22%20x2%3D%2215.161%22%20y1%3D%22.321%22%20y2%3D%2211.711%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20stop-color%3D%22%23909cf7%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%234b38d8%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3C%2Fsvg%3E"
+     description="Monitor website traffic with Plausible Analytics."
+     license="Apache-2.0"
+     homepage="https://github.com/miantiao-me/plausible.bar"
+     id="plausible"
+     title="Plausible"
+     refresh="5m"
+     material="solid">
+
+  <locale lang="zh-Hans" description="使用 Plausible Analytics 监控网站流量。" />
+  <locale lang="zh-Hant" description="使用 Plausible Analytics 監控網站流量。" />
+  <locale lang="ja" description="Plausible Analytics でウェブサイトのトラフィックを監視します。" />
+  <locale lang="ko" description="Plausible Analytics로 웹사이트 트래픽을 모니터링합니다." />
+
+  <permissions>
+    <network origin="{{ inputs.baseURL }}" />
+    <network origin="https://esm.sh" />
+  </permissions>
+
+  <inputs>
+    <input name="baseURL"
+           type="string"
+           label="API Base URL"
+           default="https://plausible.io"
+           required="true"
+           help="Plausible Cloud: `https://plausible.io`. Self-hosted / CE: your instance origin, e.g. `https://stats.example.com`.">
+      <locale lang="zh-Hans" label="API 基础 URL" help="Plausible Cloud：`https://plausible.io`。自托管 / CE：实例的源地址，例如 `https://stats.example.com`。" />
+      <locale lang="zh-Hant" label="API 基底 URL" help="Plausible Cloud：`https://plausible.io`。自行架設 / CE：執行個體的來源網址，例如 `https://stats.example.com`。" />
+      <locale lang="ja" label="API ベース URL" help="Plausible Cloud：`https://plausible.io`。セルフホスト / CE：インスタンスのオリジン（例：`https://stats.example.com`）。" />
+      <locale lang="ko" label="API 기본 URL" help="Plausible Cloud: `https://plausible.io`. 자체 호스팅 / CE: 인스턴스의 오리진(예: `https://stats.example.com`)." />
+    </input>
+    <input name="siteId"
+           type="string"
+           label="Site ID"
+           required="true"
+           placeholder="example.com"
+           help="The domain registered in Plausible, e.g. `example.com`.">
+      <locale lang="zh-Hans" label="站点 ID" help="在 Plausible 中注册的域名，例如 `example.com`。" />
+      <locale lang="zh-Hant" label="網站 ID" help="在 Plausible 中註冊的網域，例如 `example.com`。" />
+      <locale lang="ja" label="サイト ID" help="Plausible に登録したドメイン（例：`example.com`）。" />
+      <locale lang="ko" label="사이트 ID" help="Plausible에 등록한 도메인입니다(예: `example.com`)." />
+    </input>
+    <input name="apiKey"
+           type="secret"
+           label="API Key"
+           required="true"
+           help="Create a Stats API key in [plausible.io/settings](https://plausible.io/settings) → API keys.">
+      <locale lang="zh-Hans" label="API 密钥" help="在 [plausible.io/settings](https://plausible.io/settings) → API keys 中创建 Stats API 密钥。" />
+      <locale lang="zh-Hant" label="API 金鑰" help="在 [plausible.io/settings](https://plausible.io/settings) → API keys 中建立 Stats API 金鑰。" />
+      <locale lang="ja" label="API キー" help="[plausible.io/settings](https://plausible.io/settings) → API keys で Stats API キーを作成してください。" />
+      <locale lang="ko" label="API 키" help="[plausible.io/settings](https://plausible.io/settings) → API keys에서 Stats API 키를 만드세요." />
+    </input>
+  </inputs>
+
+  <docs><![CDATA[Requires a Plausible Stats API key and the registered Site ID domain. For Plausible Cloud, create an API key in your account settings (https://plausible.io/settings) and enter your site domain into Site ID. For self-hosted instances, point API Base URL to your instance origin.]]>
+    <locale lang="zh-Hans"><![CDATA[需要 Plausible Stats API 密钥及已注册的站点 ID 域名。使用 Plausible Cloud 时，在账户设置（https://plausible.io/settings）中创建 API 密钥，并在“站点 ID”中填写网站域名。自托管实例请将“API 基础 URL”指向你的实例源地址。]]></locale>
+    <locale lang="zh-Hant"><![CDATA[需要 Plausible Stats API 金鑰及已註冊的網站 ID 網域。使用 Plausible Cloud 時，在帳號設定（https://plausible.io/settings）中建立 API 金鑰，並在「網站 ID」中輸入網站網域。自行架設的執行個體請將「API 基底 URL」指向你的執行個體來源網址。]]></locale>
+    <locale lang="ja"><![CDATA[Plausible Stats API キーと登録済みのサイト ID ドメインが必要です。Plausible Cloud では、アカウント設定（https://plausible.io/settings）で API キーを作成し、「サイト ID」にサイトのドメインを入力してください。セルフホストの場合は、「API ベース URL」にインスタンスのオリジンを指定してください。]]></locale>
+    <locale lang="ko"><![CDATA[Plausible Stats API 키와 등록된 사이트 ID 도메인이 필요합니다. Plausible Cloud의 경우 계정 설정(https://plausible.io/settings)에서 API 키를 만들고 "사이트 ID"에 사이트 도메인을 입력하세요. 자체 호스팅 인스턴스는 "API 기본 URL"에 인스턴스 오리진을 입력하세요.]]></locale>
+  </docs>
+
+  <script apis="app localStorage notification shell"><![CDATA[
+import { batch, computed, signal } from "https://esm.sh/@preact/signals@2.11.3?deps=preact@11.0.1,@preact/signals-core@1.14.4";
+import { h, options, render as render$1 } from "https://esm.sh/preact@11.0.1";
+import undom from "https://esm.sh/undom@0.4.0";
+// src/i18n.ts
+var STRINGS = {
+	"zh-Hans": {
+		Above: "高于",
+		"Above {threshold} on {site}.": "{site} 超过 {threshold}。",
+		"Add the API base URL, site ID and a Stats API key in this dashboard's inputs.": "请在此看板的输入项中填写 API 基础 URL、站点 ID 和 Stats API 密钥。",
+		"Bounce rate": "跳出率",
+		"Connect to Plausible": "连接 Plausible",
+		"Couldn't load stats": "无法加载统计数据",
+		Countries: "国家/地区",
+		"Enter a non-negative whole number.": "请输入非负整数。",
+		"Invalid Plausible response.": "Plausible 响应无效。",
+		"Live visitor alerts": "实时访客提醒",
+		"Loading Plausible…": "正在加载 Plausible…",
+		"Loading statistics…": "正在加载统计数据…",
+		Notifications: "通知",
+		"Notify once when live visitors rise above the threshold": "实时访客超过阈值时通知一次",
+		"Open Plausible": "打开 Plausible",
+		"Open Plausible to configure your account.": "打开 Plausible 看板以配置账户。",
+		"Open in Plausible": "在 Plausible 中打开",
+		Pages: "页面",
+		"Plausible API not found. Check the API base URL.": "找不到 Plausible API，请检查 API 基础 URL。",
+		"Plausible rate limit reached. Try again later.": "已达到 Plausible 速率限制，请稍后重试。",
+		"Plausible request failed: HTTP {status}": "Plausible 请求失败：HTTP {status}",
+		Range: "时间范围",
+		Refresh: "刷新",
+		Save: "保存",
+		Settings: "设置",
+		Sources: "来源",
+		"The API key was rejected.": "API 密钥被拒绝。",
+		"The request timed out.": "请求超时。",
+		"This Plausible plan has no Stats API access.": "当前 Plausible 套餐不支持 Stats API。",
+		"Top pages": "热门页面",
+		"Try again": "重试",
+		Unknown: "未知",
+		Views: "浏览量",
+		"Views per visit": "每次访问浏览量",
+		"Visit duration": "访问时长",
+		"Visitor threshold": "访客阈值",
+		Visitors: "访客",
+		"Visitors and views by day": "按天统计的访客和浏览量",
+		"Visitors and views by hour": "按小时统计的访客和浏览量",
+		Visits: "访问",
+		"down {p}": "下降 {p}",
+		new: "新增",
+		"up {p}": "上升 {p}",
+		"{n} online": "{n} 人在线",
+		"{n} visitor in the last 5 minutes": "过去 5 分钟内 {n} 位访客",
+		"{n} visitor online": "{n} 位访客在线",
+		"{n} visitors in the last 5 minutes": "过去 5 分钟内 {n} 位访客",
+		"{n} visitors online": "{n} 位访客在线"
+	},
+	"zh-Hant": {
+		Above: "高於",
+		"Above {threshold} on {site}.": "{site} 超過 {threshold}。",
+		"Add the API base URL, site ID and a Stats API key in this dashboard's inputs.": "請在此看板的輸入項中填寫 API 基礎 URL、網站 ID 和 Stats API 金鑰。",
+		"Bounce rate": "跳出率",
+		"Connect to Plausible": "連接 Plausible",
+		"Couldn't load stats": "無法載入統計資料",
+		Countries: "國家/地區",
+		"Enter a non-negative whole number.": "請輸入非負整數。",
+		"Invalid Plausible response.": "Plausible 回應無效。",
+		"Live visitor alerts": "即時訪客提醒",
+		"Loading Plausible…": "正在載入 Plausible…",
+		"Loading statistics…": "正在載入統計資料…",
+		Notifications: "通知",
+		"Notify once when live visitors rise above the threshold": "即時訪客超過門檻時通知一次",
+		"Open Plausible": "開啟 Plausible",
+		"Open Plausible to configure your account.": "開啟 Plausible 看板以設定帳號。",
+		"Open in Plausible": "在 Plausible 中開啟",
+		Pages: "頁面",
+		"Plausible API not found. Check the API base URL.": "找不到 Plausible API，請檢查 API 基礎 URL。",
+		"Plausible rate limit reached. Try again later.": "已達到 Plausible 速率限制，請稍後再試。",
+		"Plausible request failed: HTTP {status}": "Plausible 請求失敗：HTTP {status}",
+		Range: "時間範圍",
+		Refresh: "重新整理",
+		Save: "儲存",
+		Settings: "設定",
+		Sources: "來源",
+		"The API key was rejected.": "API 金鑰遭拒。",
+		"The request timed out.": "請求逾時。",
+		"This Plausible plan has no Stats API access.": "目前 Plausible 方案不支援 Stats API。",
+		"Top pages": "熱門頁面",
+		"Try again": "重試",
+		Unknown: "未知",
+		Views: "瀏覽量",
+		"Views per visit": "每次造訪瀏覽量",
+		"Visit duration": "造訪時間",
+		"Visitor threshold": "訪客門檻",
+		Visitors: "訪客",
+		"Visitors and views by day": "按天統計的訪客和瀏覽量",
+		"Visitors and views by hour": "按小時統計的訪客和瀏覽量",
+		Visits: "造訪",
+		"down {p}": "下降 {p}",
+		new: "新增",
+		"up {p}": "上升 {p}",
+		"{n} online": "{n} 人在線",
+		"{n} visitor in the last 5 minutes": "過去 5 分鐘內 {n} 位訪客",
+		"{n} visitor online": "{n} 位訪客在線",
+		"{n} visitors in the last 5 minutes": "過去 5 分鐘內 {n} 位訪客",
+		"{n} visitors online": "{n} 位訪客在線"
+	},
+	ja: {
+		Above: "しきい値",
+		"Above {threshold} on {site}.": "{site} で {threshold} を超えました。",
+		"Add the API base URL, site ID and a Stats API key in this dashboard's inputs.": "このダッシュボードの入力項目に API のベース URL、サイト ID、Stats API キーを追加してください。",
+		"Bounce rate": "直帰率",
+		"Connect to Plausible": "Plausible に接続",
+		"Couldn't load stats": "統計を読み込めません",
+		Countries: "国/地域",
+		"Enter a non-negative whole number.": "0 以上の整数を入力してください。",
+		"Invalid Plausible response.": "Plausible の応答が無効です。",
+		"Live visitor alerts": "リアルタイム訪問者の通知",
+		"Loading Plausible…": "Plausible を読み込み中…",
+		"Loading statistics…": "統計を読み込み中…",
+		Notifications: "通知",
+		"Notify once when live visitors rise above the threshold": "リアルタイム訪問者がしきい値を超えたら一度通知",
+		"Open Plausible": "Plausible を開く",
+		"Open Plausible to configure your account.": "Plausible を開いてアカウントを設定してください。",
+		"Open in Plausible": "Plausible で開く",
+		Pages: "ページ",
+		"Plausible API not found. Check the API base URL.": "Plausible API が見つかりません。API のベース URL を確認してください。",
+		"Plausible rate limit reached. Try again later.": "Plausible のレート制限に達しました。しばらくしてから再試行してください。",
+		"Plausible request failed: HTTP {status}": "Plausible のリクエストに失敗しました：HTTP {status}",
+		Range: "期間",
+		Refresh: "更新",
+		Save: "保存",
+		Settings: "設定",
+		Sources: "参照元",
+		"The API key was rejected.": "API キーが拒否されました。",
+		"The request timed out.": "リクエストがタイムアウトしました。",
+		"This Plausible plan has no Stats API access.": "この Plausible プランでは Stats API を利用できません。",
+		"Top pages": "上位のページ",
+		"Try again": "再試行",
+		Unknown: "不明",
+		Views: "表示回数",
+		"Views per visit": "訪問あたりの表示回数",
+		"Visit duration": "滞在時間",
+		"Visitor threshold": "訪問者のしきい値",
+		Visitors: "訪問者",
+		"Visitors and views by day": "日ごとの訪問者と表示回数",
+		"Visitors and views by hour": "時間ごとの訪問者と表示回数",
+		Visits: "訪問",
+		"down {p}": "{p} 減少",
+		new: "新規",
+		"up {p}": "{p} 増加",
+		"{n} online": "{n} 人がオンライン",
+		"{n} visitor in the last 5 minutes": "過去 5 分間に {n} 人の訪問者",
+		"{n} visitor online": "{n} 人の訪問者がオンライン",
+		"{n} visitors in the last 5 minutes": "過去 5 分間に {n} 人の訪問者",
+		"{n} visitors online": "{n} 人の訪問者がオンライン"
+	},
+	ko: {
+		Above: "기준",
+		"Above {threshold} on {site}.": "{site}에서 {threshold}을(를) 넘었습니다.",
+		"Add the API base URL, site ID and a Stats API key in this dashboard's inputs.": "이 대시보드의 입력 항목에 API 기본 URL, 사이트 ID, Stats API 키를 추가하세요.",
+		"Bounce rate": "이탈률",
+		"Connect to Plausible": "Plausible 연결",
+		"Couldn't load stats": "통계를 불러올 수 없습니다",
+		Countries: "국가/지역",
+		"Enter a non-negative whole number.": "0 이상의 정수를 입력하세요.",
+		"Invalid Plausible response.": "Plausible 응답이 올바르지 않습니다.",
+		"Live visitor alerts": "실시간 방문자 알림",
+		"Loading Plausible…": "Plausible을 불러오는 중…",
+		"Loading statistics…": "통계를 불러오는 중…",
+		Notifications: "알림",
+		"Notify once when live visitors rise above the threshold": "실시간 방문자가 기준을 넘으면 한 번 알림",
+		"Open Plausible": "Plausible 열기",
+		"Open Plausible to configure your account.": "Plausible을 열어 계정을 설정하세요.",
+		"Open in Plausible": "Plausible에서 열기",
+		Pages: "페이지",
+		"Plausible API not found. Check the API base URL.": "Plausible API를 찾을 수 없습니다. API 기본 URL을 확인하세요.",
+		"Plausible rate limit reached. Try again later.": "Plausible 요청 한도에 도달했습니다. 나중에 다시 시도하세요.",
+		"Plausible request failed: HTTP {status}": "Plausible 요청 실패: HTTP {status}",
+		Range: "기간",
+		Refresh: "새로 고침",
+		Save: "저장",
+		Settings: "설정",
+		Sources: "소스",
+		"The API key was rejected.": "API 키가 거부되었습니다.",
+		"The request timed out.": "요청 시간이 초과되었습니다.",
+		"This Plausible plan has no Stats API access.": "이 Plausible 요금제에서는 Stats API를 사용할 수 없습니다.",
+		"Top pages": "인기 페이지",
+		"Try again": "다시 시도",
+		Unknown: "알 수 없음",
+		Views: "조회수",
+		"Views per visit": "방문당 조회수",
+		"Visit duration": "방문 시간",
+		"Visitor threshold": "방문자 기준",
+		Visitors: "방문자",
+		"Visitors and views by day": "일별 방문자 및 조회수",
+		"Visitors and views by hour": "시간별 방문자 및 조회수",
+		Visits: "방문",
+		"down {p}": "{p} 감소",
+		new: "신규",
+		"up {p}": "{p} 증가",
+		"{n} online": "{n}명 온라인",
+		"{n} visitor in the last 5 minutes": "최근 5분 동안 방문자 {n}명",
+		"{n} visitor online": "방문자 {n}명 온라인",
+		"{n} visitors in the last 5 minutes": "최근 5분 동안 방문자 {n}명",
+		"{n} visitors online": "방문자 {n}명 온라인"
+	}
+};
+function matchLocale(tag) {
+	const lower = tag.trim().toLowerCase().replaceAll("_", "-");
+	if (/^zh-(hant|tw|hk|mo)(?:-|$)/.test(lower)) return "zh-Hant";
+	if (/^zh(?:-|$)/.test(lower)) return "zh-Hans";
+	if (/^ja(?:-|$)/.test(lower)) return "ja";
+	if (/^ko(?:-|$)/.test(lower)) return "ko";
+	if (/^en(?:-|$)/.test(lower)) return "en";
+	return null;
+}
+function detectLanguage() {
+	if (typeof navigator === "undefined") return "en";
+	const tags = Array.isArray(navigator.languages) ? navigator.languages : typeof navigator.language === "string" ? [navigator.language] : [];
+	for (const tag of tags) {
+		const matched = matchLocale(String(tag));
+		if (matched) return matched;
+	}
+	return "en";
+}
+var currentLocale = signal(detectLanguage());
+async function initLocale() {
+	if (typeof $metrix === "undefined" || !await $metrix.caniuse?.("app.locale")) return;
+	const raw = await $metrix.system?.("app.locale");
+	if (!raw) return;
+	const next = matchLocale(raw) ?? "en";
+	if (next !== currentLocale.value) {
+		currentLocale.value = next;
+		$metrix.invalidate();
+	}
+}
+function tr(source) {
+	const lang = currentLocale.value;
+	if (lang === "en") return source;
+	return STRINGS[lang][source] ?? source;
+}
+function fill(template, values) {
+	return template.replace(/\{(\w+)\}/g, (_, key) => values[key] === void 0 ? "" : String(values[key]));
+}
+// src/format.ts
+var SPANS = [
+	{
+		label: "24H",
+		hours: true,
+		n: 24
+	},
+	{
+		label: "7D",
+		hours: false,
+		n: 7
+	},
+	{
+		label: "30D",
+		hours: false,
+		n: 30
+	},
+	{
+		label: "90D",
+		hours: false,
+		n: 90
+	}
+];
+function count(value) {
+	const v = Math.round(Number(value) || 0);
+	const a = Math.abs(v);
+	const short = (x) => {
+		if (Math.abs(x) >= 100) return String(Math.floor(x));
+		return (Math.floor(x * 10) / 10).toFixed(1).replace(/\.0$/, "");
+	};
+	if (a < 1e4) return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+	if (a < 1e6) return `${short(v / 1e3)}k`;
+	if (a < 1e9) return `${short(v / 1e6)}M`;
+	return `${short(v / 1e9)}B`;
+}
+function percent(fraction) {
+	const p = Math.abs(fraction * 100);
+	if (p >= 10 || p === 0) return `${Math.round(p)}%`;
+	if (p >= .1) {
+		const s = p.toFixed(1);
+		return `${s.endsWith(".0") ? s.slice(0, -2) : s}%`;
+	}
+	return "<0.1%";
+}
+function duration(sec) {
+	const s = Math.round(Number(sec) || 0);
+	if (s < 60) return `${s}s`;
+	if (s < 3600) return `${Math.floor(s / 60)}m ${String(s % 60).padStart(2, "0")}s`;
+	return `${Math.floor(s / 3600)}h ${String(Math.floor(s % 3600 / 60)).padStart(2, "0")}m`;
+}
+function change(cur, prev) {
+	if (prev === 0 || Number.isNaN(prev)) return [0, false];
+	return [(cur - prev) / prev, true];
+}
+function spanWindow(sp, now) {
+	const from = new Date(now);
+	const buckets = [];
+	if (sp.hours) {
+		from.setMinutes(0, 0, 0);
+		from.setHours(from.getHours() - (sp.n - 1));
+	} else {
+		from.setHours(0, 0, 0, 0);
+		from.setDate(from.getDate() - (sp.n - 1));
+	}
+	for (let i = 0; i < sp.n; i++) {
+		const bucket = new Date(from);
+		if (sp.hours) bucket.setHours(from.getHours() + i);
+		else bucket.setDate(from.getDate() + i);
+		buckets.push(bucket);
+	}
+	return [
+		from.getTime(),
+		now.getTime(),
+		buckets
+	];
+}
+function parseTime(raw) {
+	if (raw == null) return null;
+	if (typeof raw === "number") return new Date(raw);
+	const s = String(raw).trim();
+	const parsed = new Date(s);
+	if (!Number.isNaN(parsed.getTime()) && (s.includes("T") || s.includes("Z"))) return parsed;
+	const wall = s.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?/);
+	if (wall) return new Date(+wall[1], +wall[2] - 1, +wall[3], +wall[4], +wall[5], +(wall[6] || 0));
+	const dateOnly = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+	if (dateOnly) return new Date(+dateOnly[1], +dateOnly[2] - 1, +dateOnly[3]);
+	return null;
+}
+function bucketize(points, buckets, hours) {
+	const out = Array.from({ length: buckets.length }, () => 0);
+	const key = (d) => hours ? `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}-${d.getHours()}` : `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+	const idx = new Map(buckets.map((bucket, i) => [key(bucket), i]));
+	for (const point of points ?? []) {
+		const time = parseTime(point.x);
+		if (!time) continue;
+		const i = idx.get(key(time));
+		if (i !== void 0) out[i] += Number(point.y) || 0;
+	}
+	return out;
+}
+// src/state.ts
+var EMPTY_STATS = {
+	visitors: 0,
+	visits: 0,
+	pageviews: 0,
+	bounce_rate: 0,
+	visit_duration: 0
+};
+var METRICS = [
+	"visitors",
+	"visits",
+	"pageviews",
+	"bounce_rate",
+	"visit_duration"
+];
+function loadConfig() {
+	const base = {
+		range: 0,
+		notifyEnabled: false,
+		notifyThreshold: 100
+	};
+	try {
+		const parsed = JSON.parse(localStorage.getItem("plausible.cfg") || "{}");
+		Object.assign(base, parsed);
+	} catch {}
+	base.range = Math.min(Math.max(base.range | 0, 0), SPANS.length - 1);
+	base.notifyEnabled = base.notifyEnabled === true;
+	if (!Number.isSafeInteger(base.notifyThreshold) || base.notifyThreshold < 0) base.notifyThreshold = 100;
+	return base;
+}
+var cfg = signal(loadConfig());
+function saveCfg() {
+	try {
+		localStorage.setItem("plausible.cfg", JSON.stringify(cfg.value));
+	} catch {}
+}
+var alertLatched = false;
+var notifyDraft = signal(String(cfg.value.notifyThreshold));
+var notifyError = signal("");
+function patchCfg(patch) {
+	const old = cfg.value;
+	const next = {
+		...old,
+		...patch
+	};
+	if (old.notifyEnabled !== next.notifyEnabled || old.notifyThreshold !== next.notifyThreshold) alertLatched = false;
+	cfg.value = next;
+	saveCfg();
+}
+function saveThreshold(value = notifyDraft.value) {
+	notifyDraft.value = String(value);
+	const n = Number(notifyDraft.value);
+	if (!notifyDraft.value.trim() || !Number.isSafeInteger(n) || n < 0) {
+		notifyError.value = tr("Enter a non-negative whole number.");
+		return;
+	}
+	notifyError.value = "";
+	if (n !== cfg.value.notifyThreshold) patchCfg({ notifyThreshold: n });
+}
+function optionalSecret(name) {
+	try {
+		return $metrix.secret(name) || "";
+	} catch {
+		return "";
+	}
+}
+function emptySite() {
+	return {
+		cur: { ...EMPTY_STATS },
+		prev: { ...EMPTY_STATS },
+		views: [],
+		visitors: [],
+		live: null,
+		pages: null,
+		sources: null,
+		countries: null,
+		loaded: false,
+		statsAvailable: false,
+		seriesAvailable: false,
+		err: ""
+	};
+}
+var session = {
+	key: null,
+	base: "",
+	site: "",
+	apiKey: ""
+};
+var site = signal(emptySite());
+var page = signal("settings");
+var loading = signal(0);
+var loadedAt = signal(0);
+var buckets = signal([]);
+var gen = 0;
+var controller = null;
+var rangeCache = /* @__PURE__ */ new Map();
+var configured = () => Boolean(session.base && session.site && session.apiKey);
+var sessionSite = () => session.site;
+var dashboardURL = () => configured() ? `${session.base}/${encodeURIComponent(session.site)}` : "";
+function showSettings() {
+	page.value = "settings";
+}
+function back() {
+	page.value = "site";
+}
+function initEndpoints(env) {
+	const inputs = env?.inputs ?? {};
+	const rawBase = inputs.baseURL;
+	const rawSite = inputs.siteId;
+	const base = (typeof rawBase === "string" ? rawBase : "").trim().replace(/\/+$/, "");
+	const siteId = (typeof rawSite === "string" ? rawSite : "").trim();
+	const apiKey = optionalSecret("apiKey").trim();
+	const key = `${base}\n${siteId}\n${apiKey}`;
+	if (key === session.key) return;
+	session = {
+		key,
+		base,
+		site: siteId,
+		apiKey
+	};
+	gen++;
+	if (controller) controller.abort();
+	controller = null;
+	rangeCache.clear();
+	alertLatched = false;
+	batch(() => {
+		site.value = emptySite();
+		loadedAt.value = 0;
+		loading.value = 0;
+		page.value = configured() ? "site" : "settings";
+	});
+}
+function redact(msg, secret) {
+	const text = String(msg);
+	return (secret ? text.split(secret).join("•••") : text).slice(0, 200);
+}
+function httpError(status, body) {
+	if (status === 401) return tr("The API key was rejected.");
+	if (status === 402) return tr("This Plausible plan has no Stats API access.");
+	if (status === 404) return tr("Plausible API not found. Check the API base URL.");
+	if (status === 429) return tr("Plausible rate limit reached. Try again later.");
+	try {
+		const parsed = JSON.parse(body);
+		if (parsed.error) return redact(parsed.error, session.apiKey);
+	} catch {}
+	return fill(tr("Plausible request failed: HTTP {status}"), { status });
+}
+async function query(body, signal) {
+	const res = await fetch(`${session.base}/api/v2/query`, {
+		method: "POST",
+		headers: {
+			Authorization: `Bearer ${session.apiKey}`,
+			"Content-Type": "application/json"
+		},
+		body: JSON.stringify({
+			site_id: session.site,
+			...body
+		}),
+		signal
+	});
+	const text = await res.text();
+	if (!res.ok) throw new Error(httpError(res.status, text));
+	let data;
+	try {
+		data = JSON.parse(text);
+	} catch {
+		throw new Error(tr("Invalid Plausible response."));
+	}
+	if (!data || typeof data !== "object" || !Array.isArray(data.results)) throw new Error(tr("Invalid Plausible response."));
+	return data.results;
+}
+var pad = (n) => String(n).padStart(2, "0");
+var day = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+function instant(d) {
+	const off = -d.getTimezoneOffset();
+	const sign = off >= 0 ? "+" : "-";
+	const a = Math.abs(off);
+	return `${day(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}${sign}${pad(Math.floor(a / 60))}:${pad(a % 60)}`;
+}
+function ranges(sp, from, now) {
+	if (sp.hours) {
+		const len = now.getTime() - from;
+		return [[instant(new Date(from)), instant(now)], [instant(new Date(from - len)), instant(/* @__PURE__ */ new Date(from - 1e3))]];
+	}
+	const a = new Date(from);
+	const b = new Date(from);
+	a.setDate(a.getDate() - sp.n);
+	b.setDate(b.getDate() - 1);
+	return [[day(new Date(from)), day(now)], [day(a), day(b)]];
+}
+function metric(value) {
+	if (typeof value !== "number" && typeof value !== "string" || String(value).trim() === "" || !Number.isFinite(Number(value)) || Number(value) < 0) throw new Error(tr("Invalid Plausible response."));
+	return Number(value);
+}
+function statsOf(rows) {
+	const m = rows[0]?.metrics;
+	if (!Array.isArray(m) || m.length < METRICS.length) throw new Error(tr("Invalid Plausible response."));
+	return {
+		visitors: metric(m[0]),
+		visits: metric(m[1]),
+		pageviews: metric(m[2]),
+		bounce_rate: metric(m[3]),
+		visit_duration: metric(m[4])
+	};
+}
+async function liveCount(signal) {
+	const now = /* @__PURE__ */ new Date();
+	return metric((await query({
+		metrics: ["visitors"],
+		date_range: [instant(/* @__PURE__ */ new Date(now.getTime() - 3e5)), instant(now)]
+	}, signal))[0]?.metrics?.[0]);
+}
+var textValue = (value) => typeof value === "string" || typeof value === "number" ? String(value) : "";
+var timeValue = (value) => typeof value === "string" || typeof value === "number" ? value : null;
+async function top(dimension, metricName, range, signal) {
+	return (await query({
+		metrics: [metricName],
+		date_range: range,
+		dimensions: [dimension],
+		order_by: [[metricName, "desc"]],
+		pagination: { limit: 6 }
+	}, signal)).map((row) => ({
+		x: textValue(row.dimensions?.[0]),
+		y: metric(row.metrics?.[0])
+	}));
+}
+function patchSite(patch) {
+	site.value = {
+		...site.value,
+		...patch
+	};
+}
+var stale = () => loadedAt.value === 0 || Date.now() - loadedAt.value > 6e4;
+function launch(task) {
+	Promise.resolve(task).catch(() => {});
+}
+function launchRefresh() {
+	launch(refresh());
+}
+function launchLiveRefresh() {
+	launch(refreshLive());
+}
+function evaluateAlert(n) {
+	if (!cfg.value.notifyEnabled) return;
+	if (n <= cfg.value.notifyThreshold) {
+		alertLatched = false;
+		return;
+	}
+	if (alertLatched) return;
+	alertLatched = true;
+	if (typeof Notification !== "function") return;
+	const body = fill(tr("Above {threshold} on {site}."), {
+		threshold: cfg.value.notifyThreshold,
+		site: session.site
+	});
+	try {
+		new Notification(`Plausible · ${fill(tr("{n} online"), { n })}`, {
+			body,
+			tag: "live-visitors",
+			silent: true
+		});
+	} catch {}
+}
+async function refresh() {
+	if (!configured()) return;
+	if (controller) controller.abort();
+	const ctl = new AbortController();
+	controller = ctl;
+	const timer = setTimeout(() => ctl.abort(new Error(tr("The request timed out."))), 15e3);
+	const currentGen = ++gen;
+	const sp = SPANS[cfg.value.range];
+	const now = /* @__PURE__ */ new Date();
+	const [from, , bks] = spanWindow(sp, now);
+	const [cur, prev] = ranges(sp, from, now);
+	loading.value = 1;
+	$metrix.invalidate();
+	const sig = ctl.signal;
+	const [curRes, prevRes, seriesRes, liveRes, pagesRes, sourcesRes, countriesRes] = await Promise.allSettled([
+		query({
+			metrics: METRICS,
+			date_range: cur
+		}, sig).then(statsOf),
+		query({
+			metrics: METRICS,
+			date_range: prev
+		}, sig).then(statsOf),
+		query({
+			metrics: ["visitors", "pageviews"],
+			date_range: cur,
+			dimensions: [sp.hours ? "time:hour" : "time:day"]
+		}, sig),
+		liveCount(sig),
+		top("event:page", "pageviews", cur, sig),
+		top("visit:source", "visitors", cur, sig),
+		top("visit:country_name", "visitors", cur, sig)
+	]);
+	clearTimeout(timer);
+	if (currentGen !== gen) return;
+	controller = null;
+	const failed = [
+		curRes,
+		prevRes,
+		seriesRes,
+		liveRes,
+		pagesRes,
+		sourcesRes,
+		countriesRes
+	].find((item) => item.status === "rejected");
+	const prevSite = site.value;
+	const reason = failed?.reason;
+	const next = {
+		loaded: true,
+		err: failed ? String(reason?.message || failed.reason) : ""
+	};
+	if (curRes.status === "fulfilled" && prevRes.status === "fulfilled") {
+		next.cur = curRes.value;
+		next.prev = prevRes.value;
+		next.statsAvailable = true;
+	}
+	const nextBuckets = seriesRes.status === "fulfilled" ? bks : null;
+	if (seriesRes.status === "fulfilled") {
+		const rows = seriesRes.value;
+		const pts = (k) => rows.map((row) => ({
+			x: timeValue(row.dimensions?.[0]),
+			y: row.metrics?.[k]
+		}));
+		next.visitors = bucketize(pts(0), bks, sp.hours);
+		next.views = bucketize(pts(1), bks, sp.hours);
+		next.seriesAvailable = true;
+	}
+	if (liveRes.status === "fulfilled") next.live = liveRes.value;
+	next.pages = pagesRes.status === "fulfilled" ? pagesRes.value : prevSite.pages ?? [];
+	next.sources = sourcesRes.status === "fulfilled" ? sourcesRes.value : prevSite.sources ?? [];
+	next.countries = countriesRes.status === "fulfilled" ? countriesRes.value : prevSite.countries ?? [];
+	batch(() => {
+		loading.value = 0;
+		if (nextBuckets) buckets.value = nextBuckets;
+		site.value = {
+			...prevSite,
+			...next
+		};
+		if (!failed) loadedAt.value = Date.now();
+	});
+	if (liveRes.status === "fulfilled") evaluateAlert(liveRes.value);
+	$metrix.invalidate();
+}
+async function refreshLive() {
+	if (!configured() || loading.value > 0) return;
+	const currentGen = gen;
+	const ctl = new AbortController();
+	const timer = setTimeout(() => ctl.abort(), 15e3);
+	try {
+		const n = await liveCount(ctl.signal);
+		if (currentGen !== gen) return;
+		patchSite({ live: n });
+		evaluateAlert(n);
+		$metrix.invalidate();
+	} catch {} finally {
+		clearTimeout(timer);
+	}
+}
+function setRange(index) {
+	if (index < 0 || index >= SPANS.length || index === cfg.value.range) return;
+	rangeCache.set(cfg.value.range, {
+		site: site.value,
+		buckets: buckets.value,
+		loadedAt: loadedAt.value
+	});
+	patchCfg({ range: index });
+	const hit = rangeCache.get(index);
+	gen++;
+	if (controller) controller.abort();
+	controller = null;
+	batch(() => {
+		loading.value = 0;
+		site.value = hit ? hit.site : {
+			...emptySite(),
+			live: site.value.live
+		};
+		buckets.value = hit ? hit.buckets : [];
+		loadedAt.value = hit ? hit.loadedAt : 0;
+	});
+	if (stale()) launchRefresh();
+	$metrix.invalidate();
+}
+// src/bridge.ts
+var doc = undom();
+globalThis.document = doc;
+var nodeProto = Object.getPrototypeOf(doc.body);
+if (typeof nodeProto.contains !== "function") nodeProto.contains = function contains(target) {
+	for (let node = target; node; node = node.parentNode) if (node === this) return true;
+	return false;
+};
+try {
+	const textNode = doc.createTextNode("");
+	if (!("data" in textNode)) Object.defineProperty(Object.getPrototypeOf(textNode), "data", {
+		get() {
+			return this.nodeValue;
+		},
+		set(value) {
+			this.nodeValue = value;
+		}
+	});
+} catch {}
+var root = doc.createElement("root");
+doc.body.appendChild(root);
+var pendingRender = false;
+options.debounceRendering = (cb) => {
+	if (pendingRender) return;
+	pendingRender = true;
+	Promise.resolve().then(() => {
+		pendingRender = false;
+		cb();
+		if (typeof $metrix !== "undefined") $metrix.invalidate();
+	});
+};
+var xpropSeq = 0;
+var xpropRegistry = /* @__PURE__ */ new Map();
+function C(type, props, ...children) {
+	if (typeof type === "function") return h(type, props ?? null, ...children);
+	const scalar = {};
+	const complex = {};
+	for (const key of Object.keys(props ?? {})) {
+		const value = props?.[key];
+		if (value === null || value === void 0) continue;
+		if (key === "key") {
+			scalar.xkey = value;
+			continue;
+		}
+		if (typeof value === "boolean" || typeof value === "object") complex[key] = value;
+		else scalar[key] = value;
+	}
+	if (Object.keys(complex).length > 0) {
+		const id = `xp${++xpropSeq}`;
+		xpropRegistry.set(id, complex);
+		scalar.xprops = id;
+	}
+	return h(type, {
+		...scalar,
+		xtype: type
+	}, ...children);
+}
+var EVENT_NAME = { onInput: "onChange" };
+var SKIP_OWN = /* @__PURE__ */ new Set([
+	"nodeType",
+	"nodeName",
+	"childNodes",
+	"attributes",
+	"__handlers",
+	"style",
+	"parentNode",
+	"__e",
+	"__a",
+	"namespace",
+	"xtype",
+	"xprops",
+	"xkey",
+	"ownerSVGElement",
+	"data",
+	"innerHTML"
+]);
+function domToTree(el, usedProps) {
+	if (el == null) return null;
+	if (el.nodeType === 3) return el.data != null ? el.data : el.nodeValue ?? "";
+	const props = {};
+	let key;
+	for (const prop of Object.keys(el)) {
+		if (SKIP_OWN.has(prop)) continue;
+		const value = el[prop];
+		if (value === void 0 || typeof value === "function") continue;
+		if (value !== null && typeof value === "object") continue;
+		props[prop] = value;
+	}
+	for (const attr of el.attributes) {
+		if (attr.name === "xtype" || attr.name === "xprops" || attr.name in props) continue;
+		if (attr.name === "xkey") {
+			key = attr.value;
+			continue;
+		}
+		props[attr.name] = attr.value;
+	}
+	const xid = el.getAttributeNS(null, "xprops");
+	if (xid && xpropRegistry.has(xid)) {
+		usedProps.add(xid);
+		Object.assign(props, xpropRegistry.get(xid));
+	}
+	if (el.__e) for (const eventKey of Object.keys(el.__e)) {
+		const fn = el.__e[eventKey];
+		if (typeof fn !== "function") continue;
+		props[EVENT_NAME[eventKey] ?? eventKey] = fn;
+	}
+	const node = {
+		type: el.getAttributeNS(null, "xtype") || el.nodeName.charAt(0) + el.nodeName.slice(1).toLowerCase(),
+		props,
+		children: []
+	};
+	if (key) node.key = key;
+	for (const child of el.childNodes) {
+		const rendered = domToTree(child, usedProps);
+		if (rendered === null || rendered === void 0) continue;
+		node.children.push(rendered);
+	}
+	return node;
+}
+function renderRootChildren(vnode) {
+	render$1(vnode, root);
+	const children = [];
+	const usedProps = /* @__PURE__ */ new Set();
+	for (const child of root.childNodes) {
+		const node = domToTree(child, usedProps);
+		if (node !== null && node !== void 0) children.push(node);
+	}
+	for (const id of xpropRegistry.keys()) if (!usedProps.has(id)) xpropRegistry.delete(id);
+	return children;
+}
+// src/icons.ts
+var BRAND = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><path fill=\"currentColor\" d=\"M27.283 12.301c-.546 5.228-5.116 9.114-10.373 9.114h-2.024V26.2a4.8 4.8 0 0 1-4.8 4.8H6.34a1.68 1.68 0 0 1-1.68-1.68v-9.851l2.52-3.535a1.68 1.68 0 0 1 2.018-.574l1.432.6a1.676 1.676 0 0 0 2.013-.573L16 10.678a1.67 1.67 0 0 1 2.008-.57l2.76 1.16a1.67 1.67 0 0 0 2.01-.57l3.23-4.532a10.2 10.2 0 0 1 1.274 6.135\"/><path fill=\"currentColor\" d=\"M6.306 15.436c.412-.577 1.01-1.021 1.707-1.155a2.7 2.7 0 0 1 1.574.157l1.432.6q.125.052.258.052a.68.68 0 0 0 .552-.284l3.297-4.622c.412-.577 1.01-1.02 1.706-1.154a2.7 2.7 0 0 1 1.564.157l2.76 1.16q.126.053.26.053a.68.68 0 0 0 .55-.283l3.46-4.854A10.19 10.19 0 0 0 17.132 1H6.34a1.68 1.68 0 0 0-1.68 1.68v15.066z\"/><defs><linearGradient id=\"a\" x1=\"12.081\" x2=\"18.397\" y1=\"12.272\" y2=\"23.325\" gradientUnits=\"userSpaceOnUse\"><stop stop-color=\"#909cf7\"/><stop offset=\"1\" stop-color=\"#4b38d8\"/></linearGradient><linearGradient id=\"b\" x1=\"8.652\" x2=\"15.161\" y1=\".321\" y2=\"11.711\" gradientUnits=\"userSpaceOnUse\"><stop stop-color=\"#909cf7\"/><stop offset=\"1\" stop-color=\"#4b38d8\"/></linearGradient></defs></svg>";
+var ICON = {
+	refresh: "ri:refresh-line",
+	settings: "ri:settings-3-line",
+	back: "ri:arrow-left-s-line",
+	external: "ri:arrow-right-up-line",
+	up: "ri:arrow-up-line",
+	down: "ri:arrow-down-line",
+	alert: "ri:error-warning-line",
+	page: "ri:file-text-line",
+	source: "ri:links-line",
+	globe: "ri:global-line"
+};
+// src/views.ts
+var K = {
+	muted: "textMuted",
+	faint: "textMuted",
+	hover: "surfaceHover",
+	press: "surfacePressed",
+	up: "success",
+	down: "danger",
+	viewsBar: "accentSubtle",
+	accent: "accent",
+	text: "text"
+};
+var GUT = 16;
+var PANEL_W = 360;
+var TX = (text, props) => C("Text", props ?? {}, String(text));
+function IconEl(props) {
+	const size = props.size || 14;
+	return C("Icon", {
+		...props.name ? { name: props.name } : { svg: props.svg },
+		fontSize: size,
+		width: size,
+		height: size,
+		shrink: 0,
+		...props.color ? { textColor: props.color } : {},
+		label: props.label,
+		tooltip: props.tip
+	});
+}
+var skeleton = (w, hgt, extra) => C("Box", {
+	width: w,
+	height: hgt,
+	radius: 4,
+	background: K.hover,
+	...extra
+});
+function IconButton(props) {
+	const icon = props.busy ? C("Icon", {
+		name: props.name,
+		fontSize: 15,
+		width: 15,
+		height: 15,
+		shrink: 0,
+		textColor: K.muted,
+		label: props.label,
+		keyframes: {
+			duration: 900,
+			repeat: -1,
+			ease: "linear",
+			frames: [{
+				at: 0,
+				rotate: 0
+			}, {
+				at: 1,
+				rotate: 360
+			}]
+		}
+	}) : C(IconEl, {
+		name: props.name,
+		size: 15,
+		color: K.muted
+	});
+	return C("Column", {
+		width: 28,
+		height: 28,
+		center: true,
+		radius: 7,
+		label: props.label,
+		tooltip: props.tip || props.label,
+		cursor: "pointer",
+		hover: { background: K.hover },
+		pressed: { background: K.press },
+		onClick: props.onClick,
+		key: props.k
+	}, icon);
+}
+function TextButton(props) {
+	return C("Row", {
+		padding: [4, 8],
+		gap: 3,
+		radius: 6,
+		fontSize: 12,
+		fontWeight: 500,
+		alignItems: "center",
+		textColor: K.muted,
+		cursor: "pointer",
+		hover: {
+			background: K.hover,
+			textColor: K.text
+		},
+		pressed: {
+			background: K.press,
+			textColor: K.text
+		},
+		label: props.label,
+		onClick: props.onClick,
+		key: props.k
+	}, C(IconEl, {
+		name: props.name,
+		size: 14
+	}), TX(props.label, { noWrap: true }));
+}
+function Delta(props) {
+	const [fraction, ok] = change(props.cur, props.prev);
+	const base = {
+		gap: 1,
+		alignItems: "center",
+		fontSize: props.size || 11,
+		fontWeight: 500,
+		fontFeatures: "tnum"
+	};
+	if (!ok && props.cur === 0) return C("Row", {
+		...base,
+		textColor: K.faint
+	}, TX("—"));
+	if (!ok) return C("Row", {
+		...base,
+		textColor: K.faint
+	}, TX(tr("new"), { noWrap: true }));
+	if (Math.abs(fraction) < .005) return C("Row", {
+		...base,
+		textColor: K.muted
+	}, TX("0%"));
+	const good = fraction > 0 !== Boolean(props.worse);
+	return C("Row", {
+		...base,
+		textColor: good ? K.up : K.down,
+		label: fill(tr(fraction > 0 ? "up {p}" : "down {p}"), { p: percent(fraction) })
+	}, C(IconEl, {
+		name: fraction > 0 ? ICON.up : ICON.down,
+		size: 10
+	}), TX(percent(fraction), { noWrap: true }));
+}
+function Live(props) {
+	if (props.n === null || props.n === void 0) return null;
+	const n = props.n | 0;
+	return C("Row", {
+		gap: 5,
+		alignItems: "center",
+		fontSize: 11,
+		tooltip: fill(tr(n === 1 ? "{n} visitor in the last 5 minutes" : "{n} visitors in the last 5 minutes"), { n })
+	}, C("Box", {
+		width: 6,
+		height: 6,
+		radius: 3,
+		background: n > 0 ? K.up : K.faint
+	}), TX(fill(tr("{n} online"), { n: count(n) }), {
+		fontFeatures: "tnum",
+		noWrap: true,
+		textColor: n > 0 ? K.up : K.muted,
+		fontWeight: n > 0 ? 500 : void 0
+	}));
+}
+function rangeChanged(value) {
+	setRange(SPANS.findIndex((span) => span.label === value));
+}
+function Header() {
+	const url = dashboardURL();
+	return C("Column", { gap: 0 }, C("Row", {
+		padding: [
+			12,
+			12,
+			8,
+			GUT
+		],
+		gap: 4
+	}, C("Segmented", {
+		key: "range",
+		options: SPANS.map((span) => span.label),
+		value: SPANS[cfg.value.range].label,
+		label: tr("Range"),
+		onChange: rangeChanged
+	}), C("Spacer"), C(IconButton, {
+		k: "refresh",
+		name: ICON.refresh,
+		label: tr("Refresh"),
+		busy: loading.value > 0,
+		onClick: launchRefresh
+	}), url ? C(IconButton, {
+		k: "open",
+		name: ICON.external,
+		label: tr("Open in Plausible"),
+		tip: url,
+		onClick: () => $metrix.openURL(url)
+	}) : null, C(IconButton, {
+		k: "settings",
+		name: ICON.settings,
+		label: tr("Settings"),
+		onClick: showSettings
+	})), C("Divider"));
+}
+function Problem(props) {
+	return C("Column", {
+		grow: 1,
+		center: true,
+		gap: 8,
+		padding: [24, 32]
+	}, C(IconEl, {
+		name: ICON.alert,
+		size: 22,
+		color: K.down
+	}), TX(props.title, {
+		fontSize: 14,
+		fontWeight: 600,
+		textAlign: "center"
+	}), TX(props.detail, {
+		fontSize: 12,
+		textColor: K.muted,
+		textAlign: "center",
+		lineHeight: 1.35
+	}), C("Row", { margin: [
+		6,
+		0,
+		0,
+		0
+	] }, C("Button", {
+		key: "retry",
+		onClick: launchRefresh
+	}, tr("Try again"))));
+}
+var perVisit = (st) => st.visits ? st.pageviews / st.visits : 0;
+var bounce = (st) => (st.bounce_rate || 0) / 100;
+function metricCells(s) {
+	return [
+		{
+			label: tr("Visitors"),
+			value: count(s.cur.visitors),
+			cur: s.cur.visitors,
+			prev: s.prev.visitors
+		},
+		{
+			label: tr("Visits"),
+			value: count(s.cur.visits),
+			cur: s.cur.visits,
+			prev: s.prev.visits
+		},
+		{
+			label: tr("Views"),
+			value: count(s.cur.pageviews),
+			cur: s.cur.pageviews,
+			prev: s.prev.pageviews
+		},
+		{
+			label: tr("Views per visit"),
+			value: perVisit(s.cur).toFixed(1),
+			cur: perVisit(s.cur),
+			prev: perVisit(s.prev)
+		},
+		{
+			label: tr("Bounce rate"),
+			value: percent(bounce(s.cur)),
+			cur: bounce(s.cur),
+			prev: bounce(s.prev),
+			worse: true
+		},
+		{
+			label: tr("Visit duration"),
+			value: duration(s.cur.visit_duration),
+			cur: s.cur.visit_duration,
+			prev: s.prev.visit_duration
+		}
+	];
+}
+var siteMetrics = computed(() => metricCells(site.value));
+function metricsGrid(s) {
+	const cells = siteMetrics.value;
+	return C("Grid", {
+		columns: 3,
+		fillWidth: true,
+		minWidth: 0,
+		gapX: 12,
+		gapY: 18
+	}, cells.map((cell) => C("Column", {
+		gap: 3,
+		minWidth: 0,
+		fillWidth: true,
+		key: cell.label
+	}, TX(cell.label, {
+		fontSize: 11,
+		textColor: K.muted,
+		singleLine: true,
+		minWidth: 0,
+		shrink: 1
+	}), !s.loaded ? [skeleton(48, 16, { margin: [2, 0] }), skeleton(28, 9)] : [TX(cell.value, {
+		fontSize: 17,
+		fontWeight: 600,
+		fontFeatures: "tnum",
+		singleLine: true,
+		minWidth: 0,
+		letterSpacing: -.2
+	}), C(Delta, {
+		cur: cell.cur,
+		prev: cell.prev,
+		worse: cell.worse
+	})])));
+}
+var legend = (color, label) => C("Row", {
+	gap: 5,
+	alignItems: "center"
+}, C("Box", {
+	width: 8,
+	height: 8,
+	radius: 2,
+	background: color
+}), TX(label, { noWrap: true }));
+function DetailChart(props) {
+	const s = props.s;
+	const bks = buckets.value;
+	if (bks.length === 0 || s.views.length !== bks.length || s.visitors.length !== bks.length) return C("Box", {
+		height: 172,
+		radius: 8,
+		background: K.hover
+	});
+	return C("Column", { gap: 8 }, C("Row", {
+		gap: 12,
+		fontSize: 11,
+		textColor: K.muted
+	}, legend(K.accent, tr("Visitors")), legend(K.viewsBar, tr("Views")), C("Spacer")), C("Chart", {
+		type: "bar",
+		xKind: "time",
+		height: 150,
+		fillWidth: true,
+		minWidth: 0,
+		hover: true,
+		label: tr(SPANS[cfg.value.range].hours ? "Visitors and views by hour" : "Visitors and views by day"),
+		series: [{
+			name: tr("Views"),
+			color: K.viewsBar,
+			points: bks.map((bucket, index) => ({
+				x: bucket.getTime(),
+				y: s.views[index]
+			}))
+		}, {
+			name: tr("Visitors"),
+			color: K.accent,
+			points: bks.map((bucket, index) => ({
+				x: bucket.getTime(),
+				y: s.visitors[index]
+			}))
+		}]
+	}));
+}
+function Breakdown(props) {
+	const rows = props.rows;
+	return C("Column", {
+		gap: 4,
+		key: props.k
+	}, C("Row", {
+		gap: 6,
+		alignItems: "center",
+		fontSize: 12,
+		fontWeight: 500,
+		textColor: K.faint,
+		padding: [
+			0,
+			0,
+			2,
+			0
+		]
+	}, C(IconEl, {
+		name: props.icon,
+		size: 13
+	}), TX(props.title, { grow: 1 }), TX(props.unit)), rows === null ? [
+		0,
+		1,
+		2
+	].map((i) => C("Row", {
+		key: i,
+		height: 26,
+		alignItems: "center"
+	}, skeleton(160 - i * 36, 10))) : rows.length === 0 ? TX("—", {
+		fontSize: 12,
+		textColor: K.faint,
+		padding: [4, 8]
+	}) : rows.map((row, i) => {
+		const topY = Math.max(Number(rows[0].y) || 0, 1);
+		const share = Math.max(0, Math.min(100, (Number(row.y) || 0) / topY * 100));
+		return C("Box", {
+			key: i,
+			height: 26
+		}, C("Box", {
+			absolute: true,
+			top: 0,
+			bottom: 0,
+			left: 0,
+			widthPercent: share,
+			radius: 5,
+			background: K.accent,
+			opacity: .1
+		}), C("Row", {
+			fill: true,
+			padding: [0, 8],
+			gap: 8,
+			alignItems: "center",
+			fontSize: 12
+		}, TX(String(row.x || tr("Unknown")), {
+			singleLine: true,
+			minWidth: 0,
+			grow: 1,
+			shrink: 1,
+			tooltip: String(row.x)
+		}), TX(count(row.y), {
+			fontFeatures: "tnum",
+			textColor: K.muted,
+			noWrap: true
+		})));
+	}));
+}
+function SitePage() {
+	const s = site.value;
+	if (s.loaded && s.err && !s.statsAvailable && !s.seriesAvailable) return [C(Header), C(Problem, {
+		title: tr("Couldn't load stats"),
+		detail: s.err
+	})];
+	return [C(Header), C("Scroll", {
+		key: "detail",
+		grow: 1,
+		minHeight: 0,
+		fillWidth: true,
+		padding: [
+			14,
+			GUT,
+			GUT,
+			GUT
+		],
+		gap: 18
+	}, C("Row", {
+		gap: 8,
+		alignItems: "center"
+	}, TX(sessionSite(), {
+		fontSize: 17,
+		fontWeight: 650,
+		singleLine: true,
+		minWidth: 0,
+		shrink: 1
+	}), C("Spacer"), C(Live, { n: s.live })), s.err ? C("Row", {
+		gap: 6,
+		alignItems: "center",
+		fontSize: 12,
+		textColor: K.muted
+	}, C(IconEl, {
+		name: ICON.alert,
+		size: 14,
+		color: K.down
+	}), TX(s.err, {
+		grow: 1,
+		shrink: 1,
+		minWidth: 0
+	})) : null, !s.loaded || s.statsAvailable ? metricsGrid(s) : null, !s.loaded || s.seriesAvailable ? C(DetailChart, { s }) : null, C(Breakdown, {
+		k: "pages",
+		title: tr("Pages"),
+		unit: tr("Views"),
+		icon: ICON.page,
+		rows: s.pages
+	}), C(Breakdown, {
+		k: "sources",
+		title: tr("Sources"),
+		unit: tr("Visitors"),
+		icon: ICON.source,
+		rows: s.sources
+	}), C(Breakdown, {
+		k: "countries",
+		title: tr("Countries"),
+		unit: tr("Visitors"),
+		icon: ICON.globe,
+		rows: s.countries
+	}))];
+}
+function Mark(props) {
+	return C("Column", {
+		width: 44,
+		height: 44,
+		radius: 11,
+		background: K.accent,
+		center: true,
+		alignSelf: "start",
+		...props
+	}, C(IconEl, {
+		svg: BRAND,
+		size: 26,
+		color: "accentText"
+	}));
+}
+var section = (title, children) => C("Column", {
+	gap: 10,
+	shrink: 0,
+	key: title
+}, TX(title, {
+	fontSize: 11,
+	fontWeight: 500,
+	textColor: K.faint
+}), ...children);
+function SettingsPage() {
+	const connected = configured();
+	return [connected ? C("Row", { padding: [
+		12,
+		12,
+		4,
+		8
+	] }, C(TextButton, {
+		k: "back",
+		label: sessionSite(),
+		name: ICON.back,
+		onClick: back
+	})) : null, C("Scroll", {
+		key: "settings",
+		grow: 1,
+		minHeight: 0,
+		fillWidth: true,
+		padding: [
+			connected ? 4 : 28,
+			GUT,
+			GUT,
+			GUT
+		]
+	}, C("Column", {
+		gap: 20,
+		shrink: 0,
+		fillWidth: true,
+		minWidth: 0
+	}, C("Column", { gap: 4 }, connected ? TX(tr("Settings"), {
+		fontSize: 17,
+		fontWeight: 650
+	}) : [
+		C(Mark, { margin: [
+			0,
+			0,
+			12,
+			0
+		] }),
+		TX(tr("Connect to Plausible"), {
+			fontSize: 17,
+			fontWeight: 650
+		}),
+		TX(tr("Add the API base URL, site ID and a Stats API key in this dashboard's inputs."), {
+			fontSize: 12,
+			textColor: K.muted,
+			lineHeight: 1.4
+		})
+	]), section(tr("Notifications"), [
+		C("Row", {
+			gap: 8,
+			alignItems: "center"
+		}, TX(tr("Live visitor alerts"), {
+			grow: 1,
+			shrink: 1,
+			minWidth: 0
+		}), C("Switch", {
+			key: "notify-enabled",
+			label: tr("Notify once when live visitors rise above the threshold"),
+			tooltip: tr("Notify once when live visitors rise above the threshold"),
+			shrink: 0,
+			value: cfg.value.notifyEnabled,
+			onChange: (value) => patchCfg({ notifyEnabled: value })
+		})),
+		C("Row", {
+			gap: 8,
+			alignItems: "center"
+		}, TX(tr("Above"), {
+			textColor: K.muted,
+			shrink: 0
+		}), C("TextInput", {
+			key: "notify-threshold",
+			label: tr("Visitor threshold"),
+			placeholder: "100",
+			value: notifyDraft.value,
+			grow: 1,
+			shrink: 1,
+			minWidth: 0,
+			onChange: (value) => {
+				notifyDraft.value = String(value);
+				notifyError.value = "";
+			},
+			onSubmit: (value) => saveThreshold(value)
+		}), C("Button", {
+			key: "notify-save",
+			shrink: 0,
+			onClick: () => saveThreshold()
+		}, tr("Save"))),
+		notifyError.value ? TX(notifyError.value, {
+			fontSize: 12,
+			textColor: K.down
+		}) : null
+	])))];
+}
+function App() {
+	return page.value === "site" && configured() ? C(SitePage) : C(SettingsPage);
+}
+function panelTree() {
+	const children = renderRootChildren(h(App, null));
+	if (children.length === 0) children.push({
+		type: "Text",
+		props: { padding: 16 },
+		children: [tr("Loading Plausible…")]
+	});
+	return {
+		type: "Column",
+		props: {
+			fontSize: 13,
+			textColor: K.text,
+			preferredWidth: PANEL_W,
+			fill: true,
+			minWidth: 0,
+			minHeight: 0,
+			safeArea: true,
+			gap: 0,
+			shortcuts: {
+				"CmdOrCtrl+R": () => {
+					if (configured()) launchRefresh();
+				},
+				"CmdOrCtrl+1": () => {
+					if (configured()) setRange(0);
+				},
+				"CmdOrCtrl+2": () => {
+					if (configured()) setRange(1);
+				},
+				"CmdOrCtrl+3": () => {
+					if (configured()) setRange(2);
+				},
+				"CmdOrCtrl+4": () => {
+					if (configured()) setRange(3);
+				},
+				"CmdOrCtrl+,": () => {
+					if (configured()) showSettings();
+				},
+				Escape: () => {
+					if (configured()) back();
+				}
+			}
+		},
+		children
+	};
+}
+function widgetNode(type, props = {}, ...children) {
+	const flat = [];
+	const push = (items) => {
+		for (const item of items) if (Array.isArray(item)) push(item);
+		else if (item !== null && item !== void 0 && item !== false) flat.push(item);
+	};
+	push(children);
+	return {
+		type,
+		props,
+		children: flat
+	};
+}
+var widgetText = (text, props = {}) => widgetNode("Text", {
+	fontSize: 12,
+	...props
+}, String(text));
+function widgetDelta(metric) {
+	const [fraction, comparable] = change(metric.cur, metric.prev);
+	if (!comparable) return widgetText(metric.cur === 0 ? "—" : tr("new"), {
+		fontSize: 11,
+		color: "secondary"
+	});
+	if (Math.abs(fraction) < .005) return widgetText("0%", {
+		fontSize: 11,
+		color: "secondary"
+	});
+	const good = fraction > 0 !== Boolean(metric.worse);
+	return widgetText(`${fraction > 0 ? "↑ " : "↓ "}${percent(Math.abs(fraction))}`, {
+		fontSize: 11,
+		fontWeight: 500,
+		color: good ? "success" : "error"
+	});
+}
+var widgetPrimary = (metric, label, size) => widgetNode("Column", { gap: 2 }, widgetText(metric.value, {
+	fontSize: size,
+	fontWeight: 700,
+	maxLines: 1
+}), widgetNode("Row", {
+	gap: 6,
+	alignItems: "center"
+}, widgetText(label, {
+	fontSize: 11,
+	color: "secondary",
+	maxLines: 1
+}), widgetDelta(metric)));
+var widgetMetric = (metric) => widgetNode("Column", { gap: 2 }, widgetText(metric.label, {
+	fontSize: 11,
+	color: "secondary",
+	maxLines: 1
+}), widgetNode("Row", {
+	gap: 5,
+	alignItems: "center"
+}, widgetText(metric.value, {
+	fontSize: 15,
+	fontWeight: 600,
+	maxLines: 1
+}), widgetDelta(metric)));
+var widgetLive = (n) => n !== null && Number.isFinite(n) ? widgetText(`● ${fill(tr("{n} online"), { n: count(n) })}`, {
+	fontSize: 11,
+	fontWeight: 500,
+	color: n > 0 ? "success" : "secondary",
+	maxLines: 1
+}) : null;
+function widgetTrend(values, type, height) {
+	if (!values || values.length < 2) return null;
+	const step = Math.ceil(values.length / 60);
+	const points = [];
+	for (let i = 0; i < values.length; i += step) points.push(values.slice(i, i + step).reduce((a, b) => a + (b || 0), 0));
+	return widgetNode("Chart", {
+		type,
+		...height ? { height } : {},
+		series: [{
+			color: Math.max(...points) > 0 ? "accent" : "secondary",
+			points
+		}]
+	});
+}
+var widgetRanks = (title, unit, rows) => widgetNode("Column", { gap: 7 }, widgetNode("Row", { gap: 6 }, widgetText(title, {
+	fontSize: 11,
+	fontWeight: 600,
+	color: "secondary"
+}), widgetNode("Spacer"), widgetText(unit, {
+	fontSize: 11,
+	color: "secondary"
+})), rows.slice(0, 3).map((row) => widgetNode("Row", { gap: 8 }, widgetText(row.x || "/", { maxLines: 1 }), widgetNode("Spacer"), widgetText(count(row.y), { fontWeight: 600 }))));
+function widgetData() {
+	const s = site.value;
+	return {
+		title: sessionSite() || "Plausible",
+		ready: configured() && s.statsAvailable,
+		message: !configured() ? tr("Open Plausible to configure your account.") : s.err || tr("Loading statistics…"),
+		metrics: siteMetrics.value,
+		values: s.visitors,
+		chart: "bar",
+		live: s.live,
+		ranks: s.pages,
+		rankTitle: tr("Top pages"),
+		rankUnit: tr("Views")
+	};
+}
+function widgetSummary(family, d) {
+	const windows = $metrix.platform === "windows";
+	const heading = widgetNode("Row", {
+		gap: 6,
+		alignItems: "center"
+	}, widgetNode("Icon", {
+		svg: BRAND,
+		size: 14
+	}), widgetText(d.title, {
+		fontSize: 13,
+		fontWeight: 600,
+		maxLines: 1
+	}), widgetNode("Spacer"), widgetText(SPANS[cfg.value.range].label, {
+		fontSize: 11,
+		fontWeight: 600,
+		color: "secondary"
+	}));
+	if (!d.ready) return widgetNode("Column", { gap: 0 }, heading, widgetNode("Spacer"), widgetText(d.message, {
+		color: "secondary",
+		textAlign: "center"
+	}), widgetNode("Spacer"));
+	const [first, ...rest] = d.metrics;
+	const label = d.label || first.label;
+	const live = widgetLive(d.live);
+	const metrics = (list, cell) => widgetNode("Grid", {
+		columns: windows ? Math.max(1, Math.min(3, list.length)) : 3,
+		gap: 12
+	}, list.map(cell));
+	if (windows && family === "small") return widgetNode("Column", { gap: 8 }, heading, widgetNode("Row", {
+		gap: 12,
+		alignItems: "center"
+	}, widgetNode("Column", {
+		gap: 3,
+		width: 112
+	}, widgetPrimary(first, label, 28), live), widgetTrend(d.values, d.chart)));
+	if (family === "small") return widgetNode("Column", { gap: 8 }, heading, widgetNode("Column", { gap: 3 }, widgetPrimary(first, label, 30), live), widgetTrend(d.values, d.chart));
+	if (family === "medium" && !windows) return widgetNode("Column", { gap: 10 }, heading, widgetNode("Row", {
+		gap: 16,
+		alignItems: "end"
+	}, widgetNode("Column", {
+		gap: 3,
+		width: 124
+	}, widgetPrimary(first, label, 30), live), widgetTrend(d.values, d.chart)), metrics(rest.slice(0, 3), (m) => widgetNode("Column", { gap: 1 }, widgetText(m.value, {
+		fontSize: 13,
+		fontWeight: 600,
+		maxLines: 1
+	}), widgetText(m.label, {
+		fontSize: 11,
+		color: "secondary",
+		maxLines: 1
+	}))));
+	return widgetNode("Column", { gap: 12 }, heading, widgetNode("Row", {
+		gap: 8,
+		alignItems: "end"
+	}, widgetPrimary(first, label, 34), widgetNode("Spacer"), live), widgetTrend(d.values, d.chart), metrics(rest.slice(0, family === "medium" ? 3 : 6), widgetMetric), family === "large" && d.ranks && d.ranks.length > 1 ? widgetNode("Column", { gap: 10 }, widgetNode("Divider"), widgetRanks(d.rankTitle, d.rankUnit, d.ranks)) : null);
+}
+var notchText = (text, props = {}) => widgetNode("Text", {
+	fontSize: 12,
+	singleLine: true,
+	...props
+}, String(text));
+var notchMark = (size) => widgetNode("Icon", {
+	svg: BRAND,
+	width: size,
+	height: size,
+	fontSize: size,
+	textColor: "text"
+});
+function notchExpanded(d, live) {
+	if (!d.ready) return widgetNode("Column", {
+		padding: [16, 12],
+		fillWidth: true,
+		alignItems: "center"
+	}, notchText(d.message, {
+		textColor: K.muted,
+		textAlign: "center",
+		singleLine: false
+	}));
+	return widgetNode("Column", {
+		gap: 12,
+		padding: [10, 14],
+		fillWidth: true
+	}, widgetNode("Row", {
+		gap: 8,
+		alignItems: "center",
+		fillWidth: true
+	}, notchText(d.title, {
+		fontSize: 13,
+		fontWeight: 600,
+		grow: 1,
+		minWidth: 0
+	}), live === null ? null : notchText(fill(tr("{n} online"), { n: count(live) }), {
+		fontSize: 11,
+		textColor: live > 0 ? K.up : K.muted
+	}), notchText(SPANS[cfg.value.range].label, {
+		fontSize: 11,
+		textColor: K.muted
+	})), widgetNode("Grid", {
+		columns: 3,
+		gapX: 12,
+		gapY: 8,
+		fillWidth: true
+	}, d.metrics.slice(0, 3).map((m) => widgetNode("Column", {
+		gap: 1,
+		minWidth: 0
+	}, notchText(m.value, {
+		fontSize: 17,
+		fontWeight: 650,
+		fontFeatures: "tnum"
+	}), notchText(m.label, {
+		fontSize: 11,
+		textColor: K.muted
+	})))), d.values && d.values.length > 1 ? widgetNode("Chart", {
+		type: d.chart,
+		height: 56,
+		fillWidth: true,
+		axes: false,
+		grid: false,
+		hover: false,
+		appear: false,
+		series: [{
+			name: d.metrics[0].label,
+			color: K.accent,
+			points: d.values.map((y, x) => ({
+				x,
+				y: y || 0
+			}))
+		}]
+	}) : null);
+}
+function notchTree(d) {
+	const live = d.live !== null && Number.isFinite(d.live) ? d.live : null;
+	return {
+		compact: {
+			leading: notchMark(16),
+			trailing: live === null ? null : notchText(count(live), {
+				fontWeight: 650,
+				fontFeatures: "tnum",
+				textColor: live > 0 ? K.up : "text"
+			})
+		},
+		minimal: notchMark(15),
+		expanded: $metrix.outputs?.()?.notch === "expanded" ? notchExpanded(d, live) : void 0
+	};
+}
+function trayTree() {
+	const live = site.value.live;
+	const on = configured() && live !== null;
+	return {
+		icon: `data:image/svg+xml,${encodeURIComponent(BRAND)}`,
+		iconTemplate: true,
+		title: on ? count(live) : "",
+		tooltip: on ? fill(tr(live === 1 ? "{n} visitor online" : "{n} visitors online"), { n: count(live) }) : "Plausible",
+		error: site.value.err,
+		menu: [{
+			label: tr("Open Plausible"),
+			onClick: () => $metrix.togglePanel()
+		}, {
+			label: tr("Refresh"),
+			onClick: launchRefresh
+		}]
+	};
+}
+// src/index.ts
+var liveTimer = null;
+async function scheduled(env) {
+	initEndpoints(env);
+	if (liveTimer === null) liveTimer = setInterval(() => {
+		launchLiveRefresh();
+	}, 6e4);
+	if (!env.reason || env.reason === "initial") await refresh();
+	else launchRefresh();
+}
+function render(env) {
+	initEndpoints(env);
+	const data = widgetData();
+	return {
+		tray: trayTree(),
+		panel: panelTree(),
+		notch: notchTree(data),
+		widget: {
+			small: widgetSummary("small", data),
+			medium: widgetSummary("medium", data),
+			large: widgetSummary("large", data)
+		}
+	};
+}
+async function event(name, payload) {
+	if (name === "system" && payload?.type === "notification.click" && payload.tag === "live-visitors") {
+		back();
+		await $metrix.panel?.open().catch(() => {});
+		return;
+	}
+	if (name !== "lifecycle") return;
+	if (payload?.type === "start") {
+		await initLocale();
+		return;
+	}
+	if (payload?.type === "expand" && configured() && stale() && loading.value === 0) launchRefresh();
+}
+var src_default = {
+	scheduled,
+	render,
+	event
+};
+export { src_default as default, event, render, scheduled };
+
+]]></script>
+</bar>

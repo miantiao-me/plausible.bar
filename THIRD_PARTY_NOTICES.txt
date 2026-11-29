@@ -1,0 +1,18 @@
+preact 11.0.1 · MIT
+Copyright (c) 2015-present Jason Miller
+https://github.com/preactjs/preact
+
+@preact/signals 2.11.3 · MIT
+Copyright (c) 2022-present The Preact Authors
+https://github.com/preactjs/signals
+
+undom 0.4.0 · MIT
+Copyright (c) 2017 Jason Miller
+https://github.com/developit/undom
+
+Remix Icon (loaded via Iconify `ri:*` names) · Apache-2.0
+https://github.com/Remix-Design/RemixIcon
+
+Plausible brand mark
+Source: https://github.com/plausible/analytics/blob/master/priv/static/images/ee/favicon.svg
+Brand assets retain their owners' rights.
