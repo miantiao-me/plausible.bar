@@ -3,6 +3,7 @@
   "version": "1.3.0",
   "private": true,
   "description": "Monitor website traffic with Plausible Analytics from the menu bar in Metrix.Bar.",
+  "homepage": "https://github.com/miantiao-me/plausible.bar",
   "license": "Apache-2.0",
   "type": "module",
   "scripts": {

@@ -34,20 +34,9 @@ Monitor website traffic, live visitors, trends, and top pages from [Plausible Cl
 ## Privacy & Permissions
 
 - **API key stays local**: Your Stats API key is stored in your OS Keychain, sent only to your configured API Base URL, and redacted from server error messages.
-- **Network access**: Connects only to your configured `API Base URL` and `https://esm.sh` (for cached runtime libraries).
-- **Notifications**: Optional silent system notifications when live visitors exceed your configured threshold.
-- **Local storage & shell**: Persists your selected time range and alert threshold locally, and opens your Plausible dashboard in your default browser on click.
-
-## Development
-
-```sh
-pnpm install
-pnpm check
-pnpm test
-pnpm build
-```
-
-The build writes the importable bundle to `dist/plausible.bar`.
+- **Network access**: Connects only to your configured **API Base URL**.
+- **Notifications**: Sends optional silent system notifications when live visitors exceed your configured threshold.
+- **Local preferences & links**: Remembers your selected time range and alert threshold locally, and opens your Plausible dashboard in your default browser on click.
 
 ## License
 
