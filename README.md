@@ -4,9 +4,9 @@ English | [简体中文](README.zh-CN.md)
 
 Monitor website traffic, live visitors, trends, and top pages from [Plausible Cloud](https://plausible.io) or your self-hosted Plausible instance directly in [Metrix.Bar](https://metrix.bar/).
 
-|                                    Light                                     |                                    Dark                                    |
-| :--------------------------------------------------------------------------: | :------------------------------------------------------------------------: |
-| <img alt="Plausible dashboard light theme" src="docs/overview-light.webp" /> | <img alt="Plausible dashboard dark theme" src="docs/overview-dark.webp" /> |
+|                                                                                                                       Panel                                                                                                                       |                                                                                                                       Widget (Large)                                                                                                                       |                        Notch                        |
+| :-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :-------------------------------------------------: |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/overview-dark.webp" /><source media="(prefers-color-scheme: light)" srcset="docs/overview-light.webp" /><img alt="Plausible panel" src="docs/overview-light.webp" /></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/widget-dark.webp" /><source media="(prefers-color-scheme: light)" srcset="docs/widget-light.webp" /><img alt="Plausible large desktop widget" src="docs/widget-light.webp" /></picture> | <img alt="Plausible notch" src="docs/notch.webp" /> |
 
 ## What You Can Do
 

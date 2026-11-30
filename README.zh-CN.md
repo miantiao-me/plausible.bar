@@ -4,9 +4,9 @@
 
 在 [Metrix.Bar](https://metrix.bar/) 菜单栏、灵动岛与桌面小组件中随时查看 [Plausible Cloud](https://plausible.io) 或自托管 Plausible 实例的网站实时流量、核心指标与热门页面。
 
-|                                浅色外观                                |                               深色外观                                |
-| :--------------------------------------------------------------------: | :-------------------------------------------------------------------: |
-| <img alt="Plausible 看板浅色外观" src="docs/overview-zh-light.webp" /> | <img alt="Plausible 看板深色外观" src="docs/overview-zh-dark.webp" /> |
+|                                                                                                                           看板                                                                                                                            |                                                                                                                          大号小组件                                                                                                                           |                         刘海                          |
+| :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------: |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/overview-zh-dark.webp" /><source media="(prefers-color-scheme: light)" srcset="docs/overview-zh-light.webp" /><img alt="Plausible 看板" src="docs/overview-zh-light.webp" /></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/widget-zh-dark.webp" /><source media="(prefers-color-scheme: light)" srcset="docs/widget-zh-light.webp" /><img alt="Plausible 大号桌面小组件" src="docs/widget-zh-light.webp" /></picture> | <img alt="Plausible 刘海" src="docs/notch-zh.webp" /> |
 
 ## 可以帮你做什么
 
