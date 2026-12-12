@@ -17,7 +17,7 @@ Monitor website traffic, live visitors, trends, and top pages from [Plausible Cl
 
 ## Install & Connect
 
-1. Requires **Metrix.Bar 0.3.0+**. Download [plausible.bar](dist/plausible.bar?raw=1) and import it into [Metrix.Bar](https://metrix.bar/).
+1. Requires **Metrix.Bar 0.4.1+**. Download [plausible.bar](dist/plausible.bar?raw=1) and import it into [Metrix.Bar](https://metrix.bar/).
 2. Open the dashboard settings in Metrix.Bar and enter:
    - **API Base URL**: `https://plausible.io` for Plausible Cloud, or your self-hosted instance origin (for example `https://stats.example.com`).
    - **Site ID**: The domain registered in Plausible (for example `example.com`).

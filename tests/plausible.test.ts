@@ -422,6 +422,9 @@ test("saves live visitor alert threshold, sends silent latched notifications, an
     range: 0,
     notifyEnabled: true,
     notifyThreshold: 10,
+    trayStyle: "sparkline",
+    notchSpikeAlert: true,
+    notchSpikeExpand: false,
   });
 
   // Exceeding threshold sends one silent notification, then latches.
@@ -455,4 +458,30 @@ test("saves live visitor alert threshold, sends silent latched notifications, an
   view = render(env);
   assert.equal(host.panelOpen.mock.calls.length, 1);
   assert.ok(findNode(view.panel, (n) => n.type === "Segmented"));
+});
+
+test("keeps the tray on 24 hourly points when starting in the 7D range", async () => {
+  setupHost({ secret: "plausible-key" });
+  const api = mockPlausibleFetch();
+  const env = { inputs: { baseURL: "https://plausible.io", siteId: "example.com" } };
+  vi.resetModules();
+  const { event, render, scheduled } = await import("../src/index.ts");
+  const state = await import("../src/state.ts");
+  state.patchCfg({ range: 1 });
+  Object.assign($metrix, { caniuse: async () => true });
+  await event("lifecycle", { type: "start" });
+  await scheduled(env);
+  const view = render(env);
+  const chart = findNode(view.tray.content, (n) => n.type === "Chart");
+  assert.ok(chart);
+  const series = chart.props.series as { points: unknown[] }[];
+  assert.equal(series[0].points.length, 24);
+  assert.ok(
+    api.requests.some((r) => Array.isArray(r.dimensions) && r.dimensions[0] === "time:day"),
+  );
+  const count = api.requests.length;
+  api.setLive(42);
+  await scheduled({ ...env, reason: "interval" });
+  await vi.waitFor(() => assert.equal(render(env).tray.title, "42"));
+  assert.equal(api.requests.length, count + 1);
 });

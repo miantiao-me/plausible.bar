@@ -3,25 +3,24 @@ import type { MetrixEnv, MetrixEventPayload } from "./metrix.d.ts";
 import {
   back,
   configured,
+  initCapabilities,
   initEndpoints,
   launchLiveRefresh,
   launchRefresh,
   loading,
+  loadedAt,
   refresh,
   stale,
 } from "./state.ts";
 import { notchTree, panelTree, trayTree, widgetData, widgetSummary } from "./views.ts";
 
-let liveTimer: ReturnType<typeof setInterval> | null = null;
-
 export async function scheduled(env: MetrixEnv): Promise<void> {
   initEndpoints(env);
-  if (liveTimer === null) {
-    liveTimer = setInterval(() => {
-      launchLiveRefresh();
-    }, 60e3);
-  }
-  if (!env.reason || env.reason === "initial") await refresh();
+  await initCapabilities();
+  // Host scheduling respects pause-on-battery. Full statistics refresh every five minutes.
+  if (env.reason === "interval" && loadedAt.value && Date.now() - loadedAt.value < 300_000) {
+    launchLiveRefresh();
+  } else if (!env.reason || env.reason === "initial") await refresh();
   else launchRefresh();
 }
 
@@ -53,7 +52,7 @@ export async function event(name: string, payload?: MetrixEventPayload): Promise
   }
   if (name !== "lifecycle") return;
   if (payload?.type === "start") {
-    await initLocale();
+    await Promise.all([initLocale(), initCapabilities()]);
     return;
   }
   if (payload?.type === "expand" && configured() && stale() && loading.value === 0) {

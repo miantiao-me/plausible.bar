@@ -5,15 +5,23 @@ import { change, count, duration, percent, SPANS } from "./format.ts";
 import { fill, tr } from "./i18n.ts";
 import { BRAND, ICON } from "./icons.ts";
 import {
+  activeSpike,
   back,
   buckets,
+  canNotchActivity,
+  canNotchSetState,
+  canOpenSettings,
+  canTrayContent,
+  canTrayContentIcon,
   cfg,
   configured,
   dashboardURL,
+  isWideWindow,
   launchRefresh,
   loading,
   notifyDraft,
   notifyError,
+  openHostSettings,
   page,
   patchCfg,
   saveThreshold,
@@ -21,6 +29,7 @@ import {
   setRange,
   showSettings,
   site,
+  sparkline24h,
   type RankRow,
   type SiteState,
   type StatsSummary,
@@ -278,8 +287,11 @@ function Problem(props: ProblemProps) {
     TX(props.detail, { fontSize: 12, textColor: K.muted, textAlign: "center", lineHeight: 1.35 }),
     C(
       "Row",
-      { margin: [6, 0, 0, 0] },
+      { gap: 8, margin: [6, 0, 0, 0] },
       C("Button", { key: "retry", onClick: launchRefresh }, tr("Try again")),
+      canOpenSettings.value
+        ? C("Button", { key: "host-settings", onClick: openHostSettings }, tr("Open Settings"))
+        : null,
     ),
   );
 }
@@ -521,29 +533,69 @@ function SitePage() {
             TX(s.err, { grow: 1, shrink: 1, minWidth: 0 }),
           )
         : null,
-      !s.loaded || s.statsAvailable ? metricsGrid(s) : null,
-      !s.loaded || s.seriesAvailable ? C(DetailChart, { s }) : null,
-      C(Breakdown, {
-        k: "pages",
-        title: tr("Pages"),
-        unit: tr("Views"),
-        icon: ICON.page,
-        rows: s.pages,
-      }),
-      C(Breakdown, {
-        k: "sources",
-        title: tr("Sources"),
-        unit: tr("Visitors"),
-        icon: ICON.source,
-        rows: s.sources,
-      }),
-      C(Breakdown, {
-        k: "countries",
-        title: tr("Countries"),
-        unit: tr("Visitors"),
-        icon: ICON.globe,
-        rows: s.countries,
-      }),
+      ...(isWideWindow.value
+        ? [
+            C(
+              "Row",
+              { gap: 20, alignItems: "start", fillWidth: true },
+              C(
+                "Column",
+                { grow: 1, minWidth: 0, gap: 18 },
+                !s.loaded || s.statsAvailable ? metricsGrid(s) : null,
+                !s.loaded || s.seriesAvailable ? C(DetailChart, { s }) : null,
+              ),
+              C(
+                "Column",
+                { width: 280, shrink: 0, gap: 18 },
+                C(Breakdown, {
+                  k: "pages",
+                  title: tr("Pages"),
+                  unit: tr("Views"),
+                  icon: ICON.page,
+                  rows: s.pages,
+                }),
+                C(Breakdown, {
+                  k: "sources",
+                  title: tr("Sources"),
+                  unit: tr("Visitors"),
+                  icon: ICON.source,
+                  rows: s.sources,
+                }),
+                C(Breakdown, {
+                  k: "countries",
+                  title: tr("Countries"),
+                  unit: tr("Visitors"),
+                  icon: ICON.globe,
+                  rows: s.countries,
+                }),
+              ),
+            ),
+          ]
+        : [
+            !s.loaded || s.statsAvailable ? metricsGrid(s) : null,
+            !s.loaded || s.seriesAvailable ? C(DetailChart, { s }) : null,
+            C(Breakdown, {
+              k: "pages",
+              title: tr("Pages"),
+              unit: tr("Views"),
+              icon: ICON.page,
+              rows: s.pages,
+            }),
+            C(Breakdown, {
+              k: "sources",
+              title: tr("Sources"),
+              unit: tr("Visitors"),
+              icon: ICON.source,
+              rows: s.sources,
+            }),
+            C(Breakdown, {
+              k: "countries",
+              title: tr("Countries"),
+              unit: tr("Visitors"),
+              icon: ICON.globe,
+              rows: s.countries,
+            }),
+          ]),
     ),
   ];
 }
@@ -608,8 +660,39 @@ function SettingsPage() {
                   ),
                   { fontSize: 12, textColor: K.muted, lineHeight: 1.4 },
                 ),
+                canOpenSettings.value
+                  ? C(
+                      "Row",
+                      { margin: [8, 0, 0, 0] },
+                      C(
+                        "Button",
+                        {
+                          key: "open-host-settings",
+                          variant: "primary",
+                          onClick: openHostSettings,
+                        },
+                        TX(tr("Open Settings")),
+                      ),
+                    )
+                  : null,
               ],
         ),
+        canTrayContent.value
+          ? section(tr("Menu Bar"), [
+              C("Segmented", {
+                key: "tray-style",
+                items: [
+                  { label: tr("Count only"), value: "count" },
+                  { label: tr("Count + 24h sparkline"), value: "sparkline" },
+                ],
+                value: cfg.value.trayStyle,
+                label: tr("Menu bar style"),
+                alignSelf: "start",
+                onChange: (v: string) =>
+                  patchCfg({ trayStyle: v === "count" ? "count" : "sparkline" }),
+              }),
+            ])
+          : null,
         section(tr("Notifications"), [
           C(
             "Row",
@@ -624,6 +707,34 @@ function SettingsPage() {
               onChange: (value: boolean) => patchCfg({ notifyEnabled: value }),
             }),
           ),
+          canNotchActivity.value
+            ? C(
+                "Row",
+                { gap: 8, alignItems: "center" },
+                TX(tr("Notch spike alert"), { grow: 1, shrink: 1, minWidth: 0 }),
+                C("Switch", {
+                  key: "notch-spike-enabled",
+                  label: tr("Show a Notch activity pill when live visitors exceed the threshold"),
+                  shrink: 0,
+                  value: cfg.value.notchSpikeAlert,
+                  onChange: (value: boolean) => patchCfg({ notchSpikeAlert: value }),
+                }),
+              )
+            : null,
+          canNotchActivity.value && cfg.value.notchSpikeAlert && canNotchSetState.value
+            ? C(
+                "Row",
+                { gap: 8, alignItems: "center" },
+                TX(tr("Auto-expand Notch on spike"), { grow: 1, shrink: 1, minWidth: 0 }),
+                C("Switch", {
+                  key: "notch-spike-expand",
+                  label: tr("Auto-expand Notch on spike"),
+                  shrink: 0,
+                  value: cfg.value.notchSpikeExpand,
+                  onChange: (value: boolean) => patchCfg({ notchSpikeExpand: value }),
+                }),
+              )
+            : null,
           C(
             "Row",
             { gap: 8, alignItems: "center" },
@@ -669,7 +780,7 @@ export function panelTree(): TreeNode {
     props: {
       fontSize: 13,
       textColor: K.text,
-      preferredWidth: PANEL_W,
+      preferredWidth: isWideWindow.value ? 760 : PANEL_W,
       fill: true,
       minWidth: 0,
       minHeight: 0,
@@ -959,9 +1070,38 @@ function notchExpanded(d: WidgetData, live: number | null): TreeNode {
       notchText(d.message, { textColor: K.muted, textAlign: "center", singleLine: false }),
     );
   }
+  const spike =
+    activeSpike.value && activeSpike.value.expiresAt > Date.now() ? activeSpike.value : null;
+  const spikeDetail = spike?.topSource || spike?.topPage;
   return widgetNode(
     "Column",
     { gap: 12, padding: [10, 14], fillWidth: true },
+    spike
+      ? widgetNode(
+          "Row",
+          {
+            gap: 8,
+            padding: [6, 10],
+            radius: 8,
+            background: K.hover,
+            alignItems: "center",
+            fillWidth: true,
+            cursor: "pointer",
+            onClick: () => {
+              back();
+              void $metrix.panel?.open().catch(() => {});
+            },
+          },
+          notchText(tr("Traffic spike"), { fontSize: 11, fontWeight: 600, textColor: K.up }),
+          notchText(fill(tr("{n} online"), { n: count(spike.live) }), {
+            fontSize: 12,
+            fontWeight: 600,
+            grow: 1,
+            minWidth: 0,
+          }),
+          spikeDetail ? notchText(spikeDetail, { fontSize: 11, textColor: K.muted }) : null,
+        )
+      : null,
     widgetNode(
       "Row",
       { gap: 8, alignItems: "center", fillWidth: true },
@@ -1011,6 +1151,10 @@ function notchExpanded(d: WidgetData, live: number | null): TreeNode {
 
 export function notchTree(d: WidgetData) {
   const live = d.live !== null && Number.isFinite(d.live) ? d.live : null;
+  const spike =
+    canNotchActivity.value && activeSpike.value && activeSpike.value.expiresAt > Date.now()
+      ? activeSpike.value
+      : null;
   return {
     compact: {
       leading: notchMark(16),
@@ -1025,16 +1169,62 @@ export function notchTree(d: WidgetData) {
     },
     minimal: notchMark(15),
     expanded: $metrix.outputs?.()?.notch === "expanded" ? notchExpanded(d, live) : undefined,
+    ...(spike ? { activity: { id: spike.id, expiresAt: spike.expiresAt } } : {}),
+  };
+}
+
+function trayContentNode(live: number): TreeNode | undefined {
+  if (!canTrayContent.value || cfg.value.trayStyle !== "sparkline") return undefined;
+  const series = sparkline24h.value;
+  const label = count(live);
+  const showIcon = canTrayContentIcon.value;
+  const showChart = series.length >= 2;
+  const textW = Math.max(16, label.length * 8 + 4);
+  const width = Math.min(240, Math.max(24, (showIcon ? 18 : 0) + textW + (showChart ? 42 : 0) + 6));
+  const children: TreeNode[] = [];
+  if (showIcon) {
+    children.push({
+      type: "Icon",
+      props: { svg: BRAND, fontSize: 13, width: 13, height: 13 },
+      children: [],
+    });
+  }
+  children.push({
+    type: "Text",
+    props: { text: label, fontSize: 12, fontWeight: 600 },
+    children: [],
+  });
+  if (showChart) {
+    children.push({
+      type: "Chart",
+      props: {
+        type: "area",
+        width: 38,
+        height: 16,
+        strokeWidth: 1.5,
+        series: [
+          { name: "24h", points: series.map((y, x) => ({ x, y: Number.isFinite(y) ? y : 0 })) },
+        ],
+      },
+      children: [],
+    });
+  }
+  return {
+    type: "Row",
+    props: { width, height: 22, gap: 4, alignItems: "center" },
+    children,
   };
 }
 
 export function trayTree() {
   const live = site.value.live;
   const on = configured() && live !== null;
+  const content = on ? trayContentNode(live) : undefined;
   return {
     icon: `data:image/svg+xml,${encodeURIComponent(BRAND)}`,
     iconTemplate: true,
     title: on ? count(live) : "",
+    ...(content ? { content } : {}),
     tooltip: on
       ? fill(tr(live === 1 ? "{n} visitor online" : "{n} visitors online"), { n: count(live) })
       : "Plausible",

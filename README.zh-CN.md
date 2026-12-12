@@ -17,7 +17,7 @@
 
 ## 安装与连接
 
-1. 需要 **Metrix.Bar 0.3.0+**。下载 [plausible.bar](dist/plausible.bar?raw=1) 并导入 [Metrix.Bar](https://metrix.bar/)。
+1. 需要 **Metrix.Bar 0.4.1+**。下载 [plausible.bar](dist/plausible.bar?raw=1) 并导入 [Metrix.Bar](https://metrix.bar/)。
 2. 打开 Metrix.Bar 中的看板设置并填写：
    - **API 基础 URL**：Plausible Cloud 填写 `https://plausible.io`，自托管 / CE 实例填写你的源地址（例如 `https://stats.example.com`）。
    - **站点 ID**：在 Plausible 中注册的域名（例如 `example.com`）。
