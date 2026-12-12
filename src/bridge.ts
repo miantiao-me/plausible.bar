@@ -55,7 +55,7 @@ options.debounceRendering = (cb) => {
 };
 
 // undom uppercases nodeName, so C() carries the component name in `xtype`.
-// Objects/arrays/booleans cannot survive as DOM attributes, so C() stashes
+// Numbers, booleans and objects lose their types as DOM attributes, so C() stashes
 // them in xpropRegistry and passes an `xprops` id instead.
 let xpropSeq = 0;
 const xpropRegistry = new Map<string, Record<string, unknown>>();
@@ -89,7 +89,8 @@ export function C(
       scalar.xkey = value;
       continue;
     }
-    if (typeof value === "boolean" || typeof value === "object") complex[key] = value;
+    if (typeof value === "boolean" || typeof value === "object" || typeof value === "number")
+      complex[key] = value;
     else scalar[key] = value;
   }
   if (Object.keys(complex).length > 0) {

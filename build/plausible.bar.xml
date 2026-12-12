@@ -11,6 +11,7 @@
      title="Plausible"
      refresh="1m"
      pause-on-battery="true"
+     open-mode="flyout" window-style="standard"
      material="solid">
 
   <locale lang="zh-Hans" description="使用 Plausible Analytics 监控网站流量。" />
@@ -65,7 +66,7 @@
     <locale lang="ko"><![CDATA[Plausible Stats API 키와 등록된 사이트 ID 도메인이 필요합니다. Plausible Cloud의 경우 계정 설정(https://plausible.io/settings)에서 API 키를 만들고 "사이트 ID"에 사이트 도메인을 입력하세요. 자체 호스팅 인스턴스는 "API 기본 URL"에 인스턴스 오리진을 입력하세요.]]></locale>
   </docs>
 
-  <script apis="app localStorage notification shell"><![CDATA[
+  <script apis="app match-media localStorage notification shell"><![CDATA[
 __WORKER__
 ]]></script>
 </bar>

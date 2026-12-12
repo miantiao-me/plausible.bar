@@ -17,7 +17,8 @@ export const SPANS: readonly Span[] = [
 ];
 
 export function count(value: unknown): string {
-  const v = Math.round(Number(value) || 0);
+  const v = Math.round(Number(value));
+  if (!Number.isFinite(v)) return "—";
   const a = Math.abs(v);
   const short = (x: number): string => {
     if (Math.abs(x) >= 100) return String(Math.floor(x));
@@ -26,11 +27,15 @@ export function count(value: unknown): string {
   if (a < 1e4) return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   if (a < 1e6) return `${short(v / 1e3)}k`;
   if (a < 1e9) return `${short(v / 1e6)}M`;
-  return `${short(v / 1e9)}B`;
+  if (a < 1e12) return `${short(v / 1e9)}B`;
+  if (a < 1e15) return `${short(v / 1e12)}T`;
+  return v.toExponential(1);
 }
 
 export function percent(fraction: number): string {
   const p = Math.abs(fraction * 100);
+  if (!Number.isFinite(p)) return "—";
+  if (p >= 10000) return `${count(p)}%`;
   if (p >= 10 || p === 0) return `${Math.round(p)}%`;
   if (p >= 0.1) {
     const s = p.toFixed(1);

@@ -4,6 +4,8 @@ export type Locale = "en" | "zh-Hans" | "zh-Hant" | "ja" | "ko";
 
 const STRINGS: Record<Exclude<Locale, "en">, Record<string, string>> = {
   "zh-Hans": {
+    "Nothing in this range": "此时间范围内没有数据",
+    Metrics: "指标",
     Above: "高于",
     "Above {threshold} on {site}.": "{site} 超过 {threshold}。",
     "Add the API base URL, site ID and a Stats API key in this dashboard's inputs.":
@@ -66,6 +68,8 @@ const STRINGS: Record<Exclude<Locale, "en">, Record<string, string>> = {
     "{n} visitors online": "{n} 位访客在线",
   },
   "zh-Hant": {
+    "Nothing in this range": "此時間範圍內沒有資料",
+    Metrics: "指標",
     Above: "高於",
     "Above {threshold} on {site}.": "{site} 超過 {threshold}。",
     "Add the API base URL, site ID and a Stats API key in this dashboard's inputs.":
@@ -128,6 +132,8 @@ const STRINGS: Record<Exclude<Locale, "en">, Record<string, string>> = {
     "{n} visitors online": "{n} 位訪客在線",
   },
   ja: {
+    "Nothing in this range": "この期間にはデータがありません",
+    Metrics: "指標",
     Above: "しきい値",
     "Above {threshold} on {site}.": "{site} で {threshold} を超えました。",
     "Add the API base URL, site ID and a Stats API key in this dashboard's inputs.":
@@ -194,6 +200,8 @@ const STRINGS: Record<Exclude<Locale, "en">, Record<string, string>> = {
     "{n} visitors online": "{n} 人の訪問者がオンライン",
   },
   ko: {
+    "Nothing in this range": "이 기간에는 데이터가 없습니다",
+    Metrics: "지표",
     Above: "기준",
     "Above {threshold} on {site}.": "{site}에서 {threshold}을(를) 넘었습니다.",
     "Add the API base URL, site ID and a Stats API key in this dashboard's inputs.":

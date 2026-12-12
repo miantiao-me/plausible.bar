@@ -1,8 +1,15 @@
+import { count, percent } from "../src/format.ts";
 import assert from "node:assert/strict";
 import { beforeEach, test, vi } from "vite-plus/test";
 import type { TreeNode } from "../src/bridge.ts";
 import { event, render, scheduled } from "../src/index.ts";
 import { notifyDraft, notifyError, patchCfg, refreshLive } from "../src/state.ts";
+
+const media = vi.hoisted(() => {
+  const query = Object.assign(new EventTarget(), { matches: false });
+  vi.stubGlobal("matchMedia", () => query);
+  return query;
+});
 
 function collectText(node: TreeNode | string | null | undefined): string {
   if (!node) return "";
@@ -242,15 +249,63 @@ test("loads Stats API v2 metrics, chart, breakdowns, Iconify icons, and range sw
   assert.match(panelText, /14 online/);
   assert.match(panelText, /1,250/);
   assert.match(panelText, /3,840/);
-  assert.match(panelText, /42%/);
-  assert.match(panelText, /2m 15s/);
+  const colors = new Set<string>();
+  for (const dark of [true, false]) {
+    media.matches = dark;
+    media.dispatchEvent(new Event("change"));
+    await Promise.resolve();
+    const themed = render(env);
+    const chart = findNode(themed.panel, (n) => n.type === "Chart");
+    assert.equal(themed.panel.props.theme, dark ? "vantablack" : "white");
+    assert.ok(chart);
+    const accent = (chart.props.series as { color: string }[]).at(-1)!.color;
+    colors.add(accent);
+    assert.match(accent ?? "", /^#[0-9a-f]{6}$/i);
+    const mark = findNode(themed.panel, (n) => n.type === "Icon" && !!n.props.svg);
+    assert.equal(mark?.props.textColor, accent);
+    for (const widget of Object.values(themed.widget)) {
+      const trend = findNode(widget, (n) => n.type === "Chart");
+      assert.ok(trend);
+      assert.equal(trend.props.type, "bar");
+      assert.equal(trend.props.strokeWidth, undefined);
+      const series = (trend.props.series as { points: number[]; color: string }[])[0];
+      assert.equal(series.points.length, 24);
+      if (series.points.some((value) => value > 0)) assert.equal(series.color, accent);
+    }
+  }
+  assert.equal(colors.size, 2);
+  const tabs = findNode(view.panel, (n) => n.type === "TabsBase");
+  assert.ok(tabs && typeof tabs.props.onChange === "function");
+  const changeTab = tabs.props.onChange as (index: number) => void;
+  const readTab = async (index: number, icon?: string) => {
+    changeTab(index);
+    await Promise.resolve();
+    const panel = render(env).panel;
+    if (icon) assert.ok(findNode(panel, (n) => n.type === "Icon" && n.props.name === icon));
+    return collectText(panel);
+  };
+  const row = findNode(
+    view.panel,
+    (n) => n.type === "ButtonBase" && n.props.tooltip === "/docs · 1420",
+  );
+  assert.ok(row && typeof row.props.onClick === "function");
+  (row.props.onClick as () => void)();
+  await Promise.resolve();
+  assert.match(collectText(render(env).panel), /1420/);
   assert.match(panelText, /\/docs/);
-  assert.match(panelText, /GitHub/);
-  assert.match(panelText, /United States/);
+  assert.doesNotMatch(panelText, /GitHub/);
+  assert.match(await readTab(1, "ri:links-line"), /GitHub/);
+  assert.match(await readTab(2, "ri:global-line"), /United States/);
+  const metrics = await readTab(3);
+  assert.match(metrics, /42%/);
+  assert.match(metrics, /2m 15s/);
+  assert.equal(api.requests.length, 7);
+  changeTab(0);
 
-  // Chart renders Views and Visitors series.
   const chart = findNode(view.panel, (n) => n.type === "Chart");
   assert.ok(chart);
+  assert.equal(chart.props.xKind, "time");
+  assert.deepEqual(chart.props.axes, { x: true, y: false });
   const series = chart.props.series as Array<{ name: string; points: unknown[] }>;
   assert.equal(series.length, 2);
   assert.equal(series[0].name, "Views");
@@ -263,8 +318,6 @@ test("loads Stats API v2 metrics, chart, breakdowns, Iconify icons, and range sw
     "ri:arrow-right-up-line",
     "ri:settings-3-line",
     "ri:file-text-line",
-    "ri:links-line",
-    "ri:global-line",
   ]) {
     assert.ok(
       findNode(view.panel, (n) => n.type === "Icon" && n.props.name === iconName),
@@ -273,9 +326,9 @@ test("loads Stats API v2 metrics, chart, breakdowns, Iconify icons, and range sw
   }
 
   // Switch range to 7D triggers time:day query.
-  const segmented = findNode(view.panel, (n) => n.type === "Segmented");
+  const segmented = findNode(view.panel, (n) => n.type === "SegmentedBase");
   assert.ok(segmented && typeof segmented.props.onChange === "function");
-  (segmented.props.onChange as (v: string) => void)("7D");
+  (segmented.props.onChange as (v: number) => void)(1);
   await vi.waitFor(() => {
     assert.ok(
       api.requests.some((r) => Array.isArray(r.dimensions) && r.dimensions[0] === "time:day"),
@@ -313,8 +366,7 @@ test("renders macOS/Windows widgets and compact/minimal/expanded notch views", a
   assert.match(expandedText, /1,250/);
   assert.ok(findNode(expandedView.notch.expanded, (n) => n.type === "Chart"));
 
-  // Windows small widget puts primary metric and trend side by side in a Row;
-  // Windows medium uses full-width layout with deltas on secondary metrics.
+  // The square Windows card prioritizes traffic and its trend over the secondary grid.
   setupHost({ secret: "widget-key", platform: "windows" });
   mockPlausibleFetch({ live: 9 });
   const winView = render(env);
@@ -324,8 +376,11 @@ test("renders macOS/Windows widgets and compact/minimal/expanded notch views", a
       winView.widget.small.children[1].type,
     "Row",
   );
-  assert.match(collectText(winView.widget.medium), /Views per visit/);
-  assert.match(collectText(winView.widget.medium), /↑ 14%/);
+  assert.match(collectText(winView.widget.medium), /1,250/);
+  assert.match(collectText(winView.widget.medium), /9 online/);
+  assert.ok(findNode(winView.widget.medium, (n) => n.type === "Chart"));
+  assert.match(collectText(winView.widget.large), /Views per visit/);
+  assert.match(collectText(winView.widget.large), /↑\s?14%/);
   assert.match(collectText(winView.widget.large), /Visit duration/);
 });
 
@@ -389,12 +444,12 @@ test("saves live visitor alert threshold, sends silent latched notifications, an
   );
 
   // Toggle live visitor alerts on.
-  const toggle = findNode(view.panel, (n) => n.type === "Switch");
+  const toggle = findNode(view.panel, (n) => n.type === "SwitchBase");
   assert.ok(toggle && typeof toggle.props.onChange === "function");
   (toggle.props.onChange as (v: boolean) => void)(true);
 
   // Invalid threshold shows validation error.
-  const thresholdInput = findNode(view.panel, (n) => n.type === "TextInput");
+  const thresholdInput = findNode(view.panel, (n) => n.type === "TextInputBase");
   assert.ok(thresholdInput && typeof thresholdInput.props.onChange === "function");
   (thresholdInput.props.onChange as (v: string) => void)("-3");
   await Promise.resolve();
@@ -407,7 +462,7 @@ test("saves live visitor alert threshold, sends silent latched notifications, an
   assert.match(collectText(view.panel), /Enter a non-negative whole number\./);
 
   // Valid threshold saves to localStorage.
-  const thresholdInput2 = findNode(view.panel, (n) => n.type === "TextInput");
+  const thresholdInput2 = findNode(view.panel, (n) => n.type === "TextInputBase");
   assert.ok(thresholdInput2 && typeof thresholdInput2.props.onChange === "function");
   (thresholdInput2.props.onChange as (v: string) => void)("10");
   await Promise.resolve();
@@ -457,7 +512,7 @@ test("saves live visitor alert threshold, sends silent latched notifications, an
   await Promise.resolve();
   view = render(env);
   assert.equal(host.panelOpen.mock.calls.length, 1);
-  assert.ok(findNode(view.panel, (n) => n.type === "Segmented"));
+  assert.ok(findNode(view.panel, (n) => n.type === "SegmentedBase"));
 });
 
 test("keeps the tray on 24 hourly points when starting in the 7D range", async () => {
@@ -484,4 +539,70 @@ test("keeps the tray on 24 hourly points when starting in the 7D range", async (
   await scheduled({ ...env, reason: "interval" });
   await vi.waitFor(() => assert.equal(render(env).tray.title, "42"));
   assert.equal(api.requests.length, count + 1);
+});
+
+test("opens dashboard inputs from the connection prompt", async () => {
+  setupHost();
+  const open = vi.fn(async () => {});
+  Object.assign($metrix, { caniuse: async () => true, settings: { open } });
+  vi.resetModules();
+  const { event, render } = await import("../src/index.ts");
+  await event("lifecycle", { type: "start" });
+  const panel = render({ inputs: {} }).panel;
+  const button = findNode(panel, (n) => n.props.label === "Open Settings");
+  assert.ok(button && typeof button.props.onClick === "function");
+  button.props.onClick();
+  assert.deepEqual(open.mock.calls, [[{ section: "inputs" }]]);
+});
+
+test("persists segment choices and links validation to the threshold field", async () => {
+  const host = setupHost({ secret: "fixture-key" });
+  Object.assign($metrix, { caniuse: async () => true });
+  vi.resetModules();
+  const { event, render } = await import("../src/index.ts");
+  await event("lifecycle", { type: "start" });
+  const env = { inputs: { baseURL: "https://analytics.example", siteId: "blog.example" } };
+  const shortcuts = render(env).panel.props.shortcuts as Record<string, () => void>;
+  shortcuts["CmdOrCtrl+,"]();
+  const control = (key: string) => {
+    const node = findNode(render(env).panel, (n) => n.key === key);
+    assert.ok(node, key);
+    return node.props;
+  };
+  const styles = ["count", "sparkline"];
+  for (const [index, style] of styles.entries()) {
+    (control("tray-style").onChange as (index: number) => void)(index);
+    await Promise.resolve();
+    assert.equal(control("tray-style").value, index);
+    const saved = JSON.parse(host.storage.get("plausible.cfg") ?? "{}") as { trayStyle: string };
+    assert.equal(saved.trayStyle, style);
+  }
+  (control("notify-enabled").onChange as (enabled: boolean) => void)(true);
+  await Promise.resolve();
+  assert.equal(control("notify-enabled").value, true);
+  assert.equal(control("notify-save").disabled, true);
+  (control("notify-threshold").onChange as (value: string) => void)("-1");
+  await Promise.resolve();
+  assert.equal(control("notify-save").disabled, false);
+  (control("notify-save").onClick as () => void)();
+  await Promise.resolve();
+  const invalid = control("notify-threshold");
+  assert.equal(invalid.invalid, true);
+  assert.ok(findNode(render(env).panel, (n) => n.key === invalid.errorMessage && !!n.key));
+  (invalid.onSubmit as (value: string) => void)("42");
+  await Promise.resolve();
+  assert.equal(control("notify-threshold").invalid, false);
+  assert.equal(control("notify-save").disabled, true);
+  shortcuts.Escape();
+  await Promise.resolve();
+  assert.ok(findNode(render(env).panel, (n) => n.key === "range"));
+});
+
+test("keeps extreme counts and changes readable in compact views", () => {
+  assert.equal(count(0), "0");
+  assert.equal(count(1_200_000_000_000), "1.2T");
+  assert.equal(percent(100_000), "10M%");
+  assert.equal(percent(0.00001), "<0.1%");
+  assert.equal(count(Infinity), "—");
+  assert.equal(percent(NaN), "—");
 });
