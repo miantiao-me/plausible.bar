@@ -5,10 +5,10 @@ import { defineConfig, type Plugin } from "vite-plus";
 const manifestPath = fileURLToPath(new URL("./build/plausible.bar.xml", import.meta.url));
 
 const EXTERNALS: Record<string, string> = {
-  preact: "https://esm.sh/preact@11.0.1",
+  preact: "https://esm.sh/preact@11.0.1?target=es2022",
   "@preact/signals":
-    "https://esm.sh/@preact/signals@2.11.3?deps=preact@11.0.1,@preact/signals-core@1.14.4",
-  undom: "https://esm.sh/undom@0.4.0",
+    "https://esm.sh/@preact/signals@2.11.3?deps=preact@11.0.1,@preact/signals-core@1.14.4&target=es2022",
+  undom: "https://esm.sh/undom@0.4.0?bundle&target=es2022",
 };
 
 function barArtifact(): Plugin {
@@ -46,7 +46,22 @@ export default defineConfig({
     },
     lib: { entry: "src/index.ts", formats: ["es"], fileName: "worker" },
   },
-  fmt: { ignorePatterns: ["dist/**", "AGENTS.md", "LICENSE", "THIRD_PARTY_NOTICES.txt"] },
-  lint: { options: { typeAware: true, typeCheck: true }, ignorePatterns: ["dist/**"] },
+  fmt: {
+    sortImports: { newlinesBetween: false },
+    sortTailwindcss: {},
+    ignorePatterns: ["dist/**", "AGENTS.md", "LICENSE"],
+  },
+  lint: {
+    plugins: ["unicorn", "typescript", "oxc", "react", "promise", "import", "jsx-a11y", "vitest"],
+    categories: { correctness: "error" },
+    rules: { "import/no-cycle": "error", "typescript/return-await": "error" },
+    options: {
+      typeAware: true,
+      typeCheck: true,
+      denyWarnings: true,
+      reportUnusedDisableDirectives: "error",
+    },
+    ignorePatterns: ["dist/**"],
+  },
   test: { include: ["tests/**/*.test.ts"], restoreMocks: true },
 });

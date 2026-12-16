@@ -12,9 +12,11 @@ const STRINGS: Record<Exclude<Locale, "en">, Record<string, string>> = {
       "请在此看板的输入项中填写 API 基础 URL、站点 ID 和 Stats API 密钥。",
     "Bounce rate": "跳出率",
     "Connect to Plausible": "连接 Plausible",
+    "Could not reach the server.": "无法连接服务器。",
     "Couldn't load stats": "无法加载统计数据",
     Countries: "国家/地区",
     "Enter a non-negative whole number.": "请输入非负整数。",
+    "Invalid API base URL.": "API 基础 URL 无效。",
     "Invalid Plausible response.": "Plausible 响应无效。",
     "Live visitor alerts": "实时访客提醒",
     "Loading Plausible…": "正在加载 Plausible…",
@@ -57,9 +59,14 @@ const STRINGS: Record<Exclude<Locale, "en">, Record<string, string>> = {
     Visitors: "访客",
     "Visitors and views by day": "按天统计的访客和浏览量",
     "Visitors and views by hour": "按小时统计的访客和浏览量",
+    "Visitors · {range}": "访客 · {range}",
     Visits: "访问",
     "down {p}": "下降 {p}",
     new: "新增",
+    "previous 24 hours": "过去 24 小时",
+    "previous 30 days": "过去 30 天",
+    "previous 7 days": "过去 7 天",
+    "previous 90 days": "过去 90 天",
     "up {p}": "上升 {p}",
     "{n} online": "{n} 人在线",
     "{n} visitor in the last 5 minutes": "过去 5 分钟内 {n} 位访客",
@@ -76,9 +83,11 @@ const STRINGS: Record<Exclude<Locale, "en">, Record<string, string>> = {
       "請在此看板的輸入項中填寫 API 基礎 URL、網站 ID 和 Stats API 金鑰。",
     "Bounce rate": "跳出率",
     "Connect to Plausible": "連接 Plausible",
+    "Could not reach the server.": "無法連線至伺服器。",
     "Couldn't load stats": "無法載入統計資料",
     Countries: "國家/地區",
     "Enter a non-negative whole number.": "請輸入非負整數。",
+    "Invalid API base URL.": "API 基礎 URL 無效。",
     "Invalid Plausible response.": "Plausible 回應無效。",
     "Live visitor alerts": "即時訪客提醒",
     "Loading Plausible…": "正在載入 Plausible…",
@@ -121,9 +130,14 @@ const STRINGS: Record<Exclude<Locale, "en">, Record<string, string>> = {
     Visitors: "訪客",
     "Visitors and views by day": "按天統計的訪客和瀏覽量",
     "Visitors and views by hour": "按小時統計的訪客和瀏覽量",
+    "Visitors · {range}": "訪客 · {range}",
     Visits: "造訪",
     "down {p}": "下降 {p}",
     new: "新增",
+    "previous 24 hours": "過去 24 小時",
+    "previous 30 days": "過去 30 天",
+    "previous 7 days": "過去 7 天",
+    "previous 90 days": "過去 90 天",
     "up {p}": "上升 {p}",
     "{n} online": "{n} 人在線",
     "{n} visitor in the last 5 minutes": "過去 5 分鐘內 {n} 位訪客",
@@ -140,9 +154,11 @@ const STRINGS: Record<Exclude<Locale, "en">, Record<string, string>> = {
       "このダッシュボードの入力項目に API のベース URL、サイト ID、Stats API キーを追加してください。",
     "Bounce rate": "直帰率",
     "Connect to Plausible": "Plausible に接続",
+    "Could not reach the server.": "サーバーに接続できません。",
     "Couldn't load stats": "統計を読み込めません",
     Countries: "国/地域",
     "Enter a non-negative whole number.": "0 以上の整数を入力してください。",
+    "Invalid API base URL.": "API ベース URL が無効です。",
     "Invalid Plausible response.": "Plausible の応答が無効です。",
     "Live visitor alerts": "リアルタイム訪問者の通知",
     "Loading Plausible…": "Plausible を読み込み中…",
@@ -189,9 +205,14 @@ const STRINGS: Record<Exclude<Locale, "en">, Record<string, string>> = {
     Visitors: "訪問者",
     "Visitors and views by day": "日ごとの訪問者と表示回数",
     "Visitors and views by hour": "時間ごとの訪問者と表示回数",
+    "Visitors · {range}": "訪問者 · {range}",
     Visits: "訪問",
     "down {p}": "{p} 減少",
     new: "新規",
+    "previous 24 hours": "過去 24 時間",
+    "previous 30 days": "過去 30 日間",
+    "previous 7 days": "過去 7 日間",
+    "previous 90 days": "過去 90 日間",
     "up {p}": "{p} 増加",
     "{n} online": "{n} 人がオンライン",
     "{n} visitor in the last 5 minutes": "過去 5 分間に {n} 人の訪問者",
@@ -208,9 +229,11 @@ const STRINGS: Record<Exclude<Locale, "en">, Record<string, string>> = {
       "이 대시보드의 입력 항목에 API 기본 URL, 사이트 ID, Stats API 키를 추가하세요.",
     "Bounce rate": "이탈률",
     "Connect to Plausible": "Plausible 연결",
+    "Could not reach the server.": "서버에 연결할 수 없습니다.",
     "Couldn't load stats": "통계를 불러올 수 없습니다",
     Countries: "국가/지역",
     "Enter a non-negative whole number.": "0 이상의 정수를 입력하세요.",
+    "Invalid API base URL.": "API 기본 URL이 올바르지 않습니다.",
     "Invalid Plausible response.": "Plausible 응답이 올바르지 않습니다.",
     "Live visitor alerts": "실시간 방문자 알림",
     "Loading Plausible…": "Plausible을 불러오는 중…",
@@ -256,9 +279,14 @@ const STRINGS: Record<Exclude<Locale, "en">, Record<string, string>> = {
     Visitors: "방문자",
     "Visitors and views by day": "일별 방문자 및 조회수",
     "Visitors and views by hour": "시간별 방문자 및 조회수",
+    "Visitors · {range}": "방문자 · {range}",
     Visits: "방문",
     "down {p}": "{p} 감소",
     new: "신규",
+    "previous 24 hours": "지난 24시간",
+    "previous 30 days": "지난 30일",
+    "previous 7 days": "지난 7일",
+    "previous 90 days": "지난 90일",
     "up {p}": "{p} 증가",
     "{n} online": "{n}명 온라인",
     "{n} visitor in the last 5 minutes": "최근 5분 동안 방문자 {n}명",
@@ -270,7 +298,8 @@ const STRINGS: Record<Exclude<Locale, "en">, Record<string, string>> = {
 
 export function matchLocale(tag: string): Locale | null {
   const lower = tag.trim().toLowerCase().replaceAll("_", "-");
-  if (/^zh-(hant|tw|hk|mo)(?:-|$)/.test(lower)) return "zh-Hant";
+  if (/^zh-hans(?:-|$)/.test(lower)) return "zh-Hans";
+  if (/^zh-(?:hant|tw|hk|mo)(?:-|$)/.test(lower)) return "zh-Hant";
   if (/^zh(?:-|$)/.test(lower)) return "zh-Hans";
   if (/^ja(?:-|$)/.test(lower)) return "ja";
   if (/^ko(?:-|$)/.test(lower)) return "ko";
@@ -295,13 +324,18 @@ function detectLanguage(): Locale {
 export const currentLocale = signal<Locale>(detectLanguage());
 
 export async function initLocale(): Promise<void> {
-  if (typeof $metrix === "undefined" || !(await $metrix.caniuse?.("app.locale"))) return;
-  const raw = await $metrix.system?.("app.locale");
-  if (!raw) return;
-  const next = matchLocale(raw) ?? "en";
-  if (next !== currentLocale.value) {
-    currentLocale.value = next;
-    $metrix.invalidate();
+  if (typeof $metrix === "undefined") return;
+  try {
+    if (!(await $metrix.caniuse?.("app.locale"))) return;
+    const raw = await $metrix.system?.("app.locale");
+    if (!raw || typeof raw !== "string") return;
+    const next = matchLocale(raw) ?? "en";
+    if (next !== currentLocale.value) {
+      currentLocale.value = next;
+      $metrix.invalidate();
+    }
+  } catch {
+    // Keep fallback locale when host locale queries fail.
   }
 }
 

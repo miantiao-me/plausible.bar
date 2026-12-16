@@ -43,13 +43,15 @@ try {
 const root = doc.createElement("root");
 doc.body.appendChild(root);
 
-let pendingRender = false;
+let flushPending: (() => void) | null = null;
 options.debounceRendering = (cb) => {
-  if (pendingRender) return;
-  pendingRender = true;
+  if (flushPending) return;
+  flushPending = cb;
   void Promise.resolve().then(() => {
-    pendingRender = false;
-    cb();
+    const run = flushPending;
+    if (!run) return;
+    flushPending = null;
+    run();
     if (typeof $metrix !== "undefined") $metrix.invalidate();
   });
 };
@@ -86,6 +88,8 @@ export function C(
     const value = props?.[key];
     if (value === null || value === undefined) continue;
     if (key === "key") {
+      // Preserve `key` for Preact's keyed reconciliation and mirror it in `xkey` for the host tree.
+      scalar.key = value;
       scalar.xkey = value;
       continue;
     }
@@ -137,7 +141,13 @@ function domToTree(el: UndomNode | null, usedProps: Set<string>): TreeNode | str
     props[prop] = value;
   }
   for (const attr of el.attributes) {
-    if (attr.name === "xtype" || attr.name === "xprops" || attr.name in props) continue;
+    if (
+      attr.name === "xtype" ||
+      attr.name === "xprops" ||
+      attr.name === "key" ||
+      attr.name in props
+    )
+      continue;
     if (attr.name === "xkey") {
       key = attr.value;
       continue;
@@ -173,6 +183,11 @@ function domToTree(el: UndomNode | null, usedProps: Set<string>): TreeNode | str
 }
 
 export function renderRootChildren(vnode: ComponentChildren): Array<TreeNode | string> {
+  if (flushPending) {
+    const run = flushPending;
+    flushPending = null;
+    run();
+  }
   render(vnode, root as unknown as Element);
   const children: Array<TreeNode | string> = [];
   const usedProps = new Set<string>();

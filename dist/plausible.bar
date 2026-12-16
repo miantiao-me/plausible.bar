@@ -1,9 +1,9 @@
-<bar protocol-version="0" min-app-version="0.4.1"
+<bar protocol-version="0" min-app-version="0.4.7"
      widget="true"
      notch="true"
      category="analytics"
-     version="1.5.0"
-     icon="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22currentColor%22%20d%3D%22M27.283%2012.301c-.546%205.228-5.116%209.114-10.373%209.114h-2.024V26.2a4.8%204.8%200%200%201-4.8%204.8H6.34a1.68%201.68%200%200%201-1.68-1.68v-9.851l2.52-3.535a1.68%201.68%200%200%201%202.018-.574l1.432.6a1.676%201.676%200%200%200%202.013-.573L16%2010.678a1.67%201.67%200%200%201%202.008-.57l2.76%201.16a1.67%201.67%200%200%200%202.01-.57l3.23-4.532a10.2%2010.2%200%200%201%201.274%206.135%22%2F%3E%3Cpath%20fill%3D%22currentColor%22%20d%3D%22M6.306%2015.436c.412-.577%201.01-1.021%201.707-1.155a2.7%202.7%200%200%201%201.574.157l1.432.6q.125.052.258.052a.68.68%200%200%200%20.552-.284l3.297-4.622c.412-.577%201.01-1.02%201.706-1.154a2.7%202.7%200%200%201%201.564.157l2.76%201.16q.126.053.26.053a.68.68%200%200%200%20.55-.283l3.46-4.854A10.19%2010.19%200%200%200%2017.132%201H6.34a1.68%201.68%200%200%200-1.68%201.68v15.066z%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a%22%20x1%3D%2212.081%22%20x2%3D%2218.397%22%20y1%3D%2212.272%22%20y2%3D%2223.325%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20stop-color%3D%22%23909cf7%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%234b38d8%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22b%22%20x1%3D%228.652%22%20x2%3D%2215.161%22%20y1%3D%22.321%22%20y2%3D%2211.711%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20stop-color%3D%22%23909cf7%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%234b38d8%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3C%2Fsvg%3E"
+     version="1.5.1"
+     icon="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22currentColor%22%20d%3D%22M27.283%2012.301c-.546%205.228-5.116%209.114-10.373%209.114h-2.024V26.2a4.8%204.8%200%200%201-4.8%204.8H6.34a1.68%201.68%200%200%201-1.68-1.68v-9.851l2.52-3.535a1.68%201.68%200%200%201%202.018-.574l1.432.6a1.676%201.676%200%200%200%202.013-.573L16%2010.678a1.67%201.67%200%200%201%202.008-.57l2.76%201.16a1.67%201.67%200%200%200%202.01-.57l3.23-4.532a10.2%2010.2%200%200%201%201.274%206.135%22%2F%3E%3Cpath%20fill%3D%22currentColor%22%20d%3D%22M6.306%2015.436c.412-.577%201.01-1.021%201.707-1.155a2.7%202.7%200%200%201%201.574.157l1.432.6q.125.052.258.052a.68.68%200%200%200%20.552-.284l3.297-4.622c.412-.577%201.01-1.02%201.706-1.154a2.7%202.7%200%200%201%201.564.157l2.76%201.16q.126.053.26.053a.68.68%200%200%200%20.55-.283l3.46-4.854A10.19%2010.19%200%200%200%2017.132%201H6.34a1.68%201.68%200%200%200-1.68%201.68v15.066z%22%2F%3E%3C%2Fsvg%3E"
      description="Monitor website traffic with Plausible Analytics."
      license="Apache-2.0"
      homepage="https://github.com/miantiao-me/plausible.bar"
@@ -67,9 +67,9 @@
   </docs>
 
   <script apis="app match-media localStorage notification shell"><![CDATA[
-import { batch, computed, signal } from "https://esm.sh/@preact/signals@2.11.3?deps=preact@11.0.1,@preact/signals-core@1.14.4";
-import { h, options, render as render$1 } from "https://esm.sh/preact@11.0.1";
-import undom from "https://esm.sh/undom@0.4.0";
+import { batch, computed, signal } from "https://esm.sh/@preact/signals@2.11.3?deps=preact@11.0.1,@preact/signals-core@1.14.4&target=es2022";
+import { h, options, render as render$1 } from "https://esm.sh/preact@11.0.1?target=es2022";
+import undom from "https://esm.sh/undom@0.4.0?bundle&target=es2022";
 // src/i18n.ts
 var STRINGS = {
 	"zh-Hans": {
@@ -80,9 +80,11 @@ var STRINGS = {
 		"Add the API base URL, site ID and a Stats API key in this dashboard's inputs.": "请在此看板的输入项中填写 API 基础 URL、站点 ID 和 Stats API 密钥。",
 		"Bounce rate": "跳出率",
 		"Connect to Plausible": "连接 Plausible",
+		"Could not reach the server.": "无法连接服务器。",
 		"Couldn't load stats": "无法加载统计数据",
 		Countries: "国家/地区",
 		"Enter a non-negative whole number.": "请输入非负整数。",
+		"Invalid API base URL.": "API 基础 URL 无效。",
 		"Invalid Plausible response.": "Plausible 响应无效。",
 		"Live visitor alerts": "实时访客提醒",
 		"Loading Plausible…": "正在加载 Plausible…",
@@ -123,9 +125,14 @@ var STRINGS = {
 		Visitors: "访客",
 		"Visitors and views by day": "按天统计的访客和浏览量",
 		"Visitors and views by hour": "按小时统计的访客和浏览量",
+		"Visitors · {range}": "访客 · {range}",
 		Visits: "访问",
 		"down {p}": "下降 {p}",
 		new: "新增",
+		"previous 24 hours": "过去 24 小时",
+		"previous 30 days": "过去 30 天",
+		"previous 7 days": "过去 7 天",
+		"previous 90 days": "过去 90 天",
 		"up {p}": "上升 {p}",
 		"{n} online": "{n} 人在线",
 		"{n} visitor in the last 5 minutes": "过去 5 分钟内 {n} 位访客",
@@ -141,9 +148,11 @@ var STRINGS = {
 		"Add the API base URL, site ID and a Stats API key in this dashboard's inputs.": "請在此看板的輸入項中填寫 API 基礎 URL、網站 ID 和 Stats API 金鑰。",
 		"Bounce rate": "跳出率",
 		"Connect to Plausible": "連接 Plausible",
+		"Could not reach the server.": "無法連線至伺服器。",
 		"Couldn't load stats": "無法載入統計資料",
 		Countries: "國家/地區",
 		"Enter a non-negative whole number.": "請輸入非負整數。",
+		"Invalid API base URL.": "API 基礎 URL 無效。",
 		"Invalid Plausible response.": "Plausible 回應無效。",
 		"Live visitor alerts": "即時訪客提醒",
 		"Loading Plausible…": "正在載入 Plausible…",
@@ -184,9 +193,14 @@ var STRINGS = {
 		Visitors: "訪客",
 		"Visitors and views by day": "按天統計的訪客和瀏覽量",
 		"Visitors and views by hour": "按小時統計的訪客和瀏覽量",
+		"Visitors · {range}": "訪客 · {range}",
 		Visits: "造訪",
 		"down {p}": "下降 {p}",
 		new: "新增",
+		"previous 24 hours": "過去 24 小時",
+		"previous 30 days": "過去 30 天",
+		"previous 7 days": "過去 7 天",
+		"previous 90 days": "過去 90 天",
 		"up {p}": "上升 {p}",
 		"{n} online": "{n} 人在線",
 		"{n} visitor in the last 5 minutes": "過去 5 分鐘內 {n} 位訪客",
@@ -202,9 +216,11 @@ var STRINGS = {
 		"Add the API base URL, site ID and a Stats API key in this dashboard's inputs.": "このダッシュボードの入力項目に API のベース URL、サイト ID、Stats API キーを追加してください。",
 		"Bounce rate": "直帰率",
 		"Connect to Plausible": "Plausible に接続",
+		"Could not reach the server.": "サーバーに接続できません。",
 		"Couldn't load stats": "統計を読み込めません",
 		Countries: "国/地域",
 		"Enter a non-negative whole number.": "0 以上の整数を入力してください。",
+		"Invalid API base URL.": "API ベース URL が無効です。",
 		"Invalid Plausible response.": "Plausible の応答が無効です。",
 		"Live visitor alerts": "リアルタイム訪問者の通知",
 		"Loading Plausible…": "Plausible を読み込み中…",
@@ -245,9 +261,14 @@ var STRINGS = {
 		Visitors: "訪問者",
 		"Visitors and views by day": "日ごとの訪問者と表示回数",
 		"Visitors and views by hour": "時間ごとの訪問者と表示回数",
+		"Visitors · {range}": "訪問者 · {range}",
 		Visits: "訪問",
 		"down {p}": "{p} 減少",
 		new: "新規",
+		"previous 24 hours": "過去 24 時間",
+		"previous 30 days": "過去 30 日間",
+		"previous 7 days": "過去 7 日間",
+		"previous 90 days": "過去 90 日間",
 		"up {p}": "{p} 増加",
 		"{n} online": "{n} 人がオンライン",
 		"{n} visitor in the last 5 minutes": "過去 5 分間に {n} 人の訪問者",
@@ -263,9 +284,11 @@ var STRINGS = {
 		"Add the API base URL, site ID and a Stats API key in this dashboard's inputs.": "이 대시보드의 입력 항목에 API 기본 URL, 사이트 ID, Stats API 키를 추가하세요.",
 		"Bounce rate": "이탈률",
 		"Connect to Plausible": "Plausible 연결",
+		"Could not reach the server.": "서버에 연결할 수 없습니다.",
 		"Couldn't load stats": "통계를 불러올 수 없습니다",
 		Countries: "국가/지역",
 		"Enter a non-negative whole number.": "0 이상의 정수를 입력하세요.",
+		"Invalid API base URL.": "API 기본 URL이 올바르지 않습니다.",
 		"Invalid Plausible response.": "Plausible 응답이 올바르지 않습니다.",
 		"Live visitor alerts": "실시간 방문자 알림",
 		"Loading Plausible…": "Plausible을 불러오는 중…",
@@ -306,9 +329,14 @@ var STRINGS = {
 		Visitors: "방문자",
 		"Visitors and views by day": "일별 방문자 및 조회수",
 		"Visitors and views by hour": "시간별 방문자 및 조회수",
+		"Visitors · {range}": "방문자 · {range}",
 		Visits: "방문",
 		"down {p}": "{p} 감소",
 		new: "신규",
+		"previous 24 hours": "지난 24시간",
+		"previous 30 days": "지난 30일",
+		"previous 7 days": "지난 7일",
+		"previous 90 days": "지난 90일",
 		"up {p}": "{p} 증가",
 		"{n} online": "{n}명 온라인",
 		"{n} visitor in the last 5 minutes": "최근 5분 동안 방문자 {n}명",
@@ -319,7 +347,8 @@ var STRINGS = {
 };
 function matchLocale(tag) {
 	const lower = tag.trim().toLowerCase().replaceAll("_", "-");
-	if (/^zh-(hant|tw|hk|mo)(?:-|$)/.test(lower)) return "zh-Hant";
+	if (/^zh-hans(?:-|$)/.test(lower)) return "zh-Hans";
+	if (/^zh-(?:hant|tw|hk|mo)(?:-|$)/.test(lower)) return "zh-Hant";
 	if (/^zh(?:-|$)/.test(lower)) return "zh-Hans";
 	if (/^ja(?:-|$)/.test(lower)) return "ja";
 	if (/^ko(?:-|$)/.test(lower)) return "ko";
@@ -337,14 +366,17 @@ function detectLanguage() {
 }
 var currentLocale = signal(detectLanguage());
 async function initLocale() {
-	if (typeof $metrix === "undefined" || !await $metrix.caniuse?.("app.locale")) return;
-	const raw = await $metrix.system?.("app.locale");
-	if (!raw) return;
-	const next = matchLocale(raw) ?? "en";
-	if (next !== currentLocale.value) {
-		currentLocale.value = next;
-		$metrix.invalidate();
-	}
+	if (typeof $metrix === "undefined") return;
+	try {
+		if (!await $metrix.caniuse?.("app.locale")) return;
+		const raw = await $metrix.system?.("app.locale");
+		if (!raw || typeof raw !== "string") return;
+		const next = matchLocale(raw) ?? "en";
+		if (next !== currentLocale.value) {
+			currentLocale.value = next;
+			$metrix.invalidate();
+		}
+	} catch {}
 }
 function tr(source) {
 	const lang = currentLocale.value;
@@ -358,21 +390,25 @@ function fill(template, values) {
 var SPANS = [
 	{
 		label: "24H",
+		long: "previous 24 hours",
 		hours: true,
 		n: 24
 	},
 	{
 		label: "7D",
+		long: "previous 7 days",
 		hours: false,
 		n: 7
 	},
 	{
 		label: "30D",
+		long: "previous 30 days",
 		hours: false,
 		n: 30
 	},
 	{
 		label: "90D",
+		long: "previous 90 days",
 		hours: false,
 		n: 90
 	}
@@ -413,49 +449,165 @@ function change(cur, prev) {
 	if (prev === 0 || Number.isNaN(prev)) return [0, false];
 	return [(cur - prev) / prev, true];
 }
-function spanWindow(sp, now) {
-	const from = new Date(now);
+var dtfCache = /* @__PURE__ */ new Map();
+function resolveTimeZone(timeZone) {
+	const candidate = timeZone ?? (typeof $metrix !== "undefined" ? $metrix.timeZone : void 0);
+	if (candidate) try {
+		new Intl.DateTimeFormat("en-US", { timeZone: candidate });
+		return candidate;
+	} catch {}
+	try {
+		return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+	} catch {
+		return "UTC";
+	}
+}
+function getZoneFormatter(tz) {
+	let fmt = dtfCache.get(tz);
+	if (!fmt) {
+		fmt = new Intl.DateTimeFormat("en-US", {
+			timeZone: tz,
+			hourCycle: "h23",
+			year: "numeric",
+			month: "2-digit",
+			day: "2-digit",
+			hour: "2-digit",
+			minute: "2-digit",
+			second: "2-digit"
+		});
+		dtfCache.set(tz, fmt);
+	}
+	return fmt;
+}
+function wallParts(ms, timeZone) {
+	const parts = getZoneFormatter(resolveTimeZone(timeZone)).formatToParts(new Date(ms));
+	let year = 0;
+	let month = 0;
+	let day = 0;
+	let hour = 0;
+	let minute = 0;
+	let second = 0;
+	for (const part of parts) if (part.type === "year") year = Number(part.value);
+	else if (part.type === "month") month = Number(part.value);
+	else if (part.type === "day") day = Number(part.value);
+	else if (part.type === "hour") hour = Number(part.value) % 24;
+	else if (part.type === "minute") minute = Number(part.value);
+	else if (part.type === "second") second = Number(part.value);
+	return {
+		year,
+		month,
+		day,
+		hour,
+		minute,
+		second
+	};
+}
+function tzOffsetMs(ms, timeZone) {
+	const w = wallParts(ms, resolveTimeZone(timeZone));
+	return Date.UTC(w.year, w.month - 1, w.day, w.hour, w.minute, w.second) - Math.floor(ms / 1e3) * 1e3;
+}
+function zonedToEpoch(year, month, day, hour = 0, minute = 0, second = 0, timeZone) {
+	const tz = resolveTimeZone(timeZone);
+	const approx = Date.UTC(year, month - 1, day, hour, minute, second);
+	return approx - tzOffsetMs(approx - tzOffsetMs(approx, tz), tz);
+}
+function hourStartEpoch(ms, tz) {
+	const w = wallParts(ms, tz);
+	return Math.floor(ms / 1e3) * 1e3 - (w.minute * 60 + w.second) * 1e3;
+}
+function spanWindow(sp, now, timeZone) {
+	const tz = resolveTimeZone(timeZone);
+	const nowMs = now.getTime();
 	const buckets = [];
 	if (sp.hours) {
-		from.setMinutes(0, 0, 0);
-		from.setHours(from.getHours() - (sp.n - 1));
-	} else {
-		from.setHours(0, 0, 0, 0);
-		from.setDate(from.getDate() - (sp.n - 1));
+		const from = hourStartEpoch(nowMs, tz) - (sp.n - 1) * 36e5;
+		for (let i = 0; i < sp.n; i++) buckets.push(new Date(from + i * 36e5));
+		return [
+			from,
+			nowMs,
+			buckets
+		];
 	}
+	const w = wallParts(nowMs, tz);
 	for (let i = 0; i < sp.n; i++) {
-		const bucket = new Date(from);
-		if (sp.hours) bucket.setHours(from.getHours() + i);
-		else bucket.setDate(from.getDate() + i);
-		buckets.push(bucket);
+		const cal = new Date(Date.UTC(w.year, w.month - 1, w.day - (sp.n - 1) + i));
+		buckets.push(new Date(zonedToEpoch(cal.getUTCFullYear(), cal.getUTCMonth() + 1, cal.getUTCDate(), 0, 0, 0, tz)));
 	}
 	return [
-		from.getTime(),
-		now.getTime(),
+		buckets[0]?.getTime() ?? nowMs,
+		nowMs,
 		buckets
 	];
 }
-function parseTime(raw) {
+var EXPLICIT_TZ_RE = /(?:[zZ]|[+-]\d{2}:?\d{2})$/;
+var WALL_DATETIME_RE = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?/;
+var DATE_ONLY_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
+function parseTime(raw, timeZone) {
 	if (raw == null) return null;
-	if (typeof raw === "number") return new Date(raw);
+	if (typeof raw === "number") return Number.isFinite(raw) ? new Date(raw) : null;
 	const s = String(raw).trim();
-	const parsed = new Date(s);
-	if (!Number.isNaN(parsed.getTime()) && (s.includes("T") || s.includes("Z"))) return parsed;
-	const wall = s.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?/);
-	if (wall) return new Date(+wall[1], +wall[2] - 1, +wall[3], +wall[4], +wall[5], +(wall[6] || 0));
-	const dateOnly = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-	if (dateOnly) return new Date(+dateOnly[1], +dateOnly[2] - 1, +dateOnly[3]);
-	return null;
+	if (!s) return null;
+	if (EXPLICIT_TZ_RE.test(s)) {
+		const parsed = new Date(s);
+		return Number.isNaN(parsed.getTime()) ? null : parsed;
+	}
+	const wall = s.match(WALL_DATETIME_RE);
+	if (wall) return new Date(zonedToEpoch(+wall[1], +wall[2], +wall[3], +wall[4], +wall[5], +(wall[6] || 0), timeZone));
+	const dateOnly = s.match(DATE_ONLY_RE);
+	if (dateOnly) return new Date(zonedToEpoch(+dateOnly[1], +dateOnly[2], +dateOnly[3], 0, 0, 0, timeZone));
+	const fallback = new Date(s);
+	return Number.isNaN(fallback.getTime()) ? null : fallback;
 }
-function bucketize(points, buckets, hours) {
+function bucketize(points, buckets, hours, timeZone) {
+	const tz = resolveTimeZone(timeZone);
 	const out = Array.from({ length: buckets.length }, () => 0);
-	const key = (d) => hours ? `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}-${d.getHours()}` : `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
-	const idx = new Map(buckets.map((bucket, i) => [key(bucket), i]));
+	if (hours) {
+		const byEpoch = /* @__PURE__ */ new Map();
+		const byWall = /* @__PURE__ */ new Map();
+		buckets.forEach((bucket, i) => {
+			const ms = bucket.getTime();
+			byEpoch.set(hourStartEpoch(ms, tz), i);
+			const w = wallParts(ms, tz);
+			const wk = `${w.year}-${w.month}-${w.day}-${w.hour}`;
+			const slots = byWall.get(wk);
+			if (slots) slots.push(i);
+			else byWall.set(wk, [i]);
+		});
+		const wallSeen = /* @__PURE__ */ new Map();
+		for (const point of points ?? []) {
+			const val = Number(point.y) || 0;
+			if (typeof point.x === "string") {
+				const s = point.x.trim();
+				const wall = !EXPLICIT_TZ_RE.test(s) ? s.match(WALL_DATETIME_RE) : null;
+				if (wall) {
+					const wk = `${+wall[1]}-${+wall[2]}-${+wall[3]}-${+wall[4]}`;
+					const slots = byWall.get(wk);
+					if (slots) {
+						const used = wallSeen.get(wk) ?? 0;
+						const slot = slots[Math.min(used, slots.length - 1)];
+						wallSeen.set(wk, used + 1);
+						out[slot] += val;
+						continue;
+					}
+				}
+			}
+			const time = parseTime(point.x, tz);
+			if (!time) continue;
+			const idx = byEpoch.get(hourStartEpoch(time.getTime(), tz));
+			if (idx !== void 0) out[idx] += val;
+		}
+		return out;
+	}
+	const dayKey = (ms) => {
+		const w = wallParts(ms, tz);
+		return `${w.year}-${w.month}-${w.day}`;
+	};
+	const byDay = new Map(buckets.map((bucket, i) => [dayKey(bucket.getTime()), i]));
 	for (const point of points ?? []) {
-		const time = parseTime(point.x);
+		const time = parseTime(point.x, tz);
 		if (!time) continue;
-		const i = idx.get(key(time));
-		if (i !== void 0) out[i] += Number(point.y) || 0;
+		const idx = byDay.get(dayKey(time.getTime()));
+		if (idx !== void 0) out[idx] += Number(point.y) || 0;
 	}
 	return out;
 }
@@ -505,6 +657,35 @@ var alertLatched = false;
 var activeSpike = signal(null);
 var notifyDraft = signal(String(cfg.value.notifyThreshold));
 var notifyError = signal("");
+var isLinux = () => typeof $metrix !== "undefined" && $metrix.platform === "linux";
+function addDefaultScheme(s) {
+	if (s.includes("://")) return s;
+	if (/^(?:[^/:?#]+(?::\d+)?|\[[^\]]+\](?::\d+)?)(?:[/?#]|$)/.test(s)) return `https://${s}`;
+	return s;
+}
+function parseSafeHttpURL(raw) {
+	if (!raw) return null;
+	let u;
+	try {
+		u = new URL(raw);
+	} catch {
+		return null;
+	}
+	if (u.protocol !== "http:" && u.protocol !== "https:") return null;
+	if (u.username || u.password) return null;
+	return u;
+}
+function normalizeBaseURL(raw) {
+	const trimmed = (typeof raw === "string" ? raw : "").trim().replace(/\/+$/, "");
+	if (!trimmed) return "";
+	const safe = parseSafeHttpURL(addDefaultScheme(trimmed));
+	return safe ? safe.toString().replace(/\/+$/, "") : "";
+}
+function openExternalURL(url) {
+	const safe = parseSafeHttpURL(url);
+	if (!safe) return;
+	$metrix.openURL(safe.toString());
+}
 function patchCfg(patch) {
 	const old = cfg.value;
 	const next = {
@@ -517,6 +698,7 @@ function patchCfg(patch) {
 	}
 	cfg.value = next;
 	saveCfg();
+	if (old.trayStyle !== "sparkline" && next.trayStyle === "sparkline" && canTrayContent.value && configured() && sparkline24h.value.length < 2) launch(refreshHourly24h());
 }
 function saveThreshold(value = notifyDraft.value) {
 	notifyDraft.value = String(value);
@@ -553,6 +735,7 @@ function emptySite() {
 }
 var session = {
 	key: null,
+	rawBase: "",
 	base: "",
 	site: "",
 	apiKey: ""
@@ -577,7 +760,13 @@ function initCapabilities() {
 		capsInit = Promise.resolve();
 		return capsInit;
 	}
-	const probe = (name) => $metrix.caniuse?.(name).catch(() => false) ?? Promise.resolve(false);
+	const probe = async (name) => {
+		try {
+			return Boolean(await $metrix.caniuse?.(name));
+		} catch {
+			return false;
+		}
+	};
 	capsInit = Promise.all([
 		probe("render.tray.content"),
 		probe("render.tray.content.icon"),
@@ -602,10 +791,43 @@ function openHostSettings() {
 }
 var gen = 0;
 var controller = null;
+var liveController = null;
+var hourlyController = null;
+var liveRequest = null;
+var activeTimers = /* @__PURE__ */ new Set();
 var rangeCache = /* @__PURE__ */ new Map();
-var configured = () => Boolean(session.base && session.site && session.apiKey);
+function scheduleTimeout(fn, ms) {
+	const id = setTimeout(() => {
+		activeTimers.delete(id);
+		fn();
+	}, ms);
+	activeTimers.add(id);
+	return id;
+}
+function clearManagedTimeout(id) {
+	activeTimers.delete(id);
+	clearTimeout(id);
+}
+function abortRequests() {
+	for (const id of activeTimers) clearTimeout(id);
+	activeTimers.clear();
+	if (controller) controller.abort();
+	if (liveController) liveController.abort();
+	if (hourlyController) hourlyController.abort();
+	controller = null;
+	liveController = null;
+	hourlyController = null;
+	liveRequest = null;
+}
+function stop() {
+	gen++;
+	capsInit = null;
+	abortRequests();
+	loading.value = 0;
+}
+var configured = () => Boolean(session.rawBase && session.site && session.apiKey);
 var sessionSite = () => session.site;
-var dashboardURL = () => configured() ? `${session.base}/${encodeURIComponent(session.site)}` : "";
+var dashboardURL = () => configured() && session.base ? parseSafeHttpURL(`${session.base}/${encodeURIComponent(session.site)}`)?.toString() ?? "" : "";
 function showSettings() {
 	page.value = "settings";
 }
@@ -615,22 +837,22 @@ function back() {
 function initEndpoints(env) {
 	if (env && "openMode" in env && openMode.value !== env.openMode) openMode.value = env.openMode;
 	const inputs = env?.inputs ?? {};
-	const rawBase = inputs.baseURL;
+	const rawBase = (typeof inputs.baseURL === "string" ? inputs.baseURL : "").trim();
 	const rawSite = inputs.siteId;
-	const base = (typeof rawBase === "string" ? rawBase : "").trim().replace(/\/+$/, "");
+	const base = normalizeBaseURL(rawBase);
 	const siteId = (typeof rawSite === "string" ? rawSite : "").trim();
 	const apiKey = optionalSecret("apiKey").trim();
-	const key = `${base}\n${siteId}\n${apiKey}`;
+	const key = `${rawBase}\n${siteId}\n${apiKey}`;
 	if (key === session.key) return;
 	session = {
 		key,
+		rawBase,
 		base,
 		site: siteId,
 		apiKey
 	};
 	gen++;
-	if (controller) controller.abort();
-	controller = null;
+	abortRequests();
 	rangeCache.clear();
 	sparkline24h.value = [];
 	activeSpike.value = null;
@@ -658,19 +880,33 @@ function httpError(status, body) {
 	return fill(tr("Plausible request failed: HTTP {status}"), { status });
 }
 async function query(body, signal) {
-	const res = await fetch(`${session.base}/api/v2/query`, {
-		method: "POST",
-		headers: {
-			Authorization: `Bearer ${session.apiKey}`,
-			"Content-Type": "application/json"
-		},
-		body: JSON.stringify({
-			site_id: session.site,
-			...body
-		}),
-		signal
-	});
-	const text = await res.text();
+	const endpoint = session.base ? parseSafeHttpURL(`${session.base}/api/v2/query`) : null;
+	if (!endpoint) throw new Error(tr("Invalid API base URL."));
+	let res;
+	try {
+		res = await fetch(endpoint.toString(), {
+			method: "POST",
+			headers: {
+				Authorization: `Bearer ${session.apiKey}`,
+				"Content-Type": "application/json"
+			},
+			body: JSON.stringify({
+				site_id: session.site,
+				...body
+			}),
+			signal
+		});
+	} catch (error) {
+		if (signal.aborted) throw signal.reason ?? error;
+		throw new Error(tr("Could not reach the server."));
+	}
+	let text;
+	try {
+		text = await res.text();
+	} catch (error) {
+		if (signal.aborted) throw signal.reason ?? error;
+		throw new Error(tr("Could not reach the server."));
+	}
 	if (!res.ok) throw new Error(httpError(res.status, text));
 	let data;
 	try {
@@ -682,23 +918,28 @@ async function query(body, signal) {
 	return data.results;
 }
 var pad = (n) => String(n).padStart(2, "0");
-var day = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-function instant(d) {
-	const off = -d.getTimezoneOffset();
-	const sign = off >= 0 ? "+" : "-";
-	const a = Math.abs(off);
-	return `${day(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}${sign}${pad(Math.floor(a / 60))}:${pad(a % 60)}`;
+function day(ms, timeZone) {
+	const w = wallParts(ms, timeZone);
+	return `${w.year}-${pad(w.month)}-${pad(w.day)}`;
 }
-function ranges(sp, from, now) {
+function instant(ms, timeZone) {
+	const w = wallParts(ms, timeZone);
+	const offMin = Math.round(tzOffsetMs(ms, timeZone) / 6e4);
+	const sign = offMin >= 0 ? "+" : "-";
+	const a = Math.abs(offMin);
+	return `${w.year}-${pad(w.month)}-${pad(w.day)}T${pad(w.hour)}:${pad(w.minute)}:${pad(w.second)}${sign}${pad(Math.floor(a / 60))}:${pad(a % 60)}`;
+}
+function ranges(sp, from, now, timeZone) {
+	const nowMs = now.getTime();
 	if (sp.hours) {
-		const len = now.getTime() - from;
-		return [[instant(new Date(from)), instant(now)], [instant(new Date(from - len)), instant(/* @__PURE__ */ new Date(from - 1e3))]];
+		const len = nowMs - from;
+		return [[instant(from, timeZone), instant(nowMs, timeZone)], [instant(from - len, timeZone), instant(from - 1e3, timeZone)]];
 	}
-	const a = new Date(from);
-	const b = new Date(from);
-	a.setDate(a.getDate() - sp.n);
-	b.setDate(b.getDate() - 1);
-	return [[day(new Date(from)), day(now)], [day(a), day(b)]];
+	const w = wallParts(from, timeZone);
+	const prevStart = new Date(Date.UTC(w.year, w.month - 1, w.day - sp.n));
+	const prevEnd = new Date(Date.UTC(w.year, w.month - 1, w.day - 1));
+	const fmtUtcDay = (d) => `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
+	return [[day(from, timeZone), day(nowMs, timeZone)], [fmtUtcDay(prevStart), fmtUtcDay(prevEnd)]];
 }
 function metric(value) {
 	if (typeof value !== "number" && typeof value !== "string" || String(value).trim() === "" || !Number.isFinite(Number(value)) || Number(value) < 0) throw new Error(tr("Invalid Plausible response."));
@@ -716,10 +957,10 @@ function statsOf(rows) {
 	};
 }
 async function liveCount(signal) {
-	const now = /* @__PURE__ */ new Date();
+	const now = Date.now();
 	return metric((await query({
 		metrics: ["visitors"],
-		date_range: [instant(/* @__PURE__ */ new Date(now.getTime() - 3e5)), instant(now)]
+		date_range: [instant(now - 3e5, $metrix.timeZone), instant(now, $metrix.timeZone)]
 	}, signal))[0]?.metrics?.[0]);
 }
 var textValue = (value) => typeof value === "string" || typeof value === "number" ? String(value) : "";
@@ -754,7 +995,7 @@ function launchLiveRefresh() {
 }
 function evaluateAlert(n) {
 	const wantNotif = cfg.value.notifyEnabled;
-	const wantNotch = cfg.value.notchSpikeAlert && canNotchActivity.value;
+	const wantNotch = !isLinux() && cfg.value.notchSpikeAlert && canNotchActivity.value;
 	if (!wantNotif && !wantNotch) return;
 	if (n <= cfg.value.notifyThreshold) {
 		alertLatched = false;
@@ -792,8 +1033,8 @@ function evaluateAlert(n) {
 	}
 }
 async function hourlyVisitors(now, signal) {
-	const [from, , buckets] = spanWindow(SPANS[0], now);
-	const [range] = ranges(SPANS[0], from, now);
+	const [from, , hourBuckets] = spanWindow(SPANS[0], now, $metrix.timeZone);
+	const [range] = ranges(SPANS[0], from, now, $metrix.timeZone);
 	return bucketize((await query({
 		metrics: ["visitors"],
 		date_range: range,
@@ -801,19 +1042,41 @@ async function hourlyVisitors(now, signal) {
 	}, signal)).map((row) => ({
 		x: timeValue(row.dimensions?.[0]),
 		y: row.metrics?.[0]
-	})), buckets, true);
+	})), hourBuckets, true, $metrix.timeZone);
+}
+async function refreshHourly24h() {
+	if (!configured()) return;
+	if (cfg.value.range === 0 && site.value.seriesAvailable && site.value.visitors.length >= 2) {
+		sparkline24h.value = site.value.visitors;
+		$metrix.invalidate();
+		return;
+	}
+	if (hourlyController) hourlyController.abort();
+	const ctl = new AbortController();
+	hourlyController = ctl;
+	const currentGen = gen;
+	const timer = scheduleTimeout(() => ctl.abort(), 15e3);
+	try {
+		const hourly = await hourlyVisitors(/* @__PURE__ */ new Date(), ctl.signal);
+		if (currentGen !== gen || hourlyController !== ctl) return;
+		sparkline24h.value = hourly;
+		$metrix.invalidate();
+	} catch {} finally {
+		clearManagedTimeout(timer);
+		if (hourlyController === ctl) hourlyController = null;
+	}
 }
 async function refresh() {
 	if (!configured()) return;
-	if (controller) controller.abort();
+	abortRequests();
 	const ctl = new AbortController();
 	controller = ctl;
-	const timer = setTimeout(() => ctl.abort(new Error(tr("The request timed out."))), 15e3);
+	const timer = scheduleTimeout(() => ctl.abort(new Error(tr("The request timed out."))), 15e3);
 	const currentGen = ++gen;
 	const sp = SPANS[cfg.value.range];
 	const now = /* @__PURE__ */ new Date();
-	const [from, , bks] = spanWindow(sp, now);
-	const [cur, prev] = ranges(sp, from, now);
+	const [from, , bks] = spanWindow(sp, now, $metrix.timeZone);
+	const [cur, prev] = ranges(sp, from, now, $metrix.timeZone);
 	loading.value = 1;
 	$metrix.invalidate();
 	const sig = ctl.signal;
@@ -836,10 +1099,10 @@ async function refresh() {
 		top("visit:source", "visitors", cur, sig),
 		top("visit:country_name", "visitors", cur, sig)
 	]);
-	const hourly = currentGen === gen && !sp.hours && canTrayContent.value && cfg.value.trayStyle === "sparkline" ? await hourlyVisitors(now, sig).catch(() => []) : [];
-	clearTimeout(timer);
+	const hourly = currentGen === gen && !sp.hours && canTrayContent.value && cfg.value.trayStyle === "sparkline" ? await hourlyVisitors(now, sig).catch(() => null) : null;
+	clearManagedTimeout(timer);
+	if (controller === ctl) controller = null;
 	if (currentGen !== gen) return;
-	controller = null;
 	const failed = [
 		curRes,
 		prevRes,
@@ -853,7 +1116,7 @@ async function refresh() {
 	const reason = failed?.reason;
 	const next = {
 		loaded: true,
-		err: failed ? String(reason?.message || failed.reason) : ""
+		err: failed ? redact(reason?.message || failed.reason, session.apiKey) : ""
 	};
 	if (curRes.status === "fulfilled" && prevRes.status === "fulfilled") {
 		next.cur = curRes.value;
@@ -867,15 +1130,17 @@ async function refresh() {
 			x: timeValue(row.dimensions?.[0]),
 			y: row.metrics?.[k]
 		}));
-		next.visitors = bucketize(pts(0), bks, sp.hours);
-		next.views = bucketize(pts(1), bks, sp.hours);
+		next.visitors = bucketize(pts(0), bks, sp.hours, $metrix.timeZone);
+		next.views = bucketize(pts(1), bks, sp.hours, $metrix.timeZone);
 		next.seriesAvailable = true;
 	}
-	sparkline24h.value = sp.hours ? next.visitors ?? [] : hourly;
+	if (sp.hours) {
+		if (seriesRes.status === "fulfilled" && next.visitors) sparkline24h.value = next.visitors;
+	} else if (hourly) sparkline24h.value = hourly;
 	if (liveRes.status === "fulfilled") next.live = liveRes.value;
-	next.pages = pagesRes.status === "fulfilled" ? pagesRes.value : prevSite.pages ?? [];
-	next.sources = sourcesRes.status === "fulfilled" ? sourcesRes.value : prevSite.sources ?? [];
-	next.countries = countriesRes.status === "fulfilled" ? countriesRes.value : prevSite.countries ?? [];
+	if (pagesRes.status === "fulfilled") next.pages = pagesRes.value;
+	if (sourcesRes.status === "fulfilled") next.sources = sourcesRes.value;
+	if (countriesRes.status === "fulfilled") next.countries = countriesRes.value;
 	batch(() => {
 		loading.value = 0;
 		if (nextBuckets) buckets.value = nextBuckets;
@@ -890,17 +1155,28 @@ async function refresh() {
 }
 async function refreshLive() {
 	if (!configured() || loading.value > 0) return;
+	if (liveRequest) return liveRequest;
 	const currentGen = gen;
+	if (liveController) liveController.abort();
 	const ctl = new AbortController();
-	const timer = setTimeout(() => ctl.abort(), 15e3);
+	liveController = ctl;
+	const timer = scheduleTimeout(() => ctl.abort(), 15e3);
+	const task = (async () => {
+		try {
+			const n = await liveCount(ctl.signal);
+			if (currentGen !== gen || ctl.signal.aborted) return;
+			patchSite({ live: n });
+			evaluateAlert(n);
+			$metrix.invalidate();
+		} catch {}
+	})();
+	liveRequest = task;
 	try {
-		const n = await liveCount(ctl.signal);
-		if (currentGen !== gen) return;
-		patchSite({ live: n });
-		evaluateAlert(n);
-		$metrix.invalidate();
-	} catch {} finally {
-		clearTimeout(timer);
+		await task;
+	} finally {
+		clearManagedTimeout(timer);
+		if (liveController === ctl) liveController = null;
+		if (liveRequest === task) liveRequest = null;
 	}
 }
 function setRange(index) {
@@ -913,8 +1189,7 @@ function setRange(index) {
 	patchCfg({ range: index });
 	const hit = rangeCache.get(index);
 	gen++;
-	if (controller) controller.abort();
-	controller = null;
+	abortRequests();
 	batch(() => {
 		loading.value = 0;
 		site.value = hit ? hit.site : {
@@ -948,13 +1223,15 @@ try {
 } catch {}
 var root = doc.createElement("root");
 doc.body.appendChild(root);
-var pendingRender = false;
+var flushPending = null;
 options.debounceRendering = (cb) => {
-	if (pendingRender) return;
-	pendingRender = true;
+	if (flushPending) return;
+	flushPending = cb;
 	Promise.resolve().then(() => {
-		pendingRender = false;
-		cb();
+		const run = flushPending;
+		if (!run) return;
+		flushPending = null;
+		run();
 		if (typeof $metrix !== "undefined") $metrix.invalidate();
 	});
 };
@@ -968,6 +1245,7 @@ function C(type, props, ...children) {
 		const value = props?.[key];
 		if (value === null || value === void 0) continue;
 		if (key === "key") {
+			scalar.key = value;
 			scalar.xkey = value;
 			continue;
 		}
@@ -1016,7 +1294,7 @@ function domToTree(el, usedProps) {
 		props[prop] = value;
 	}
 	for (const attr of el.attributes) {
-		if (attr.name === "xtype" || attr.name === "xprops" || attr.name in props) continue;
+		if (attr.name === "xtype" || attr.name === "xprops" || attr.name === "key" || attr.name in props) continue;
 		if (attr.name === "xkey") {
 			key = attr.value;
 			continue;
@@ -1047,6 +1325,11 @@ function domToTree(el, usedProps) {
 	return node;
 }
 function renderRootChildren(vnode) {
+	if (flushPending) {
+		const run = flushPending;
+		flushPending = null;
+		run();
+	}
 	render$1(vnode, root);
 	const children = [];
 	const usedProps = /* @__PURE__ */ new Set();
@@ -1058,7 +1341,7 @@ function renderRootChildren(vnode) {
 	return children;
 }
 // src/icons.ts
-var BRAND = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><path fill=\"currentColor\" d=\"M27.283 12.301c-.546 5.228-5.116 9.114-10.373 9.114h-2.024V26.2a4.8 4.8 0 0 1-4.8 4.8H6.34a1.68 1.68 0 0 1-1.68-1.68v-9.851l2.52-3.535a1.68 1.68 0 0 1 2.018-.574l1.432.6a1.676 1.676 0 0 0 2.013-.573L16 10.678a1.67 1.67 0 0 1 2.008-.57l2.76 1.16a1.67 1.67 0 0 0 2.01-.57l3.23-4.532a10.2 10.2 0 0 1 1.274 6.135\"/><path fill=\"currentColor\" d=\"M6.306 15.436c.412-.577 1.01-1.021 1.707-1.155a2.7 2.7 0 0 1 1.574.157l1.432.6q.125.052.258.052a.68.68 0 0 0 .552-.284l3.297-4.622c.412-.577 1.01-1.02 1.706-1.154a2.7 2.7 0 0 1 1.564.157l2.76 1.16q.126.053.26.053a.68.68 0 0 0 .55-.283l3.46-4.854A10.19 10.19 0 0 0 17.132 1H6.34a1.68 1.68 0 0 0-1.68 1.68v15.066z\"/><defs><linearGradient id=\"a\" x1=\"12.081\" x2=\"18.397\" y1=\"12.272\" y2=\"23.325\" gradientUnits=\"userSpaceOnUse\"><stop stop-color=\"#909cf7\"/><stop offset=\"1\" stop-color=\"#4b38d8\"/></linearGradient><linearGradient id=\"b\" x1=\"8.652\" x2=\"15.161\" y1=\".321\" y2=\"11.711\" gradientUnits=\"userSpaceOnUse\"><stop stop-color=\"#909cf7\"/><stop offset=\"1\" stop-color=\"#4b38d8\"/></linearGradient></defs></svg>";
+var BRAND = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><path fill=\"currentColor\" d=\"M27.283 12.301c-.546 5.228-5.116 9.114-10.373 9.114h-2.024V26.2a4.8 4.8 0 0 1-4.8 4.8H6.34a1.68 1.68 0 0 1-1.68-1.68v-9.851l2.52-3.535a1.68 1.68 0 0 1 2.018-.574l1.432.6a1.676 1.676 0 0 0 2.013-.573L16 10.678a1.67 1.67 0 0 1 2.008-.57l2.76 1.16a1.67 1.67 0 0 0 2.01-.57l3.23-4.532a10.2 10.2 0 0 1 1.274 6.135\"/><path fill=\"currentColor\" d=\"M6.306 15.436c.412-.577 1.01-1.021 1.707-1.155a2.7 2.7 0 0 1 1.574.157l1.432.6q.125.052.258.052a.68.68 0 0 0 .552-.284l3.297-4.622c.412-.577 1.01-1.02 1.706-1.154a2.7 2.7 0 0 1 1.564.157l2.76 1.16q.126.053.26.053a.68.68 0 0 0 .55-.283l3.46-4.854A10.19 10.19 0 0 0 17.132 1H6.34a1.68 1.68 0 0 0-1.68 1.68v15.066z\"/></svg>";
 var ICON = {
 	refresh: "ri:refresh-line",
 	settings: "ri:settings-3-line",
@@ -1072,12 +1355,43 @@ var ICON = {
 	globe: "ri:global-line"
 };
 // src/views.ts
-var appearance = globalThis.matchMedia?.("(prefers-color-scheme: dark)");
-var dark = signal(Boolean(appearance?.matches));
-appearance?.addEventListener?.("change", () => {
-	dark.value = appearance.matches;
-	$metrix.invalidate();
-});
+var dark = signal(false);
+var reducedMotion = signal(false);
+var appearanceQuery = null;
+var motionQuery = null;
+var onAppearanceChange = null;
+var onMotionChange = null;
+function initViews() {
+	const match = globalThis.matchMedia;
+	if (typeof match !== "function") return;
+	if (!appearanceQuery) {
+		appearanceQuery = match("(prefers-color-scheme: dark)");
+		dark.value = Boolean(appearanceQuery?.matches);
+		onAppearanceChange = () => {
+			dark.value = Boolean(appearanceQuery?.matches);
+			if (typeof $metrix !== "undefined") $metrix.invalidate();
+		};
+		appearanceQuery?.addEventListener?.("change", onAppearanceChange);
+	}
+	if (!motionQuery) {
+		motionQuery = match("(prefers-reduced-motion: reduce)");
+		reducedMotion.value = Boolean(motionQuery?.matches);
+		onMotionChange = () => {
+			reducedMotion.value = Boolean(motionQuery?.matches);
+			if (typeof $metrix !== "undefined") $metrix.invalidate();
+		};
+		motionQuery?.addEventListener?.("change", onMotionChange);
+	}
+}
+function disposeViews() {
+	if (appearanceQuery && onAppearanceChange) appearanceQuery.removeEventListener?.("change", onAppearanceChange);
+	if (motionQuery && onMotionChange) motionQuery.removeEventListener?.("change", onMotionChange);
+	appearanceQuery = null;
+	motionQuery = null;
+	onAppearanceChange = null;
+	onMotionChange = null;
+}
+initViews();
 var K = {
 	get canvas() {
 		return dark.value ? "#0b0b0c" : "#fafafa";
@@ -1113,11 +1427,27 @@ var K = {
 		return dark.value ? "#ededed" : "#1b1b21";
 	}
 };
+var NOTCH = {
+	text: "#ffffff",
+	muted: "#a1a1aa",
+	up: "#62d7ad",
+	down: "#ff8b80",
+	accent: "#909cf7",
+	surface: "#ffffff14",
+	hover: "#ffffff1f",
+	press: "#ffffff33"
+};
 var divider = () => C("Box", {
 	height: 1,
 	shrink: 0,
 	background: K.line,
 	fillWidth: true
+});
+var verticalDivider = () => C("Box", {
+	width: 1,
+	shrink: 0,
+	background: K.line,
+	fillHeight: true
 });
 var digits = {
 	fontFeatures: "tnum",
@@ -1129,6 +1459,11 @@ var ellipsis = {
 	shrink: 1
 };
 var PRODUCT = "Plausible";
+function yDomainOf(...lists) {
+	let max = 0;
+	for (const list of lists) for (const v of list) if (Number.isFinite(v) && v > max) max = v;
+	return [0, Math.max(1, max) * 1.08];
+}
 var GUT = 16;
 var PANEL_W = 380;
 var TX = (text, props) => C("Text", props ?? {}, String(text));
@@ -1153,7 +1488,7 @@ var skeleton = (w, hgt, extra) => C("Box", {
 	...extra
 });
 function IconButton(props) {
-	const icon = props.busy ? C("Icon", {
+	const icon = props.busy && !reducedMotion.value ? C("Icon", {
 		name: props.name,
 		fontSize: 15,
 		width: 15,
@@ -1224,10 +1559,7 @@ function TextButton(props) {
 	}, C(IconEl, {
 		name: props.name,
 		size: 14
-	}), TX(props.label, {
-		...ellipsis,
-		tooltip: props.label
-	}));
+	}), TX(props.label, ellipsis));
 }
 function actionButton(key, label, icon, onClick, { secondary = false, disabled = false } = {}) {
 	return C("ButtonBase", {
@@ -1398,7 +1730,7 @@ function Headline(props) {
 		fontSize: value.length > 7 ? 27 : 37,
 		letterSpacing: -1,
 		fontWeight: 500,
-		tooltip: available ? String(primary.cur) : void 0
+		tooltip: available && value !== String(primary.cur) ? String(primary.cur) : void 0
 	}), available ? C(Delta, {
 		cur: primary.cur,
 		prev: primary.prev,
@@ -1413,7 +1745,7 @@ function Headline(props) {
 	}), pending ? skeleton(42, 13) : TX(available ? secondary.value : "—", {
 		...digits,
 		fontWeight: 500,
-		tooltip: available ? String(secondary.cur) : void 0
+		tooltip: available && secondary.value !== String(secondary.cur) ? String(secondary.cur) : void 0
 	}))));
 }
 function plot() {
@@ -1423,6 +1755,7 @@ function plot() {
 		minWidth: 0,
 		xKind: "time",
 		hover: true,
+		appear: !reducedMotion.value,
 		focusRingColor: K.accent,
 		axes: {
 			x: true,
@@ -1434,7 +1767,7 @@ function plot() {
 		yTicks: 3,
 		theme: {
 			gridColor: K.line,
-			appearDuration: 200
+			appearDuration: reducedMotion.value ? 0 : 200
 		}
 	};
 }
@@ -1571,6 +1904,7 @@ function DetailChart(props) {
 		...plot(),
 		barGap: .22,
 		barRadius: 1.5,
+		yDomain: yDomainOf(s.views, s.visitors),
 		label: tr(SPANS[cfg.value.range].hours ? "Visitors and views by hour" : "Visitors and views by day"),
 		series: [{
 			name: tr("Views"),
@@ -1678,7 +2012,15 @@ function Breakdown({ s }) {
 		grow: 1,
 		minHeight: 0,
 		fillWidth: true
-	}, !group ? C("Column", { padding: 8 }, !s.loaded || s.statsAvailable ? metricsGrid(s) : TX("—", { textColor: K.muted })) : !rows ? [
+	}, !group ? C("Column", { padding: 8 }, !s.loaded || s.statsAvailable ? metricsGrid(s) : TX("—", { textColor: K.muted })) : !rows ? s.loaded ? C("Column", {
+		padding: [16, 10],
+		gap: 8,
+		alignItems: "center"
+	}, TX(s.err || tr("Couldn't load stats"), {
+		fontSize: 12,
+		textColor: K.muted,
+		textAlign: "center"
+	}), retryButton("retry-breakdown")) : [
 		0,
 		1,
 		2,
@@ -1695,10 +2037,11 @@ function Breakdown({ s }) {
 		padding: 10
 	}) : rows.map((row, index) => {
 		const title = row.x || tr("Unknown");
-		const expanded = expandedRow.value === title;
+		const rowKey = `${tab.value}-${index}-${title}`;
+		const expanded = expandedRow.value === rowKey;
 		const color = expanded || index === 0 ? K.accent : K.muted;
 		return C("ButtonBase", {
-			key: title,
+			key: rowKey,
 			label: title + " · " + String(row.y),
 			tooltip: title + " · " + String(row.y),
 			focusRingColor: K.accent,
@@ -1710,7 +2053,7 @@ function Breakdown({ s }) {
 			hover: { background: K.hover },
 			pressed: { background: K.press },
 			onClick: () => {
-				expandedRow.value = expanded ? null : title;
+				expandedRow.value = expanded ? null : rowKey;
 			}
 		}, C("Row", {
 			gap: 8,
@@ -1776,7 +2119,7 @@ function Footer() {
 		padding: [5, 6],
 		hover: { background: K.hover },
 		pressed: { background: K.press },
-		onClick: () => $metrix.openURL(url)
+		onClick: () => openExternalURL(url)
 	}, C("Row", {
 		gap: 4,
 		minWidth: 0,
@@ -1834,15 +2177,16 @@ function SitePage() {
 			size: 14,
 			color: K.down
 		}), TX(s.err, {
-			...ellipsis,
-			tooltip: s.err
-		})) : null,
+			grow: 1,
+			minWidth: 0,
+			shrink: 1
+		}), retryButton("retry-banner")) : null,
 		C(isWideWindow.value ? "Row" : "Column", {
 			grow: 1,
 			minHeight: 0,
 			fillWidth: true,
 			gap: 0
-		}, summary, isWideWindow.value ? C("Divider", { orientation: "vertical" }) : divider(), C(Breakdown, { s })),
+		}, summary, isWideWindow.value ? verticalDivider() : divider(), C(Breakdown, { s })),
 		C(Footer)
 	];
 }
@@ -1881,7 +2225,6 @@ function settingSwitch(props) {
 		radius: 10,
 		cursor: "pointer",
 		focusRingColor: K.accent,
-		tooltip: props.label,
 		background: props.value ? K.accent : dark.value ? "#686872" : "#868690",
 		hover: { opacity: .86 },
 		pressed: { opacity: .7 }
@@ -2012,7 +2355,7 @@ function SettingsPage() {
 			value: cfg.value.notifyEnabled,
 			onChange: (value) => patchCfg({ notifyEnabled: value })
 		})),
-		canNotchActivity.value ? C("Row", {
+		!isLinux() && canNotchActivity.value ? C("Row", {
 			gap: 8,
 			alignItems: "center"
 		}, TX(tr("Notch spike alert"), {
@@ -2025,7 +2368,7 @@ function SettingsPage() {
 			value: cfg.value.notchSpikeAlert,
 			onChange: (value) => patchCfg({ notchSpikeAlert: value })
 		})) : null,
-		canNotchActivity.value && cfg.value.notchSpikeAlert && canNotchSetState.value ? C("Row", {
+		!isLinux() && canNotchActivity.value && cfg.value.notchSpikeAlert && canNotchSetState.value ? C("Row", {
 			gap: 8,
 			alignItems: "center"
 		}, TX(tr("Auto-expand Notch on spike"), {
@@ -2120,9 +2463,6 @@ function panelTree() {
 				"CmdOrCtrl+4": () => {
 					if (configured()) setRange(3);
 				},
-				"CmdOrCtrl+,": () => {
-					if (configured()) showSettings();
-				},
 				Escape: () => {
 					if (configured()) back();
 				}
@@ -2186,6 +2526,8 @@ function widgetTrend(d, height) {
 	return widgetNode("Chart", {
 		type: d.chart,
 		...height ? { height } : {},
+		yDomain: yDomainOf(d.values),
+		label: fill(tr("Visitors · {range}"), { range: tr(SPANS[cfg.value.range].long) }),
 		series: [{
 			color: Math.max(...d.values) > 0 ? K.accent : "secondary",
 			points: d.values
@@ -2275,6 +2617,7 @@ function widgetSummary(family, d) {
 var notchText = (text, props = {}) => widgetNode("Text", {
 	fontSize: 12,
 	singleLine: true,
+	textColor: NOTCH.text,
 	...props
 }, String(text));
 var notchMark = (size) => widgetNode("Icon", {
@@ -2282,7 +2625,7 @@ var notchMark = (size) => widgetNode("Icon", {
 	width: size,
 	height: size,
 	fontSize: size,
-	textColor: "text"
+	textColor: NOTCH.text
 });
 function notchExpanded(d, live) {
 	if (!d.ready) return widgetNode("Column", {
@@ -2290,7 +2633,7 @@ function notchExpanded(d, live) {
 		fillWidth: true,
 		alignItems: "center"
 	}, notchText(d.message, {
-		textColor: K.muted,
+		textColor: NOTCH.muted,
 		textAlign: "center",
 		singleLine: false
 	}));
@@ -2305,10 +2648,10 @@ function notchExpanded(d, live) {
 		gap: 8,
 		padding: [6, 10],
 		radius: 6,
-		focusRingColor: K.accent,
-		hover: { background: "#ffffff1f" },
-		pressed: { background: "#ffffff33" },
-		background: "#ffffff14",
+		focusRingColor: NOTCH.accent,
+		hover: { background: NOTCH.hover },
+		pressed: { background: NOTCH.press },
+		background: NOTCH.surface,
 		alignItems: "center",
 		fillWidth: true,
 		cursor: "pointer",
@@ -2319,15 +2662,16 @@ function notchExpanded(d, live) {
 	}, notchText(tr("Traffic spike"), {
 		fontSize: 11,
 		fontWeight: 600,
-		textColor: K.up
+		textColor: NOTCH.up
 	}), notchText(fill(tr("{n} online"), { n: count(spike.live) }), {
 		fontSize: 12,
 		fontWeight: 600,
 		grow: 1,
-		minWidth: 0
+		minWidth: 0,
+		textColor: NOTCH.text
 	}), spikeDetail ? notchText(spikeDetail, {
 		fontSize: 11,
-		textColor: K.muted
+		textColor: NOTCH.muted
 	}) : null) : null, widgetNode("Row", {
 		gap: 8,
 		alignItems: "center",
@@ -2336,13 +2680,14 @@ function notchExpanded(d, live) {
 		fontSize: 13,
 		fontWeight: 600,
 		grow: 1,
-		minWidth: 0
+		minWidth: 0,
+		textColor: NOTCH.text
 	}), live === null ? null : notchText(fill(tr("{n} online"), { n: count(live) }), {
 		fontSize: 11,
-		textColor: live > 0 ? K.up : K.muted
+		textColor: live > 0 ? NOTCH.up : NOTCH.muted
 	}), notchText(SPANS[cfg.value.range].label, {
 		fontSize: 11,
-		textColor: K.muted
+		textColor: NOTCH.muted
 	})), widgetNode("Grid", {
 		columns: 3,
 		gapX: 12,
@@ -2354,10 +2699,11 @@ function notchExpanded(d, live) {
 	}, notchText(m.value, {
 		fontSize: 17,
 		fontWeight: 650,
-		fontFeatures: "tnum"
+		fontFeatures: "tnum",
+		textColor: NOTCH.text
 	}), notchText(m.label, {
 		fontSize: 11,
-		textColor: K.muted
+		textColor: NOTCH.muted
 	})))), d.values && d.values.length > 1 ? widgetNode("Chart", {
 		type: d.chart,
 		height: 56,
@@ -2366,9 +2712,11 @@ function notchExpanded(d, live) {
 		grid: false,
 		hover: false,
 		appear: false,
+		yDomain: yDomainOf(d.values),
+		label: fill(tr("Visitors · {range}"), { range: tr(SPANS[cfg.value.range].long) }),
 		series: [{
 			name: d.metrics[0].label,
-			color: "#909cf7",
+			color: NOTCH.accent,
 			points: d.values.map((y, x) => ({
 				x,
 				y: y || 0
@@ -2385,7 +2733,7 @@ function notchTree(d) {
 			trailing: live === null ? null : notchText(count(live), {
 				fontWeight: 650,
 				fontFeatures: "tnum",
-				textColor: live > 0 ? K.up : "text"
+				textColor: live > 0 ? NOTCH.up : NOTCH.text
 			})
 		},
 		minimal: notchMark(15),
@@ -2420,27 +2768,33 @@ function trayContentNode(live) {
 		props: {
 			text: label,
 			fontSize: 12,
-			fontWeight: 600
+			fontWeight: 600,
+			fontFeatures: "tnum"
 		},
 		children: []
 	});
-	if (showChart) children.push({
-		type: "Chart",
-		props: {
-			type: "area",
-			width: 38,
-			height: 16,
-			strokeWidth: 1.5,
-			series: [{
-				name: "24h",
-				points: series.map((y, x) => ({
-					x,
-					y: Number.isFinite(y) ? y : 0
-				}))
-			}]
-		},
-		children: []
-	});
+	if (showChart) {
+		const clean = series.map((y) => Number.isFinite(y) ? y : 0);
+		children.push({
+			type: "Chart",
+			props: {
+				type: "area",
+				width: 38,
+				height: 16,
+				strokeWidth: 1.5,
+				yDomain: yDomainOf(clean),
+				label: fill(tr("Visitors · {range}"), { range: tr(SPANS[0].long) }),
+				series: [{
+					name: "24h",
+					points: clean.map((y, x) => ({
+						x,
+						y
+					}))
+				}]
+			},
+			children: []
+		});
+	}
 	return {
 		type: "Row",
 		props: {
@@ -2486,7 +2840,7 @@ function render(env) {
 	return {
 		tray: trayTree(),
 		panel: panelTree(),
-		notch: notchTree(data),
+		...isLinux() ? {} : { notch: notchTree(data) },
 		widget: {
 			small: widgetSummary("small", data),
 			medium: widgetSummary("medium", data),
@@ -2502,7 +2856,13 @@ async function event(name, payload) {
 	}
 	if (name !== "lifecycle") return;
 	if (payload?.type === "start") {
+		initViews();
 		await Promise.all([initLocale(), initCapabilities()]);
+		return;
+	}
+	if (payload?.type === "stop") {
+		stop();
+		disposeViews();
 		return;
 	}
 	if (payload?.type === "expand" && configured() && stale() && loading.value === 0) launchRefresh();

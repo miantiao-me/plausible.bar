@@ -5,14 +5,24 @@ import {
   configured,
   initCapabilities,
   initEndpoints,
+  isLinux,
   launchLiveRefresh,
   launchRefresh,
-  loading,
   loadedAt,
+  loading,
   refresh,
   stale,
+  stop,
 } from "./state.ts";
-import { notchTree, panelTree, trayTree, widgetData, widgetSummary } from "./views.ts";
+import {
+  disposeViews,
+  initViews,
+  notchTree,
+  panelTree,
+  trayTree,
+  widgetData,
+  widgetSummary,
+} from "./views.ts";
 
 export async function scheduled(env: MetrixEnv): Promise<void> {
   initEndpoints(env);
@@ -31,7 +41,7 @@ export function render(env: MetrixEnv) {
   return {
     tray: trayTree(),
     panel: panelTree(),
-    notch: notchTree(data),
+    ...(isLinux() ? {} : { notch: notchTree(data) }),
     widget: {
       small: widgetSummary("small", data),
       medium: widgetSummary("medium", data),
@@ -52,7 +62,13 @@ export async function event(name: string, payload?: MetrixEventPayload): Promise
   }
   if (name !== "lifecycle") return;
   if (payload?.type === "start") {
+    initViews();
     await Promise.all([initLocale(), initCapabilities()]);
+    return;
+  }
+  if (payload?.type === "stop") {
+    stop();
+    disposeViews();
     return;
   }
   if (payload?.type === "expand" && configured() && stale() && loading.value === 0) {

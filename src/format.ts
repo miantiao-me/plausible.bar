@@ -1,5 +1,6 @@
 export interface Span {
   label: string;
+  long: string;
   hours: boolean;
   n: number;
 }
@@ -10,10 +11,10 @@ export interface SeriesPoint {
 }
 
 export const SPANS: readonly Span[] = [
-  { label: "24H", hours: true, n: 24 },
-  { label: "7D", hours: false, n: 7 },
-  { label: "30D", hours: false, n: 30 },
-  { label: "90D", hours: false, n: 90 },
+  { label: "24H", long: "previous 24 hours", hours: true, n: 24 },
+  { label: "7D", long: "previous 7 days", hours: false, n: 7 },
+  { label: "30D", long: "previous 30 days", hours: false, n: 30 },
+  { label: "90D", long: "previous 90 days", hours: false, n: 90 },
 ];
 
 export function count(value: unknown): string {
@@ -58,56 +59,207 @@ export function change(cur: number, prev: number): [number, boolean] {
   return [(cur - prev) / prev, true];
 }
 
-export function spanWindow(sp: Span, now: Date): [number, number, Date[]] {
-  const from = new Date(now);
-  const buckets: Date[] = [];
-  if (sp.hours) {
-    from.setMinutes(0, 0, 0);
-    from.setHours(from.getHours() - (sp.n - 1));
-  } else {
-    from.setHours(0, 0, 0, 0);
-    from.setDate(from.getDate() - (sp.n - 1));
-  }
-  for (let i = 0; i < sp.n; i++) {
-    const bucket = new Date(from);
-    if (sp.hours) bucket.setHours(from.getHours() + i);
-    else bucket.setDate(from.getDate() + i);
-    buckets.push(bucket);
-  }
-  return [from.getTime(), now.getTime(), buckets];
+export interface WallParts {
+  year: number;
+  month: number;
+  day: number;
+  hour: number;
+  minute: number;
+  second: number;
 }
 
-export function parseTime(raw: string | number | null | undefined): Date | null {
-  if (raw == null) return null;
-  if (typeof raw === "number") return new Date(raw);
-  const s = String(raw).trim();
-  const parsed = new Date(s);
-  if (!Number.isNaN(parsed.getTime()) && (s.includes("T") || s.includes("Z"))) return parsed;
-  const wall = s.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?/);
-  if (wall) {
-    return new Date(+wall[1], +wall[2] - 1, +wall[3], +wall[4], +wall[5], +(wall[6] || 0));
+const dtfCache = new Map<string, Intl.DateTimeFormat>();
+
+export function resolveTimeZone(timeZone?: string): string {
+  const candidate = timeZone ?? (typeof $metrix !== "undefined" ? $metrix.timeZone : undefined);
+  if (candidate) {
+    try {
+      new Intl.DateTimeFormat("en-US", { timeZone: candidate });
+      return candidate;
+    } catch {
+      // Fall back to runtime time zone on invalid IANA identifier.
+    }
   }
-  const dateOnly = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-  if (dateOnly) return new Date(+dateOnly[1], +dateOnly[2] - 1, +dateOnly[3]);
-  return null;
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+  } catch {
+    return "UTC";
+  }
+}
+
+function getZoneFormatter(tz: string): Intl.DateTimeFormat {
+  let fmt = dtfCache.get(tz);
+  if (!fmt) {
+    fmt = new Intl.DateTimeFormat("en-US", {
+      timeZone: tz,
+      hourCycle: "h23",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+    });
+    dtfCache.set(tz, fmt);
+  }
+  return fmt;
+}
+
+export function wallParts(ms: number, timeZone?: string): WallParts {
+  const tz = resolveTimeZone(timeZone);
+  const parts = getZoneFormatter(tz).formatToParts(new Date(ms));
+  let year = 0;
+  let month = 0;
+  let day = 0;
+  let hour = 0;
+  let minute = 0;
+  let second = 0;
+  for (const part of parts) {
+    if (part.type === "year") year = Number(part.value);
+    else if (part.type === "month") month = Number(part.value);
+    else if (part.type === "day") day = Number(part.value);
+    else if (part.type === "hour") hour = Number(part.value) % 24;
+    else if (part.type === "minute") minute = Number(part.value);
+    else if (part.type === "second") second = Number(part.value);
+  }
+  return { year, month, day, hour, minute, second };
+}
+
+export function tzOffsetMs(ms: number, timeZone?: string): number {
+  const tz = resolveTimeZone(timeZone);
+  const w = wallParts(ms, tz);
+  const asUtc = Date.UTC(w.year, w.month - 1, w.day, w.hour, w.minute, w.second);
+  return asUtc - Math.floor(ms / 1000) * 1000;
+}
+
+function zonedToEpoch(
+  year: number,
+  month: number,
+  day: number,
+  hour = 0,
+  minute = 0,
+  second = 0,
+  timeZone?: string,
+): number {
+  const tz = resolveTimeZone(timeZone);
+  const approx = Date.UTC(year, month - 1, day, hour, minute, second);
+  const off1 = tzOffsetMs(approx, tz);
+  const guess = approx - off1;
+  const off2 = tzOffsetMs(guess, tz);
+  return approx - off2;
+}
+
+function hourStartEpoch(ms: number, tz: string): number {
+  const w = wallParts(ms, tz);
+  return Math.floor(ms / 1000) * 1000 - (w.minute * 60 + w.second) * 1000;
+}
+
+export function spanWindow(sp: Span, now: Date, timeZone?: string): [number, number, Date[]] {
+  const tz = resolveTimeZone(timeZone);
+  const nowMs = now.getTime();
+  const buckets: Date[] = [];
+  if (sp.hours) {
+    const curHour = hourStartEpoch(nowMs, tz);
+    const from = curHour - (sp.n - 1) * 3_600_000;
+    for (let i = 0; i < sp.n; i++) {
+      buckets.push(new Date(from + i * 3_600_000));
+    }
+    return [from, nowMs, buckets];
+  }
+  const w = wallParts(nowMs, tz);
+  for (let i = 0; i < sp.n; i++) {
+    const cal = new Date(Date.UTC(w.year, w.month - 1, w.day - (sp.n - 1) + i));
+    buckets.push(
+      new Date(
+        zonedToEpoch(cal.getUTCFullYear(), cal.getUTCMonth() + 1, cal.getUTCDate(), 0, 0, 0, tz),
+      ),
+    );
+  }
+  return [buckets[0]?.getTime() ?? nowMs, nowMs, buckets];
+}
+
+const EXPLICIT_TZ_RE = /(?:[zZ]|[+-]\d{2}:?\d{2})$/;
+const WALL_DATETIME_RE = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?/;
+const DATE_ONLY_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+export function parseTime(raw: string | number | null | undefined, timeZone?: string): Date | null {
+  if (raw == null) return null;
+  if (typeof raw === "number") return Number.isFinite(raw) ? new Date(raw) : null;
+  const s = String(raw).trim();
+  if (!s) return null;
+  if (EXPLICIT_TZ_RE.test(s)) {
+    const parsed = new Date(s);
+    return Number.isNaN(parsed.getTime()) ? null : parsed;
+  }
+  const wall = s.match(WALL_DATETIME_RE);
+  if (wall) {
+    return new Date(
+      zonedToEpoch(+wall[1], +wall[2], +wall[3], +wall[4], +wall[5], +(wall[6] || 0), timeZone),
+    );
+  }
+  const dateOnly = s.match(DATE_ONLY_RE);
+  if (dateOnly)
+    return new Date(zonedToEpoch(+dateOnly[1], +dateOnly[2], +dateOnly[3], 0, 0, 0, timeZone));
+  const fallback = new Date(s);
+  return Number.isNaN(fallback.getTime()) ? null : fallback;
 }
 
 export function bucketize(
   points: readonly SeriesPoint[] | null | undefined,
   buckets: readonly Date[],
   hours: boolean,
+  timeZone?: string,
 ): number[] {
+  const tz = resolveTimeZone(timeZone);
   const out = Array.from({ length: buckets.length }, () => 0);
-  const key = (d: Date): string =>
-    hours
-      ? `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}-${d.getHours()}`
-      : `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
-  const idx = new Map(buckets.map((bucket, i) => [key(bucket), i]));
+  if (hours) {
+    const byEpoch = new Map<number, number>();
+    const byWall = new Map<string, number[]>();
+    buckets.forEach((bucket, i) => {
+      const ms = bucket.getTime();
+      byEpoch.set(hourStartEpoch(ms, tz), i);
+      const w = wallParts(ms, tz);
+      const wk = `${w.year}-${w.month}-${w.day}-${w.hour}`;
+      const slots = byWall.get(wk);
+      if (slots) slots.push(i);
+      else byWall.set(wk, [i]);
+    });
+    const wallSeen = new Map<string, number>();
+    for (const point of points ?? []) {
+      const val = Number(point.y) || 0;
+      if (typeof point.x === "string") {
+        const s = point.x.trim();
+        const wall = !EXPLICIT_TZ_RE.test(s) ? s.match(WALL_DATETIME_RE) : null;
+        if (wall) {
+          const wk = `${+wall[1]}-${+wall[2]}-${+wall[3]}-${+wall[4]}`;
+          const slots = byWall.get(wk);
+          if (slots) {
+            // Assign repeated wall-clock hours on DST fall-back days to successive physical buckets.
+            const used = wallSeen.get(wk) ?? 0;
+            const slot = slots[Math.min(used, slots.length - 1)];
+            wallSeen.set(wk, used + 1);
+            out[slot] += val;
+            continue;
+          }
+        }
+      }
+      const time = parseTime(point.x, tz);
+      if (!time) continue;
+      const idx = byEpoch.get(hourStartEpoch(time.getTime(), tz));
+      if (idx !== undefined) out[idx] += val;
+    }
+    return out;
+  }
+  const dayKey = (ms: number): string => {
+    const w = wallParts(ms, tz);
+    return `${w.year}-${w.month}-${w.day}`;
+  };
+  const byDay = new Map(buckets.map((bucket, i) => [dayKey(bucket.getTime()), i]));
   for (const point of points ?? []) {
-    const time = parseTime(point.x);
+    const time = parseTime(point.x, tz);
     if (!time) continue;
-    const i = idx.get(key(time));
-    if (i !== undefined) out[i] += Number(point.y) || 0;
+    const idx = byDay.get(dayKey(time.getTime()));
+    if (idx !== undefined) out[idx] += Number(point.y) || 0;
   }
   return out;
 }
