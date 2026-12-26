@@ -5,6 +5,7 @@ export interface MetrixEnv {
   title?: string;
   reason?: string;
   openMode?: OpenMode;
+  viewport?: { width: number };
   inputs?: Record<string, unknown>;
 }
 

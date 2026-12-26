@@ -2,7 +2,7 @@
      widget="true"
      notch="true"
      category="analytics"
-     version="1.5.2"
+     version="1.5.3"
      icon="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22currentColor%22%20d%3D%22M27.283%2012.301c-.546%205.228-5.116%209.114-10.373%209.114h-2.024V26.2a4.8%204.8%200%200%201-4.8%204.8H6.34a1.68%201.68%200%200%201-1.68-1.68v-9.851l2.52-3.535a1.68%201.68%200%200%201%202.018-.574l1.432.6a1.676%201.676%200%200%200%202.013-.573L16%2010.678a1.67%201.67%200%200%201%202.008-.57l2.76%201.16a1.67%201.67%200%200%200%202.01-.57l3.23-4.532a10.2%2010.2%200%200%201%201.274%206.135%22%2F%3E%3Cpath%20fill%3D%22currentColor%22%20d%3D%22M6.306%2015.436c.412-.577%201.01-1.021%201.707-1.155a2.7%202.7%200%200%201%201.574.157l1.432.6q.125.052.258.052a.68.68%200%200%200%20.552-.284l3.297-4.622c.412-.577%201.01-1.02%201.706-1.154a2.7%202.7%200%200%201%201.564.157l2.76%201.16q.126.053.26.053a.68.68%200%200%200%20.55-.283l3.46-4.854A10.19%2010.19%200%200%200%2017.132%201H6.34a1.68%201.68%200%200%200-1.68%201.68v15.066z%22%2F%3E%3C%2Fsvg%3E"
      description="Monitor website traffic with Plausible Analytics."
      license="Apache-2.0"
@@ -101,7 +101,7 @@ var STRINGS = {
 		"Open Settings": "打开设置",
 		"Show a Notch activity pill when live visitors exceed the threshold": "实时访客超过阈值时在刘海显示活动提示",
 		"Traffic spike": "流量激增",
-		"Open Plausible to configure your account.": "打开 Plausible 看板以配置账户。",
+		"Set up your account in settings.": "在设置中配置账户。",
 		"Open in Plausible": "在 Plausible 中打开",
 		Pages: "页面",
 		"Plausible API not found. Check the API base URL.": "找不到 Plausible API，请检查 API 基础 URL。",
@@ -169,7 +169,7 @@ var STRINGS = {
 		"Open Settings": "開啟設定",
 		"Show a Notch activity pill when live visitors exceed the threshold": "即時訪客超過門檻時在瀏海顯示活動提示",
 		"Traffic spike": "流量激增",
-		"Open Plausible to configure your account.": "開啟 Plausible 看板以設定帳號。",
+		"Set up your account in settings.": "開啟 Plausible 看板以設定帳號。",
 		"Open in Plausible": "在 Plausible 中開啟",
 		Pages: "頁面",
 		"Plausible API not found. Check the API base URL.": "找不到 Plausible API，請檢查 API 基礎 URL。",
@@ -237,7 +237,7 @@ var STRINGS = {
 		"Open Settings": "設定を開く",
 		"Show a Notch activity pill when live visitors exceed the threshold": "リアルタイム訪問者がしきい値を超えたらノッチにアクティビティを表示",
 		"Traffic spike": "トラフィック急増",
-		"Open Plausible to configure your account.": "Plausible を開いてアカウントを設定してください。",
+		"Set up your account in settings.": "Plausible を開いてアカウントを設定してください。",
 		"Open in Plausible": "Plausible で開く",
 		Pages: "ページ",
 		"Plausible API not found. Check the API base URL.": "Plausible API が見つかりません。API のベース URL を確認してください。",
@@ -305,7 +305,7 @@ var STRINGS = {
 		"Open Settings": "설정 열기",
 		"Show a Notch activity pill when live visitors exceed the threshold": "실시간 방문자가 기준을 넘으면 노치에 활동 표시",
 		"Traffic spike": "트래픽 급증",
-		"Open Plausible to configure your account.": "Plausible을 열어 계정을 설정하세요.",
+		"Set up your account in settings.": "Plausible을 열어 계정을 설정하세요.",
 		"Open in Plausible": "Plausible에서 열기",
 		Pages: "페이지",
 		"Plausible API not found. Check the API base URL.": "Plausible API를 찾을 수 없습니다. API 기본 URL을 확인하세요.",
@@ -745,14 +745,15 @@ var page = signal("settings");
 var loading = signal(0);
 var loadedAt = signal(0);
 var buckets = signal([]);
-var openMode = signal(void 0);
-var isWideWindow = computed(() => openMode.value === "window" || openMode.value === "fullscreen");
 var sparkline24h = signal([]);
 var canTrayContent = signal(false);
 var canTrayContentIcon = signal(false);
 var canNotchActivity = signal(false);
 var canNotchSetState = signal(false);
-var canOpenSettings = signal(false);
+var settingsSupported = signal(void 0);
+function canOpenSettings() {
+	return settingsSupported.value !== false && typeof $metrix !== "undefined" && typeof $metrix.settings?.open === "function";
+}
 var capsInit = null;
 function initCapabilities() {
 	if (capsInit) return capsInit;
@@ -779,15 +780,17 @@ function initCapabilities() {
 			canTrayContentIcon.value = trayIcon;
 			canNotchActivity.value = notchAct;
 			canNotchSetState.value = notchState;
-			canOpenSettings.value = settingsOpen;
+			settingsSupported.value = settingsOpen;
 		});
 		$metrix.invalidate();
 	});
 	return capsInit;
 }
 function openHostSettings() {
-	if (!canOpenSettings.value) return;
-	$metrix.settings?.open({ section: "inputs" }).catch(() => {});
+	if (!canOpenSettings()) return;
+	try {
+		Promise.resolve($metrix.settings?.open?.({ section: "inputs" })).catch(() => {});
+	} catch {}
 }
 var gen = 0;
 var controller = null;
@@ -820,6 +823,7 @@ function abortRequests() {
 	liveRequest = null;
 }
 function stop() {
+	settingsSupported.value = void 0;
 	gen++;
 	capsInit = null;
 	abortRequests();
@@ -835,7 +839,6 @@ function back() {
 	page.value = "site";
 }
 function initEndpoints(env) {
-	if (env && "openMode" in env && openMode.value !== env.openMode) openMode.value = env.openMode;
 	const inputs = env?.inputs ?? {};
 	const rawBase = (typeof inputs.baseURL === "string" ? inputs.baseURL : "").trim();
 	const rawSite = inputs.siteId;
@@ -1466,6 +1469,8 @@ function yDomainOf(...lists) {
 }
 var GUT = 16;
 var PANEL_W = 380;
+var WIDE_PANEL_W = 760;
+var isWideWindow = signal(false);
 var TX = (text, props) => C("Text", props ?? {}, String(text));
 function IconEl(props) {
 	const size = props.size || 14;
@@ -1798,7 +1803,7 @@ function Problem(props) {
 			0,
 			0
 		]
-	}, retryButton(), canOpenSettings.value ? actionButton("host-settings", tr("Open Settings"), ICON.settings, openHostSettings, { secondary: true }) : null));
+	}, retryButton(), canOpenSettings() ? actionButton("host-settings", tr("Open Settings"), ICON.settings, openHostSettings, { secondary: true }) : null));
 }
 var perVisit = (st) => st.visits ? st.pageviews / st.visits : 0;
 var bounce = (st) => (st.bounce_rate || 0) / 100;
@@ -2197,7 +2202,7 @@ function Mark(props) {
 		radius: 11,
 		background: K.hover,
 		center: true,
-		alignSelf: "start",
+		alignSelf: "center",
 		...props
 	}, C(IconEl, {
 		svg: BRAND,
@@ -2245,7 +2250,7 @@ function settingSegments(props) {
 		key: props.key,
 		label: props.label,
 		value,
-		alignSelf: "start",
+		alignSelf: "center",
 		onChange: (index) => props.onChange(props.items[index].value)
 	}, C("Part", {
 		name: "track",
@@ -2269,6 +2274,7 @@ function settingSegments(props) {
 		hover: index === value ? { opacity: .86 } : { background: K.hover },
 		pressed: { background: K.press }
 	}, TX(item.label, {
+		textAlign: "center",
 		fontSize: 12,
 		fontWeight: 500,
 		noWrap: true
@@ -2277,29 +2283,35 @@ function settingSegments(props) {
 function SettingsPage() {
 	if (!configured()) return C("Scroll", {
 		key: "setup",
-		grow: 1,
+		shrink: 1,
 		minHeight: 0,
 		fillWidth: true,
-		padding: [24, GUT],
+		maxWidth: PANEL_W,
+		padding: [GUT, GUT],
 		gap: 6
 	}, C(Mark, { margin: [
 		0,
 		0,
-		12,
+		6,
 		0
 	] }), TX(tr("Connect to Plausible"), {
+		textAlign: "center",
 		fontSize: 17,
 		fontWeight: 650
 	}), TX(tr("Add the API base URL, site ID and a Stats API key in this dashboard's inputs."), {
+		textAlign: "center",
 		fontSize: 12,
 		textColor: K.muted,
 		lineHeight: 1.4
-	}), canOpenSettings.value ? C("Row", { margin: [
-		8,
-		0,
-		0,
-		0
-	] }, actionButton("open-host-settings", tr("Open Settings"), ICON.settings, openHostSettings)) : null);
+	}), canOpenSettings() ? C("Row", {
+		alignSelf: "center",
+		margin: [
+			8,
+			0,
+			0,
+			0
+		]
+	}, actionButton("open-host-settings", tr("Open Settings"), ICON.settings, openHostSettings)) : null);
 	return [C("Row", { padding: [
 		12,
 		12,
@@ -2427,7 +2439,8 @@ function SettingsPage() {
 function App() {
 	return page.value === "site" && configured() ? C(SitePage) : C(SettingsPage);
 }
-function panelTree() {
+function panelTree(width = PANEL_W) {
+	isWideWindow.value = width >= WIDE_PANEL_W;
 	const children = renderRootChildren(h(App, null));
 	if (children.length === 0) children.push({
 		type: "Text",
@@ -2441,7 +2454,7 @@ function panelTree() {
 			background: K.canvas,
 			fontSize: 13,
 			textColor: K.text,
-			preferredWidth: configured() && isWideWindow.value ? 760 : PANEL_W,
+			preferredWidth: configured() && isWideWindow.value ? WIDE_PANEL_W : PANEL_W,
 			preferredHeight: configured() ? 540 : 248,
 			fill: true,
 			minWidth: 0,
@@ -2472,11 +2485,23 @@ function panelTree() {
 			type: "Column",
 			props: {
 				safeArea: true,
+				center: true,
 				fill: true,
 				minWidth: 0,
 				minHeight: 0
 			},
-			children
+			children: configured() ? [{
+				type: "Column",
+				props: {
+					fillWidth: true,
+					grow: 1,
+					minWidth: 0,
+					minHeight: 0,
+					maxWidth: page.value !== "settings" && isWideWindow.value ? 960 : 560,
+					maxHeight: 720
+				},
+				children
+			}] : children
 		}]
 	};
 }
@@ -2550,7 +2575,7 @@ function widgetData() {
 	return {
 		title: sessionSite() || "Plausible",
 		ready: configured() && s.statsAvailable,
-		message: !configured() ? tr("Open Plausible to configure your account.") : s.err || tr("Loading statistics…"),
+		message: !configured() ? tr("Set up your account in settings.") : s.err || tr("Loading statistics…"),
 		metrics: siteMetrics.value,
 		values: s.visitors,
 		chart: "bar",
@@ -2581,7 +2606,7 @@ function widgetSummary(family, d) {
 		fontSize: 12,
 		fontWeight: 600,
 		maxLines: 1
-	}), !square && !compact && d.ready && d.title !== PRODUCT ? widgetText(d.title, caption) : null, widgetNode("Spacer"), square || compact || !d.ready ? widgetText(SPANS[cfg.value.range].label, caption) : widgetLive(d.live));
+	}), !square && !compact && d.ready && d.title !== PRODUCT ? widgetText(d.title, caption) : null, widgetNode("Spacer"), !d.ready ? null : square || compact ? widgetText(SPANS[cfg.value.range].label, caption) : widgetLive(d.live));
 	if (!d.ready) return widgetNode("Column", { gap: 0 }, heading, widgetNode("Spacer"), widgetText(d.message, {
 		color: "secondary",
 		textAlign: "center"
@@ -2817,10 +2842,15 @@ function trayTree() {
 		...content ? { content } : {},
 		tooltip: on ? fill(tr(live === 1 ? "{n} visitor online" : "{n} visitors online"), { n: count(live) }) : "Plausible",
 		error: site.value.err,
+		hideDefaultRefresh: true,
 		menu: [{
+			id: "open-panel",
+			icon: "ri:window-line",
 			label: tr("Open Plausible"),
 			onClick: () => $metrix.togglePanel()
 		}, {
+			id: "refresh",
+			icon: "ri:refresh-line",
 			label: tr("Refresh"),
 			onClick: launchRefresh
 		}]
@@ -2839,7 +2869,7 @@ function render(env) {
 	const data = widgetData();
 	return {
 		tray: trayTree(),
-		panel: panelTree(),
+		panel: panelTree(env.viewport?.width),
 		...isLinux() ? {} : { notch: notchTree(data) },
 		widget: {
 			small: widgetSummary("small", data),

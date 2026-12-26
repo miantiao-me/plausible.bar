@@ -34,7 +34,7 @@ const STRINGS: Record<Exclude<Locale, "en">, Record<string, string>> = {
     "Show a Notch activity pill when live visitors exceed the threshold":
       "实时访客超过阈值时在刘海显示活动提示",
     "Traffic spike": "流量激增",
-    "Open Plausible to configure your account.": "打开 Plausible 看板以配置账户。",
+    "Set up your account in settings.": "在设置中配置账户。",
     "Open in Plausible": "在 Plausible 中打开",
     Pages: "页面",
     "Plausible API not found. Check the API base URL.":
@@ -105,7 +105,7 @@ const STRINGS: Record<Exclude<Locale, "en">, Record<string, string>> = {
     "Show a Notch activity pill when live visitors exceed the threshold":
       "即時訪客超過門檻時在瀏海顯示活動提示",
     "Traffic spike": "流量激增",
-    "Open Plausible to configure your account.": "開啟 Plausible 看板以設定帳號。",
+    "Set up your account in settings.": "開啟 Plausible 看板以設定帳號。",
     "Open in Plausible": "在 Plausible 中開啟",
     Pages: "頁面",
     "Plausible API not found. Check the API base URL.":
@@ -177,7 +177,7 @@ const STRINGS: Record<Exclude<Locale, "en">, Record<string, string>> = {
     "Show a Notch activity pill when live visitors exceed the threshold":
       "リアルタイム訪問者がしきい値を超えたらノッチにアクティビティを表示",
     "Traffic spike": "トラフィック急増",
-    "Open Plausible to configure your account.": "Plausible を開いてアカウントを設定してください。",
+    "Set up your account in settings.": "Plausible を開いてアカウントを設定してください。",
     "Open in Plausible": "Plausible で開く",
     Pages: "ページ",
     "Plausible API not found. Check the API base URL.":
@@ -252,7 +252,7 @@ const STRINGS: Record<Exclude<Locale, "en">, Record<string, string>> = {
     "Show a Notch activity pill when live visitors exceed the threshold":
       "실시간 방문자가 기준을 넘으면 노치에 활동 표시",
     "Traffic spike": "트래픽 급증",
-    "Open Plausible to configure your account.": "Plausible을 열어 계정을 설정하세요.",
+    "Set up your account in settings.": "Plausible을 열어 계정을 설정하세요.",
     "Open in Plausible": "Plausible에서 열기",
     Pages: "페이지",
     "Plausible API not found. Check the API base URL.":

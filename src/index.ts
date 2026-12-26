@@ -40,7 +40,7 @@ export function render(env: MetrixEnv) {
   const data = widgetData();
   return {
     tray: trayTree(),
-    panel: panelTree(),
+    panel: panelTree(env.viewport?.width),
     ...(isLinux() ? {} : { notch: notchTree(data) }),
     widget: {
       small: widgetSummary("small", data),

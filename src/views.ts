@@ -17,7 +17,6 @@ import {
   configured,
   dashboardURL,
   isLinux,
-  isWideWindow,
   launchRefresh,
   loading,
   notifyDraft,
@@ -155,6 +154,8 @@ function yDomainOf(...lists: readonly (readonly number[])[]): [number, number] {
 
 const GUT = 16;
 const PANEL_W = 380;
+const WIDE_PANEL_W = 760;
+const isWideWindow = signal(false);
 
 export interface MetricCell {
   label: string;
@@ -535,7 +536,7 @@ function Problem(props: ProblemProps) {
       "Row",
       { gap: 8, margin: [6, 0, 0, 0] },
       retryButton(),
-      canOpenSettings.value
+      canOpenSettings()
         ? actionButton("host-settings", tr("Open Settings"), ICON.settings, openHostSettings, {
             secondary: true,
           })
@@ -932,7 +933,7 @@ function Mark(props?: Record<string, unknown>) {
       radius: 11,
       background: K.hover,
       center: true,
-      alignSelf: "start",
+      alignSelf: "center",
       ...props,
     },
     C(IconEl, { svg: BRAND, size: 28, color: K.accent }),
@@ -994,7 +995,7 @@ function settingSegments<T extends string>(props: {
       key: props.key,
       label: props.label,
       value,
-      alignSelf: "start",
+      alignSelf: "center",
       onChange: (index: number) => props.onChange(props.items[index].value),
     },
     C(
@@ -1019,7 +1020,7 @@ function settingSegments<T extends string>(props: {
             hover: index === value ? { opacity: 0.86 } : { background: K.hover },
             pressed: { background: K.press },
           },
-          TX(item.label, { fontSize: 12, fontWeight: 500, noWrap: true }),
+          TX(item.label, { textAlign: "center", fontSize: 12, fontWeight: 500, noWrap: true }),
         ),
       ),
     ),
@@ -1030,18 +1031,27 @@ function SettingsPage() {
   if (!configured())
     return C(
       "Scroll",
-      { key: "setup", grow: 1, minHeight: 0, fillWidth: true, padding: [24, GUT], gap: 6 },
-      C(Mark, { margin: [0, 0, 12, 0] }),
-      TX(tr("Connect to Plausible"), { fontSize: 17, fontWeight: 650 }),
+      {
+        key: "setup",
+        shrink: 1,
+        minHeight: 0,
+        fillWidth: true,
+        maxWidth: PANEL_W,
+        padding: [GUT, GUT],
+        gap: 6,
+      },
+      C(Mark, { margin: [0, 0, 6, 0] }),
+      TX(tr("Connect to Plausible"), { textAlign: "center", fontSize: 17, fontWeight: 650 }),
       TX(tr("Add the API base URL, site ID and a Stats API key in this dashboard's inputs."), {
+        textAlign: "center",
         fontSize: 12,
         textColor: K.muted,
         lineHeight: 1.4,
       }),
-      canOpenSettings.value
+      canOpenSettings()
         ? C(
             "Row",
-            { margin: [8, 0, 0, 0] },
+            { alignSelf: "center", margin: [8, 0, 0, 0] },
             actionButton(
               "open-host-settings",
               tr("Open Settings"),
@@ -1176,7 +1186,8 @@ function App() {
   return page.value === "site" && configured() ? C(SitePage) : C(SettingsPage);
 }
 
-export function panelTree(): TreeNode {
+export function panelTree(width = PANEL_W): TreeNode {
+  isWideWindow.value = width >= WIDE_PANEL_W;
   const children = renderRootChildren(h(App, null));
   if (children.length === 0) {
     children.push({ type: "Text", props: { padding: 16 }, children: [tr("Loading Plausible…")] });
@@ -1188,7 +1199,7 @@ export function panelTree(): TreeNode {
       background: K.canvas,
       fontSize: 13,
       textColor: K.text,
-      preferredWidth: configured() && isWideWindow.value ? 760 : PANEL_W,
+      preferredWidth: configured() && isWideWindow.value ? WIDE_PANEL_W : PANEL_W,
       preferredHeight: configured() ? 540 : 248,
       fill: true,
       minWidth: 0,
@@ -1218,8 +1229,23 @@ export function panelTree(): TreeNode {
     children: [
       {
         type: "Column",
-        props: { safeArea: true, fill: true, minWidth: 0, minHeight: 0 },
-        children,
+        props: { safeArea: true, center: true, fill: true, minWidth: 0, minHeight: 0 },
+        children: configured()
+          ? [
+              {
+                type: "Column",
+                props: {
+                  fillWidth: true,
+                  grow: 1,
+                  minWidth: 0,
+                  minHeight: 0,
+                  maxWidth: page.value !== "settings" && isWideWindow.value ? 960 : 560,
+                  maxHeight: 720,
+                },
+                children,
+              },
+            ]
+          : children,
       },
     ],
   };
@@ -1327,7 +1353,7 @@ export function widgetData(): WidgetData {
     title: sessionSite() || "Plausible",
     ready: configured() && s.statsAvailable,
     message: !configured()
-      ? tr("Open Plausible to configure your account.")
+      ? tr("Set up your account in settings.")
       : s.err || tr("Loading statistics…"),
     metrics: siteMetrics.value,
     values: s.visitors,
@@ -1356,9 +1382,11 @@ export function widgetSummary(family: "small" | "medium" | "large", d: WidgetDat
     }),
     !square && !compact && d.ready && d.title !== PRODUCT ? widgetText(d.title, caption) : null,
     widgetNode("Spacer"),
-    square || compact || !d.ready
-      ? widgetText(SPANS[cfg.value.range].label, caption)
-      : widgetLive(d.live),
+    !d.ready
+      ? null
+      : square || compact
+        ? widgetText(SPANS[cfg.value.range].label, caption)
+        : widgetLive(d.live),
   );
   if (!d.ready)
     return widgetNode(
@@ -1620,9 +1648,15 @@ export function trayTree() {
       ? fill(tr(live === 1 ? "{n} visitor online" : "{n} visitors online"), { n: count(live) })
       : "Plausible",
     error: site.value.err,
+    hideDefaultRefresh: true,
     menu: [
-      { label: tr("Open Plausible"), onClick: () => $metrix.togglePanel() },
-      { label: tr("Refresh"), onClick: launchRefresh },
+      {
+        id: "open-panel",
+        icon: "ri:window-line",
+        label: tr("Open Plausible"),
+        onClick: () => $metrix.togglePanel(),
+      },
+      { id: "refresh", icon: "ri:refresh-line", label: tr("Refresh"), onClick: launchRefresh },
     ],
   };
 }

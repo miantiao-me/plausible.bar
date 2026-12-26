@@ -1,7 +1,7 @@
-import { batch, computed, signal } from "@preact/signals";
+import { batch, signal } from "@preact/signals";
 import { bucketize, SPANS, spanWindow, tzOffsetMs, wallParts, type Span } from "./format.ts";
 import { fill, tr } from "./i18n.ts";
-import type { MetrixEnv, OpenMode } from "./metrix.d.ts";
+import type { MetrixEnv } from "./metrix.d.ts";
 
 export interface StatsSummary {
   visitors: number;
@@ -224,17 +224,21 @@ export const page = signal<"site" | "settings">("settings");
 export const loading = signal(0);
 export const loadedAt = signal(0);
 export const buckets = signal<Date[]>([]);
-export const openMode = signal<OpenMode | undefined>(undefined);
-export const isWideWindow = computed(
-  () => openMode.value === "window" || openMode.value === "fullscreen",
-);
 export const sparkline24h = signal<number[]>([]);
 
 export const canTrayContent = signal(false);
 export const canTrayContentIcon = signal(false);
 export const canNotchActivity = signal(false);
 export const canNotchSetState = signal(false);
-export const canOpenSettings = signal(false);
+const settingsSupported = signal<boolean | undefined>(undefined);
+
+export function canOpenSettings(): boolean {
+  return (
+    settingsSupported.value !== false &&
+    typeof $metrix !== "undefined" &&
+    typeof $metrix.settings?.open === "function"
+  );
+}
 
 let capsInit: Promise<void> | null = null;
 
@@ -263,7 +267,7 @@ export function initCapabilities(): Promise<void> {
       canTrayContentIcon.value = trayIcon;
       canNotchActivity.value = notchAct;
       canNotchSetState.value = notchState;
-      canOpenSettings.value = settingsOpen;
+      settingsSupported.value = settingsOpen;
     });
     $metrix.invalidate();
   });
@@ -271,8 +275,12 @@ export function initCapabilities(): Promise<void> {
 }
 
 export function openHostSettings(): void {
-  if (!canOpenSettings.value) return;
-  void $metrix.settings?.open({ section: "inputs" }).catch(() => {});
+  if (!canOpenSettings()) return;
+  try {
+    void Promise.resolve($metrix.settings?.open?.({ section: "inputs" })).catch(() => {});
+  } catch {
+    // Older hosts may reject the request synchronously.
+  }
 }
 
 let gen = 0;
@@ -310,6 +318,7 @@ function abortRequests(): void {
 }
 
 export function stop(): void {
+  settingsSupported.value = undefined;
   gen++;
   capsInit = null;
   abortRequests();
@@ -332,9 +341,6 @@ export function back(): void {
 }
 
 export function initEndpoints(env?: MetrixEnv): void {
-  if (env && "openMode" in env && openMode.value !== env.openMode) {
-    openMode.value = env.openMode;
-  }
   const inputs = env?.inputs ?? {};
   const rawBase = (typeof inputs.baseURL === "string" ? inputs.baseURL : "").trim();
   const rawSite = inputs.siteId;

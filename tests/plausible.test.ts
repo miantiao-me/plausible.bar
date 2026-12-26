@@ -346,7 +346,8 @@ test("renders connect state and follows app.locale dynamically", async () => {
   await event("lifecycle", { type: "start" });
   const zhView = render({ inputs: { baseURL: "https://plausible.io" } });
   assert.match(collectText(zhView.panel), /连接 Plausible/);
-  assert.match(collectText(zhView.widget.small), /打开 Plausible 看板以配置账户/);
+  assert.doesNotMatch(collectText(zhView.widget.small), /24H/);
+  assert.match(collectText(zhView.widget.small), /在设置中配置账户/);
 
   const brandIcon = findNode(
     zhView.panel,
@@ -362,6 +363,22 @@ test("renders connect state and follows app.locale dynamically", async () => {
   host.system.mockResolvedValue("en-US");
   await event("lifecycle", { type: "start" });
   const enView = render({ inputs: { baseURL: "https://plausible.io" } });
+  for (const { tray } of [zhView, enView]) {
+    assert.equal(tray.hideDefaultRefresh, true);
+    assert.deepEqual(
+      tray.menu.map((item) => item.id),
+      ["open-panel", "refresh"],
+    );
+    for (const item of tray.menu) assert.match(item.icon, /^ri:.+/);
+  }
+  assert.deepEqual(
+    zhView.tray.menu.map((item) => item.label),
+    ["打开 Plausible", "刷新"],
+  );
+  assert.deepEqual(
+    enView.tray.menu.map((item) => item.label),
+    ["Open Plausible", "Refresh"],
+  );
   assert.match(collectText(enView.panel), /Connect to Plausible/);
 });
 
@@ -672,6 +689,26 @@ test("keeps the tray on 24 hourly points when starting in the 7D range", async (
   assert.equal(api.requests.length, countBefore + 1);
 });
 
+test("centers setup and respects host support for dashboard inputs", async () => {
+  setupHost();
+  const open = vi.fn<() => Promise<void>>(async () => {});
+  Object.assign($metrix, { settings: { open }, caniuse: async () => false });
+  await event("lifecycle", { type: "stop" });
+  const env = { inputs: {} };
+  const panel = () => render(env).panel;
+  const action = () => findNode(panel(), (node) => node.key === "open-host-settings");
+  assert.ok(
+    findNode(panel(), (node) => node.props.safeArea === true && node.props.center === true),
+  );
+  assert.equal(findNode(panel(), (node) => node.key === "setup")?.props.maxWidth, 380);
+  const button = action();
+  assert.ok(button && typeof button.props.onClick === "function");
+  button.props.onClick();
+  assert.deepEqual(open.mock.calls, [[{ section: "inputs" }]]);
+  await event("lifecycle", { type: "start" });
+  assert.ok(!action());
+});
+
 test("opens dashboard inputs from the connection prompt", async () => {
   await event("lifecycle", { type: "stop" });
   setupHost();
@@ -781,9 +818,20 @@ test("passes UI contracts, round-trips light/dark/light themes, isolates dark No
   patchCfg({ notifyThreshold: 10, notchSpikeAlert: true });
   const env = {
     openMode: "window" as const,
+    viewport: { width: 800 },
     inputs: { baseURL: "stats.example.com", siteId: "example.com" },
   };
   await scheduled(env);
+  for (const width of [760, 560, 320, 1280]) {
+    const { panel } = render({ ...env, viewport: { width } });
+    const split = findNode(
+      panel,
+      (n) => n.type === "Box" && n.props.width === 1 && n.props.fillHeight === true,
+    );
+    assert.equal(Boolean(split), width >= 760);
+    assert.equal(panel.props.preferredWidth, width >= 760 ? 760 : 380);
+  }
+  assert.equal(render({ ...env, viewport: undefined }).panel.props.preferredWidth, 380);
 
   // Bare domain baseURL automatically receives https:// scheme.
   assert.equal(dashboardURL(), "https://stats.example.com/example.com");
